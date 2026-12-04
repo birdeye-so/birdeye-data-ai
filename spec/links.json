@@ -1,0 +1,20 @@
+[
+  {"id": "dataApi", "group": "Product", "label": "Birdeye Data API", "url": "https://birdeye.so/data-api", "description": "Product page, plans and pricing."},
+  {"id": "dashboard", "group": "Product", "label": "Dashboard", "url": "https://data.birdeye.so", "description": "Sign up, create API keys (Security tab), track usage and billing."},
+  {"id": "pricing", "group": "Product", "label": "Pricing", "url": "https://data.birdeye.so/docs/guides/payment/pricing", "description": "Plans from the free Standard tier up: included CU, rate limits, overage."},
+  {"id": "docs", "group": "Developer docs", "label": "Docs", "url": "https://data.birdeye.so/docs", "description": "API reference, guides and changelog."},
+  {"id": "auth", "group": "Developer docs", "label": "Authentication", "url": "https://data.birdeye.so/docs/authentication", "description": "X-API-KEY and x-chain headers."},
+  {"id": "mcpDocs", "group": "Developer docs", "label": "MCP guide", "url": "https://data.birdeye.so/docs/agents/birdeye-mcp", "description": "Official Birdeye MCP setup guide."},
+  {"id": "accessibility", "group": "Developer docs", "label": "Access by plan", "url": "https://data.birdeye.so/docs/guides/data-accessibility-by-packages", "description": "Which plan unlocks which endpoint and WebSocket."},
+  {"id": "cu", "group": "Developer docs", "label": "Compute units (CU)", "url": "https://data.birdeye.so/docs/guides/what-is-compute-unit-cost", "description": "How each call is billed."},
+  {"id": "rateLimits", "group": "Developer docs", "label": "Rate limits", "url": "https://data.birdeye.so/docs/guides/api-access/rate-limiting", "description": "Requests-per-minute limits and 429 handling."},
+  {"id": "errors", "group": "Developer docs", "label": "Error codes", "url": "https://data.birdeye.so/docs/guides/error-handling", "description": "HTTP error codes and fixes."},
+  {"id": "changelog", "group": "Developer docs", "label": "API changelog", "url": "https://data.birdeye.so/docs/changelog", "description": "New endpoints and breaking changes."},
+  {"id": "docsLlms", "group": "Developer docs", "label": "Docs llms.txt", "url": "https://data.birdeye.so/docs/llms.txt", "description": "Machine-readable index of every docs page."},
+  {"id": "x", "group": "Community", "label": "X", "url": "https://x.com/birdeye_data", "description": "@birdeye_data: product news."},
+  {"id": "telegram", "group": "Community", "label": "Telegram", "url": "https://t.me/bds_ann", "description": "Announcements channel."},
+  {"id": "youtube", "group": "Community", "label": "YouTube", "url": "https://www.youtube.com/@birdeye_data", "description": "Tutorials and walkthroughs."},
+  {"id": "linkedin", "group": "Community", "label": "LinkedIn", "url": "https://linkedin.com/company/birdeyedata", "description": "Company page."},
+  {"id": "support", "group": "Community", "label": "Support", "url": "mailto:bds.support@birdeye.so", "description": "bds.support@birdeye.so"},
+  {"id": "privacy", "group": "Community", "label": "Privacy policy", "url": "https://birdeye.so/data-api/privacy-policy", "description": "How Birdeye Data handles your data."}
+]

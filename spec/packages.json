@@ -1,0 +1,17 @@
+[
+  {
+    "name": "birdeye-mcp",
+    "description": "Let AI assistants (Claude, Cursor, Codex, VS Code) call Birdeye data as tools through Birdeye's hosted MCP server. Nothing to install.",
+    "install": "claude mcp add --transport http birdeye https://mcp.birdeye.so/mcp --header \"x-api-key: $BIRDEYE_API_KEY\""
+  },
+  {
+    "name": "birdeye-cli",
+    "description": "Command-line tool for people and agents: raw API calls, multi-step research, CU estimates and budgets, saved history, local web UI. Needs Node.js 22.16+.",
+    "install": "git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g \"./$(npm pack --silent | tail -1)\""
+  },
+  {
+    "name": "birdeye-skills",
+    "description": "Ready-made research recipes (SKILL.md) for coding agents: token due diligence, wallet scoring, smart money, trending. Runs through birdeye-cli, so install that too.",
+    "install": "npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --global"
+  }
+]

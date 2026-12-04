@@ -1,0 +1,102 @@
+[
+  {
+    "id": "base-quote-ohlcv",
+    "title": "Base-Quote OHLCV",
+    "event": "SUBSCRIBE_BASE_QUOTE_PRICE",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/base-quote-ohlcv",
+    "cupb": 0.0015,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/base-quote-ohlcv.md"
+  },
+  {
+    "id": "meme-stats",
+    "title": "Meme Stats",
+    "event": "SUBSCRIBE_MEME",
+    "chains": "Solana, Monad, BSC",
+    "docs": "https://data.birdeye.so/docs/websockets/meme-stats",
+    "cupb": 0.001,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/meme-stats.md"
+  },
+  {
+    "id": "new-pair",
+    "title": "New Pair",
+    "event": "SUBSCRIBE_NEW_PAIR",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/new-pair",
+    "cupb": 0.03,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/new-pair.md"
+  },
+  {
+    "id": "new-token-listing",
+    "title": "New Token Listing",
+    "event": "SUBSCRIBE_TOKEN_NEW_LISTING",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/new-token-listing",
+    "cupb": 0.04,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/new-token-listing.md"
+  },
+  {
+    "id": "subscribe-price-ohlcv",
+    "title": "Token/Pair OHLCV",
+    "event": "SUBSCRIBE_PRICE",
+    "chains": "All chains",
+    "docs": "https://data.birdeye.so/docs/websockets/subscribe-price-ohlcv",
+    "cupb": 0.0015,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/subscribe-price-ohlcv.md"
+  },
+  {
+    "id": "token-stats",
+    "title": "Token Stats",
+    "event": "SUBSCRIBE_TOKEN_STATS",
+    "chains": "Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo",
+    "docs": "https://data.birdeye.so/docs/websockets/token-stats",
+    "cupb": 0.002,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/token-stats.md"
+  },
+  {
+    "id": "tokenpair-transactions",
+    "title": "Token/Pair Transactions",
+    "event": "SUBSCRIBE_TXS",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/tokenpair-transactions",
+    "cupb": 0.00015,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/tokenpair-transactions.md"
+  },
+  {
+    "id": "track-large-transactions",
+    "title": "Track Large Transactions",
+    "event": "SUBSCRIBE_LARGE_TRADE_TXS",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/track-large-transactions",
+    "cupb": 0.005,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/track-large-transactions.md"
+  },
+  {
+    "id": "transfer",
+    "title": "Transfer",
+    "event": "SUBSCRIBE_TRANSFER",
+    "chains": "",
+    "docs": "https://data.birdeye.so/docs/websockets/transfer",
+    "cupb": 0.0002,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/transfer.md"
+  },
+  {
+    "id": "wallet-transactions",
+    "title": "Wallet Transactions",
+    "event": "SUBSCRIBE_WALLET_TXS",
+    "chains": "EVM compatible chains, Solana",
+    "docs": "https://data.birdeye.so/docs/websockets/wallet-transactions",
+    "cupb": 0.002,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/wallet-transactions.md"
+  }
+]

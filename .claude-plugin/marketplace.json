@@ -1,0 +1,27 @@
+{
+  "name": "birdeye-data",
+  "owner": {
+    "name": "Birdeye",
+    "email": "bds.support@birdeye.so"
+  },
+  "metadata": {
+    "description": "Official Birdeye Data plugins: on-chain research skills and the hosted Birdeye MCP server."
+  },
+  "plugins": [
+    {
+      "name": "birdeye",
+      "source": "./packages/birdeye-skills",
+      "description": "On-chain research skills (token due diligence, wallet scoring, smart money, trending) plus the hosted Birdeye MCP server.",
+      "homepage": "https://data.birdeye.so/docs",
+      "license": "MIT",
+      "keywords": [
+        "birdeye",
+        "solana",
+        "evm",
+        "defi",
+        "onchain-data",
+        "mcp"
+      ]
+    }
+  ]
+}

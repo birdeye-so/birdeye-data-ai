@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in birdeye-mcp, birdeye-cli or birdeye-skills does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste an API key. If a key was exposed, rotate it at https://data.birdeye.so (Security tab).
+        Data or billing problems with the Birdeye API itself go to bds.support@birdeye.so.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [birdeye-mcp, birdeye-cli, birdeye-skills, docs / spec]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Redacted command, prompt or MCP client config. Include the HTTP status or error code.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, birdeye-cli --version, MCP client and version, agent (Claude Code, Codex, Cursor…)"

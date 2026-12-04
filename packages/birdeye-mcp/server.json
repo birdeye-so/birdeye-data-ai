@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.birdeye-so/birdeye-mcp",
+  "title": "Birdeye Data",
+  "description": "Real-time and historical on-chain data: prices, OHLCV, tokens, wallets, trades, holders, security and smart money.",
+  "version": "0.1.0",
+  "websiteUrl": "https://data.birdeye.so/docs/agents/birdeye-mcp",
+  "repository": {
+    "url": "https://github.com/birdeye-so/birdeye-data",
+    "source": "github",
+    "subfolder": "packages/birdeye-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.birdeye.so/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Birdeye Data API key from https://data.birdeye.so (Security tab)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

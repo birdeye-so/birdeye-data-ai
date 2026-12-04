@@ -1,0 +1,23 @@
+{
+  "name": "birdeye",
+  "description": "Birdeye Data for Claude Code: on-chain research skills (token due diligence, wallet scoring, smart money, trending) plus the hosted Birdeye MCP server.",
+  "version": "0.4.0",
+  "author": {
+    "name": "Birdeye",
+    "url": "https://birdeye.so/data-api"
+  },
+  "homepage": "https://data.birdeye.so/docs",
+  "repository": "https://github.com/birdeye-so/birdeye-data",
+  "license": "MIT",
+  "keywords": [
+    "birdeye",
+    "solana",
+    "evm",
+    "defi",
+    "onchain-data",
+    "crypto",
+    "mcp",
+    "trading-research"
+  ],
+  "privacyPolicyUrl": "https://birdeye.so/data-api/privacy-policy"
+}
