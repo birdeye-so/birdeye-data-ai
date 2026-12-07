@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "birdeye": {
+      "type": "http",
+      "url": "https://mcp.birdeye.so/mcp",
+      "headers": { "x-api-key": "${BIRDEYE_API_KEY}" }
+    }
+  }
+}

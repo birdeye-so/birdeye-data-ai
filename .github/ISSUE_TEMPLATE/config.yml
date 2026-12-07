@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Birdeye Data docs
+    url: https://data.birdeye.so/docs
+    about: API reference, authentication, plans, CU and error codes.
+  - name: API, account or billing support
+    url: mailto:bds.support@birdeye.so
+    about: Problems with your Birdeye Data account, plan, keys or API responses.
+  - name: Security vulnerability
+    url: https://github.com/birdeye-so/birdeye-data-ai/security/advisories/new
+    about: Report privately. Do not open a public issue.

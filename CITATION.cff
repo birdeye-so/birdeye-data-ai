@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you reference Birdeye Data or this toolkit, please cite it as below."
+type: software
+title: "Birdeye Data AI: MCP server, CLI and agent skills for Birdeye Data"
+abstract: >-
+  Official Birdeye Data toolkit for developers and AI agents. Real-time and
+  historical on-chain data (prices, OHLCV, tokens, wallets, trades, holders,
+  security, smart money) through a hosted MCP server, a CLI and agent skills.
+authors:
+  - name: "Birdeye"
+    website: "https://birdeye.so/data-api"
+    email: "bds.support@birdeye.so"
+repository-code: "https://github.com/birdeye-so/birdeye-data-ai"
+url: "https://data.birdeye.so/docs"
+license: MIT
+keywords:
+  - birdeye
+  - blockchain data
+  - on-chain data
+  - solana
+  - evm
+  - defi
+  - mcp
+  - ai agents
+  - agent skills

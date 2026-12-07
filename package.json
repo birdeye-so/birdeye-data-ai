@@ -1,0 +1,21 @@
+{
+  "name": "birdeye-data-ai",
+  "private": true,
+  "description": "Official Birdeye Data toolkit for developers and AI agents: MCP, CLI and skills.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birdeye-so/birdeye-data-ai.git"
+  },
+  "homepage": "https://data.birdeye.so/docs",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "check": "node scripts/sync.mjs --check",
+    "spec:update": "node scripts/update-spec.mjs",
+    "test": "node --test scripts/*.test.mjs packages/birdeye-skills/tests/*.test.mjs"
+  }
+}

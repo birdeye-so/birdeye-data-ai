@@ -1,0 +1,464 @@
+[
+  {
+    "id": "skill-contract-dd",
+    "title": "Contract Due-Diligence Score",
+    "description": "Check a Solana token’s contract controls, holder concentration and optional candle pattern, with missing controls kept unknown and no overall safety score.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-contract-dd/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 178,
+    "requests": 4,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.overview",
+      "token.security",
+      "token.holder-distribution",
+      "market.ohlcv"
+    ],
+    "examplePrompts": [
+      "Check the contract controls and holder concentration of <TOKEN_ADDRESS>",
+      "Is <TOKEN_ADDRESS> freezeable?",
+      "Run Contract Due-Diligence Score on <TOKEN_ADDRESS> without the price chart, to save CU"
+    ]
+  },
+  {
+    "id": "skill-kline-pattern",
+    "title": "Token Kline Pattern",
+    "description": "Read a Solana token’s candlestick chart at a chosen resolution and window, detect the price pattern, score it 0–100 and mark observed support and resistance levels.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-kline-pattern/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 100,
+    "requests": 1,
+    "lowestPlan": "Standard",
+    "operations": [
+      "market.ohlcv"
+    ],
+    "examplePrompts": [
+      "What chart pattern is <TOKEN_ADDRESS> in on the 1-hour chart this week?",
+      "Score the last 7 days of candles for <TOKEN_ADDRESS>",
+      "Is <TOKEN_ADDRESS> basing at lows or still bleeding?"
+    ]
+  },
+  {
+    "id": "skill-kol-signal",
+    "title": "KOL Buy/Sell Signal",
+    "description": "Summarize KOL buying and selling on a Solana token over a chosen window, showing buy and sell USD, net flow, a buy/sell dominance label and optional wallet-level activity.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-kol-signal/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 30,
+    "requests": 1,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.tags-tracker"
+    ],
+    "examplePrompts": [
+      "Are KOLs buying or selling <TOKEN_ADDRESS>?",
+      "Show KOL net flow on <TOKEN_ADDRESS> over the last 24 hours",
+      "Which KOL wallets traded <TOKEN_ADDRESS> yesterday?"
+    ]
+  },
+  {
+    "id": "skill-launchpad-trending",
+    "title": "Token Launchpad Trending",
+    "description": "Scan Solana launchpad tokens — Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC — by launch stage or bonding-curve progress, filtered by liquidity, showing progress, creator, liquidity and trading activity.",
+    "category": "discover",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-launchpad-trending/SKILL.md",
+    "subject": "none",
+    "estimatedCu": 30,
+    "requests": 1,
+    "lowestPlan": "Lite",
+    "operations": [
+      "market.meme-list"
+    ],
+    "examplePrompts": [
+      "Find Pump.fun tokens above 80% bonding-curve progress, ranked by 24h volume",
+      "Show the tokens that graduated from Solana launchpads in the last 24 hours",
+      "List the newest Raydium LaunchLab tokens with at least $10K liquidity"
+    ]
+  },
+  {
+    "id": "skill-lp-analysis",
+    "title": "Liquidity Pool Analysis",
+    "description": "Analyze where and how deep a Solana token can be traded — its top pools with venue, liquidity, 24h volume and age, plus total and exit liquidity over time.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-lp-analysis/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 70,
+    "requests": 4,
+    "lowestPlan": "Standard",
+    "operations": [
+      "token.markets",
+      "market.pair-overview"
+    ],
+    "examplePrompts": [
+      "Where is <TOKEN_ADDRESS> traded, and which pool holds the most liquidity?",
+      "Is <TOKEN_ADDRESS>'s liquidity concentrated in one pool?",
+      "How has liquidity on <TOKEN_ADDRESS> changed over the last day?"
+    ]
+  },
+  {
+    "id": "skill-price-surge",
+    "title": "Price Surge Screen",
+    "description": "Screen tokens surging in price over 1m to 30d on Solana, BSC, Base, Ethereum or Robinhood within a market-cap band, filtered by liquidity, volume and holders, and auto-exclude rows with risk signs, with deeper rug and honeypot checks in advanced mode — showing price change, volume, trades, liquidity and the reason for every exclusion.",
+    "category": "discover",
+    "compatibility": false,
+    "chains": "solana, bsc, base, ethereum, robinhood",
+    "path": "packages/birdeye-skills/skills/skill-price-surge/SKILL.md",
+    "subject": "none",
+    "estimatedCu": 50,
+    "requests": 1,
+    "lowestPlan": "Standard",
+    "operations": [
+      "market.token-list"
+    ],
+    "examplePrompts": [
+      "Find Solana tokens up most in the last hour, market cap $50K–$5M",
+      "Screen BSC tokens surging over 24h and tell me why each excluded token was dropped",
+      "Run an advanced surge screen on Base with security checks, and estimate the CU first"
+    ]
+  },
+  {
+    "id": "skill-rugcheck-audit",
+    "title": "RugCheck Audit",
+    "description": "Review a Solana token’s rug risk — contract controls, holder concentration, labeled holder groups and liquidity history — with every unverified check listed instead of assumed safe.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-rugcheck-audit/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 258,
+    "requests": 5,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.overview",
+      "token.security",
+      "token.holders",
+      "token.holder-profile",
+      "token.liquidity-history"
+    ],
+    "examplePrompts": [
+      "Audit <TOKEN_ADDRESS> for rug risk",
+      "Has liquidity on <TOKEN_ADDRESS> dropped over the last 7 days?",
+      "Show the top holders and holder groups of <TOKEN_ADDRESS>"
+    ]
+  },
+  {
+    "id": "skill-smart-money-holders",
+    "title": "Smart Money Holder Analysis",
+    "description": "See which smart traders hold a Solana token, showing each wallet’s share of supply, average buy price, PnL, buy/sell volume and first trade time, plus the cohort’s buy/sell activity over time.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-smart-money-holders/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 60,
+    "requests": 2,
+    "lowestPlan": "Standard",
+    "operations": [
+      "token.holder-profile",
+      "token.holder-positions"
+    ],
+    "examplePrompts": [
+      "Are smart traders holding <TOKEN_ADDRESS>?",
+      "Show the smart-money wallets in <TOKEN_ADDRESS> and their PnL",
+      "Were smart traders buying or selling <TOKEN_ADDRESS> over the last 24 hours?"
+    ]
+  },
+  {
+    "id": "skill-smart-money-leaderboard",
+    "title": "Smart Money Leaderboard",
+    "description": "Rank up to 10 Solana wallets side by side on 7-day and 30-day PnL and win rate, to see which one performs best.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-smart-money-leaderboard/SKILL.md",
+    "subject": "wallets",
+    "estimatedCu": 140,
+    "requests": 6,
+    "lowestPlan": "Standard",
+    "operations": [
+      "portfolio.pnl-summary",
+      "portfolio.pnl-details"
+    ],
+    "examplePrompts": [
+      "Rank these wallets by PnL: <WALLET_1>, <WALLET_2>, <WALLET_3>",
+      "Which of these 5 wallets performed best over the last 30 days?",
+      "Estimate the CU to compare 10 wallets"
+    ]
+  },
+  {
+    "id": "skill-smart-money-profile",
+    "title": "Smart Money Profile",
+    "description": "Profile a Solana wallet in one run — 7-day and 30-day PnL, win rate, positions, holdings, swaps and net-worth history.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-smart-money-profile/SKILL.md",
+    "subject": "wallet",
+    "estimatedCu": 190,
+    "requests": 7,
+    "lowestPlan": "Lite",
+    "operations": [
+      "portfolio.pnl-summary",
+      "portfolio.pnl-details",
+      "portfolio.holdings",
+      "portfolio.first-funded",
+      "portfolio.trades",
+      "portfolio.net-worth-history"
+    ],
+    "examplePrompts": [
+      "Build a profile of wallet <WALLET_ADDRESS>",
+      "How has the net worth of <WALLET_ADDRESS> changed this month?",
+      "Show the swaps <WALLET_ADDRESS> made in the last 30 days"
+    ]
+  },
+  {
+    "id": "skill-smart-wallets",
+    "title": "Smart Wallets",
+    "description": "Discover smart-money wallets on Solana from the top traders of Birdeye’s smart-money tokens, with a deduplicated shortlist and fast, standard or deep scan depth.",
+    "category": "discover",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-smart-wallets/SKILL.md",
+    "subject": "none",
+    "estimatedCu": 110,
+    "requests": 4,
+    "lowestPlan": "Lite",
+    "operations": [
+      "market.smart-money",
+      "token.top-traders"
+    ],
+    "examplePrompts": [
+      "Find wallets trading the tokens smart money is buying on Solana",
+      "Give me 3 smart-money wallets with their PnL, and estimate the CU first",
+      "Run a deep smart-wallet scan and show each wallet's holdings"
+    ]
+  },
+  {
+    "id": "skill-token-dd-score",
+    "title": "Token Due-Diligence Score",
+    "description": "Score any Solana token 0–100 with an A+ to F rating across five pillars — security, holder concentration, trading activity, liquidity and smart money — showing each pillar’s points and the reason behind every deduction.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-token-dd-score/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 181,
+    "requests": 7,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.overview",
+      "token.security",
+      "token.holder-distribution",
+      "token.holder-profile",
+      "token.holders",
+      "token.money-flow",
+      "token.liquidity-ohlc"
+    ],
+    "examplePrompts": [
+      "Run a due-diligence score on <TOKEN_ADDRESS>",
+      "What is the DD grade of <TOKEN_ADDRESS>, and which checks are missing?",
+      "Estimate the CU for an advanced DD review of <TOKEN_ADDRESS> without fetching data"
+    ]
+  },
+  {
+    "id": "skill-token-security",
+    "title": "Token Security Check",
+    "description": "Check a Solana token’s contract risks — mint and freeze authority, mutable metadata, transfer fees and creator holding, plus provider-reported honeypot and LP-lock flags — with each check marked observed or unknown.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-token-security/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 30,
+    "requests": 1,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.security"
+    ],
+    "examplePrompts": [
+      "Is <TOKEN_ADDRESS> mintable or freezeable?",
+      "Run a quick security check on <TOKEN_ADDRESS> before I trade it",
+      "Does <TOKEN_ADDRESS> charge a transfer fee?"
+    ]
+  },
+  {
+    "id": "skill-token-stats",
+    "title": "Token Stats",
+    "description": "Get a Solana token’s full stats in one run — price, market cap, FDV, supply, liquidity, holder count and number of markets — plus trades, buys/sells, volume and unique buyers/sellers from 1m to 24h, each with change vs the previous period.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-token-stats/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 30,
+    "requests": 2,
+    "lowestPlan": "Standard",
+    "operations": [
+      "token.overview",
+      "token.trade-data"
+    ],
+    "examplePrompts": [
+      "Give me a market snapshot of <TOKEN_ADDRESS>",
+      "Compare the last hour of trading on <TOKEN_ADDRESS> with the last 24 hours",
+      "What are the market cap, FDV and liquidity of <TOKEN_ADDRESS>?"
+    ]
+  },
+  {
+    "id": "skill-top-holder-analysis",
+    "title": "Top Holder Analysis",
+    "description": "Break down a Solana token’s top holders by share of supply with top-N concentration, and group holders by tag — dev, sniper, bundler, insider — showing each group’s holding, buy/sell volume, average buy price and PnL.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-top-holder-analysis/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 30,
+    "requests": 1,
+    "lowestPlan": "Lite",
+    "operations": [
+      "token.holder-distribution"
+    ],
+    "examplePrompts": [
+      "Who are the top 10 holders of <TOKEN_ADDRESS>?",
+      "How much of <TOKEN_ADDRESS>'s supply do the top 10 wallets hold?",
+      "Are snipers or insiders holding <TOKEN_ADDRESS>?"
+    ]
+  },
+  {
+    "id": "skill-top-trader-analysis",
+    "title": "Top Trader Analysis",
+    "description": "List up to 10 top traders of a Solana token over 30m to all-time, sorted by volume, trades or PnL, showing buy/sell volume, trade count, realized, unrealized and total PnL, and wallet tags such as sniper, insider or smart trader.",
+    "category": "token",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-top-trader-analysis/SKILL.md",
+    "subject": "token",
+    "estimatedCu": 30,
+    "requests": 1,
+    "lowestPlan": "Standard",
+    "operations": [
+      "token.top-traders"
+    ],
+    "examplePrompts": [
+      "Who were the most profitable traders of <TOKEN_ADDRESS> in the last 24 hours?",
+      "Show the top 10 wallets by volume on <TOKEN_ADDRESS> this week",
+      "Which top traders of <TOKEN_ADDRESS> still hold a position?"
+    ]
+  },
+  {
+    "id": "skill-trending-list",
+    "title": "Token Trending",
+    "description": "Rank trending Solana tokens by trending rank, volume or liquidity over 1h to 24h, showing price, price and volume change, market cap, FDV and liquidity.",
+    "category": "discover",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-trending-list/SKILL.md",
+    "subject": "none",
+    "estimatedCu": 50,
+    "requests": 1,
+    "lowestPlan": "Standard",
+    "operations": [
+      "market.token-list"
+    ],
+    "examplePrompts": [
+      "Show me the top 20 Solana tokens by 24h volume",
+      "Which pump.fun tokens have the most liquidity right now?",
+      "Rank Solana tokens by Birdeye trending over the last 4 hours, and estimate the CU first"
+    ]
+  },
+  {
+    "id": "skill-wallet-analysis",
+    "title": "Wallet Analysis",
+    "description": "Deep-dive a Solana wallet’s portfolio and performance — holdings, realized and unrealized PnL, ROI, win rate and per-token PnL from 24h to all-time — plus the wallet that first funded it.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-wallet-analysis/SKILL.md",
+    "subject": "wallet",
+    "estimatedCu": 240,
+    "requests": 9,
+    "lowestPlan": "Lite",
+    "operations": [
+      "portfolio.pnl-summary",
+      "portfolio.pnl-details",
+      "portfolio.holdings",
+      "portfolio.first-funded",
+      "portfolio.transactions"
+    ],
+    "examplePrompts": [
+      "Analyze wallet <WALLET_ADDRESS>",
+      "Show the 7d and 30d PnL of <WALLET_ADDRESS> separately",
+      "What does <WALLET_ADDRESS> hold right now, and what has it traded recently?"
+    ]
+  },
+  {
+    "id": "skill-wallet-score",
+    "title": "Wallet Score",
+    "description": "Score any Solana wallet 0–100 on profitability, consistency, trade quality and activity, showing PnL, win rate and the breakdown behind each component.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-wallet-score/SKILL.md",
+    "subject": "wallet",
+    "estimatedCu": 150,
+    "requests": 6,
+    "lowestPlan": "Lite",
+    "operations": [
+      "portfolio.pnl-summary",
+      "portfolio.pnl-details",
+      "portfolio.holdings",
+      "portfolio.first-funded"
+    ],
+    "examplePrompts": [
+      "Score wallet <WALLET_ADDRESS> on Solana",
+      "How strong is <WALLET_ADDRESS> as a trader? Show the score breakdown.",
+      "Estimate the CU to score <WALLET_ADDRESS> without holdings"
+    ]
+  },
+  {
+    "id": "skill-wallet-style",
+    "title": "Wallet Style",
+    "description": "Tag a Solana wallet’s trading style from trade frequency and PnL profile, with a style label and the numbers behind it.",
+    "category": "wallet",
+    "compatibility": false,
+    "chains": "solana",
+    "path": "packages/birdeye-skills/skills/skill-wallet-style/SKILL.md",
+    "subject": "wallet",
+    "estimatedCu": 140,
+    "requests": 4,
+    "lowestPlan": "Lite",
+    "operations": [
+      "portfolio.pnl-summary",
+      "portfolio.pnl-details",
+      "portfolio.first-funded",
+      "portfolio.transactions"
+    ],
+    "examplePrompts": [
+      "What kind of trader is <WALLET_ADDRESS>?",
+      "Classify the trading style of <WALLET_ADDRESS> over the last 7 days",
+      "How often does <WALLET_ADDRESS> trade, and is it profitable?"
+    ]
+  },
+  {
+    "id": "token-duediligence",
+    "title": "token-duediligence",
+    "description": "Compatibility alias of skill-token-dd-score (prefer that skill for new installs). Calculate or explain Birdeye Token Due-Diligence Score for a Solana token, including advanced liquidity and holder evidence, or re-score a saved run locally at zero CU.",
+    "category": "token",
+    "compatibility": true,
+    "chains": "",
+    "path": "packages/birdeye-skills/skills/token-duediligence/SKILL.md"
+  }
+]

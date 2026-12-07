@@ -1,0 +1,8 @@
+# Paths in .gitignore are skipped too.
+# Generated or hashed content: regenerate with the sync scripts instead of formatting.
+knowledge/
+catalog/
+tests/fixtures/
+package-lock.json
+# Prose: tables and wording are reviewed by hand.
+*.md
