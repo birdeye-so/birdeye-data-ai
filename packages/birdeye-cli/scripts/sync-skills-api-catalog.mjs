@@ -1,6 +1,6 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { resolve } from "node:path";
-import { createResourceCatalog, root } from "./lib/catalog.mjs";
+import { apps, createResourceCatalog, root } from "./lib/catalog.mjs";
 import { syncSkillPackages } from "./lib/skill-packages.mjs";
 import { loadSkillRuntime } from "./lib/skill-runtime.mjs";
 import { skillDetails } from "./lib/skill-details.mjs";
@@ -11,7 +11,7 @@ const runtime = await loadSkillRuntime();
 const definitions = new Map(
   runtime.workflowCatalog().map((item) => [item.kind, item]),
 );
-const destination = resolve(root, "apps/skills-api/catalog.json");
+const destination = resolve(apps, "skills-api/catalog.json");
 const temporary = `${destination}.${process.pid}.tmp`;
 await writeFile(
   temporary,
@@ -30,7 +30,7 @@ await writeFile(
 );
 await rename(temporary, destination);
 await writeFile(
-  resolve(root, "apps/skills-api/src/skill-identity.ts"),
+  resolve(apps, "skills-api/src/skill-identity.ts"),
   "// Generated from src/skill-identity.ts by skills-api:sync. Do not edit.\n" +
     (await readFile(resolve(root, "src/skill-identity.ts"), "utf8")),
 );

@@ -1,15 +1,19 @@
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
-const destination = process.argv[2] || "dist/browser";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+// Sources come from this package (web/, src/); the destination is relative to the caller's directory.
+const cli = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const from = (path) => resolve(cli, path);
+const destination = process.argv[2] || from("dist/browser");
 await mkdir(destination, { recursive: true });
 const replacements = new Map([
-  [resolve("web/api.ts"), resolve("web/browser/api.ts")],
-  [resolve("web/storage-gate.tsx"), resolve("web/browser/gate.tsx")],
-  [resolve("src/config.ts"), resolve("web/browser/config.ts")],
+  [from("web/api.ts"), from("web/browser/api.ts")],
+  [from("web/storage-gate.tsx"), from("web/browser/gate.tsx")],
+  [from("src/config.ts"), from("web/browser/config.ts")],
 ]);
 const result = await build({
-  entryPoints: ["web/main.tsx"],
+  entryPoints: [from("web/main.tsx")],
   bundle: true,
   outdir: destination,
   minify: true,
@@ -43,7 +47,7 @@ if (
   )
 )
   throw new Error("Server persistence leaked into browser bundle.");
-let html = await readFile("web/index.html", "utf8");
+let html = await readFile(from("web/index.html"), "utf8");
 html = html
   .replace('href="/main.css"', 'href="./main.css"')
   .replace('src="/main.js"', 'src="./main.js"');

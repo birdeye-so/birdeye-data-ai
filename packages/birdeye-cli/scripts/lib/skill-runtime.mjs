@@ -58,7 +58,7 @@ function basePublicSkill(item) {
         preview_command: `${run} --estimate-cu`,
         run_command: run,
         result: item.produces,
-        install_command: `npx skills add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --skill ${item.kind} --global`,
+        install_command: `npx skills add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --skill ${item.kind} --global`,
       },
     };
   }
@@ -95,7 +95,7 @@ function basePublicSkill(item) {
       preview_command: `${run} --estimate-cu`,
       run_command: run,
       result: item.produces,
-      install_command: `npx skills add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --skill ${item.kind} --global`,
+      install_command: `npx skills add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --skill ${item.kind} --global`,
     },
   };
 }

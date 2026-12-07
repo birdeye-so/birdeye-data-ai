@@ -24,7 +24,7 @@ All are data reports. For a composite token risk score use Token Due-Diligence S
 Install `birdeye-cli` with Node.js >=22.16 and configure your Birdeye API key locally with `birdeye-cli config init`. Install the instruction package separately, for example:
 
 ```bash
-npx skills add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --skill skill-kol-signal --global
+npx skills add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --skill skill-kol-signal --global
 birdeye-cli case skill-kol-signal --address <SOLANA_TOKEN> --depth full --estimate-cu
 birdeye-cli case skill-kol-signal --address <SOLANA_TOKEN> --depth full --max-cu 60 --format table
 ```

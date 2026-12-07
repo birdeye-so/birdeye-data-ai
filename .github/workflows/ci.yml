@@ -22,7 +22,7 @@ jobs:
         working-directory: packages/birdeye-cli
         run: |
           npm ci
-          npm --prefix apps/skills-api ci
+          npm --prefix ../../apps/skills-api ci
           npm run skills-api:build
           npm test
       - name: Root unit tests

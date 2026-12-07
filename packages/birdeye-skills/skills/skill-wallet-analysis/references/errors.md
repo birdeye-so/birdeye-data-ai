@@ -8,6 +8,6 @@
 | `429` | Rate limit; wallet endpoints allow 5 requests/s and 75/min on every plan | Wait and retry with backoff; run skills one at a time |
 | `CU_BUDGET_EXCEEDED` | Estimate is above `--max-cu` | Show the estimate; narrow inputs (`--limit`, `--scan-limit`) or ask before raising the cap |
 | `INVALID_INPUT` | Missing or malformed input (address, window, wallet list) | Read the message; run `birdeye-cli case <skill> --help` |
-| Monthly CU used up | Account allowance reached | `birdeye-cli usage credits` (1 CU) shows usage and remaining CU for the cycle; ask the user to top up or upgrade at https://data.birdeye.so; see [cost and credits](https://github.com/birdeye-so/birdeye-data/blob/main/docs/cost-and-credits.md) |
+| Monthly CU used up | Account allowance reached | `birdeye-cli usage credits` (1 CU) shows usage and remaining CU for the cycle; ask the user to top up or upgrade at https://data.birdeye.so; see [cost and credits](https://github.com/birdeye-so/birdeye-data-ai/blob/main/docs/cost-and-credits.md) |
 | `success: true` but empty data | Address not indexed on that chain, or too new | Confirm the chain and address; report "no data", not "safe" |
 | Partial result | Some sources failed or were skipped | Report which checks are missing; never treat a missing check as passed |

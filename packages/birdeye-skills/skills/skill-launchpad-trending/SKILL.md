@@ -3,7 +3,7 @@ name: skill-launchpad-trending
 description: "Scan Solana launchpad tokens — Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC — by launch stage or bonding-curve progress, filtered by liquidity, showing progress, creator, liquidity and trading activity."
 ---
 
-<!-- Generated from src/workflows/skill-launchpad-trending/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-launchpad-trending/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Token Launchpad Trending
 

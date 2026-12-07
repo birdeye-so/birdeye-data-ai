@@ -97,11 +97,11 @@ for (const job of jobs) {
   });
 }
 await writeFile(
-  "apps/landing/public/demo-snapshots.json",
+  "../../apps/landing/public/demo-snapshots.json",
   JSON.stringify(
     { schemaVersion: 1, capturedAt: new Date().toISOString(), captures },
     null,
     2,
   ) + "\n",
 );
-console.log("Saved full responses to apps/landing/public/demo-snapshots.json");
+console.log("Saved full responses to ../../apps/landing/public/demo-snapshots.json");

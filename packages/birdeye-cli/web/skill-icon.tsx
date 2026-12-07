@@ -1,5 +1,5 @@
 import React from "react";
-import { skillIconName } from "../apps/skills-api/src/icons";
+import { skillIconName } from "../../../apps/skills-api/src/icons";
 
 // Lucide (ISC) shapes behind the Skills API icon_url, inlined because the CSP blocks remote images.
 // A string is a path `d`; a tuple is another SVG element.

@@ -1,12 +1,12 @@
 {
-  "name": "birdeye-data",
+  "name": "birdeye-data-ai",
   "private": true,
   "description": "Official Birdeye Data toolkit for developers and AI agents: MCP, CLI and skills.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/birdeye-so/birdeye-data.git"
+    "url": "git+https://github.com/birdeye-so/birdeye-data-ai.git"
   },
   "homepage": "https://data.birdeye.so/docs",
   "engines": {

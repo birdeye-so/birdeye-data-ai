@@ -26,11 +26,11 @@
     "path": "/defi/v3/all-time/trades/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple",
     "chains": "All chains",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(10 * count^0.8)"
+      "rule": "ceil(10 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-defi-v3-all-time-trades-multiple.md"
@@ -43,7 +43,7 @@
     "method": "GET",
     "path": "/v1/wallet/token_balance",
     "docs": "https://data.birdeye.so/docs/data-api/balance-transfer/get-v1-wallet-token-balance",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood, Ethereum, Base, BSC",
     "lowestPlan": "Lite",
     "mcp": true,
     "cu": {
@@ -61,12 +61,12 @@
     "method": "GET",
     "path": "/wallet/v2/balance-change",
     "docs": "https://data.birdeye.so/docs/data-api/balance-transfer/get-wallet-v2-balance-change",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Standard",
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "8 CU"
+      "rule": "10 CU"
     },
     "cli": [],
     "page": "docs/api/get-wallet-v2-balance-change.md"
@@ -102,7 +102,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "8 CU"
+      "rule": "10 CU"
     },
     "cli": [],
     "page": "docs/api/post-token-v1-transfer.md"
@@ -115,12 +115,12 @@
     "method": "POST",
     "path": "/wallet/v2/token-balance",
     "docs": "https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-token-balance",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Lite",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(10 * token_count^0.8)"
+      "rule": "ceil(10 * token_count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-wallet-v2-token-balance.md"
@@ -156,7 +156,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "8 CU"
+      "rule": "10 CU"
     },
     "cli": [],
     "page": "docs/api/post-wallet-v2-transfer.md"
@@ -165,7 +165,7 @@
     "id": "get-defi-networks",
     "api": "Data API",
     "group": "Blockchain",
-    "title": "Supported Networks",
+    "title": "Supported Networks (API)",
     "method": "GET",
     "path": "/defi/networks",
     "docs": "https://data.birdeye.so/docs/data-api/blockchain/get-defi-networks",
@@ -215,7 +215,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "30 CU"
+      "rule": "35 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-token-creation-info.md"
@@ -233,7 +233,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -275,11 +275,11 @@
     "path": "/defi/v3/token/fee/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-multiple",
     "chains": "Solana",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(3 * count^0.8)"
+      "rule": "ceil(5 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-fee-multiple.md"
@@ -297,7 +297,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "3 CU"
+      "rule": "5 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-fee-single.md"
@@ -310,7 +310,7 @@
     "method": "GET",
     "path": "/defi/v3/token/holder",
     "docs": "https://data.birdeye.so/docs/data-api/holder/get-defi-v3-token-holder",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Standard",
     "mcp": true,
     "cu": {
@@ -402,7 +402,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [],
     "page": "docs/api/get-token-v1-holder-chart.md"
@@ -415,12 +415,12 @@
     "method": "GET",
     "path": "/token/v1/holder-positions",
     "docs": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Standard",
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -438,12 +438,12 @@
     "method": "GET",
     "path": "/token/v1/holder-profile",
     "docs": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Standard",
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -512,7 +512,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(30 * wallet_count^0.8)"
+      "rule": "ceil(30 * wallet_count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-token-v1-holder-batch.md"
@@ -525,7 +525,7 @@
     "method": "GET",
     "path": "/defi/v3/token/meme/detail/single",
     "docs": "https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-detail-single",
-    "chains": "Solana, BSC, Monad",
+    "chains": "Solana, BSC, Monad, Robinhood",
     "lowestPlan": "Lite",
     "mcp": true,
     "cu": {
@@ -548,7 +548,7 @@
     "method": "GET",
     "path": "/defi/v3/token/meme/list",
     "docs": "https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list",
-    "chains": "Solana, BSC, Monad",
+    "chains": "Solana, BSC, Monad, Robinhood",
     "lowestPlan": "Lite",
     "mcp": true,
     "cu": {
@@ -594,7 +594,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; default: 35 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-history-price.md"
@@ -603,7 +603,7 @@
     "id": "get-defi-multi-price",
     "api": "Data API",
     "group": "Price & OHLCV",
-    "title": "Price - Multiple",
+    "title": "Price - Multiple (GET)",
     "method": "GET",
     "path": "/defi/multi_price",
     "docs": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-multi-price",
@@ -612,7 +612,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(3 * count^0.8)"
+      "rule": "ceil(3 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-multi-price.md"
@@ -630,7 +630,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; default: 35 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-ohlcv-base-quote.md"
@@ -648,7 +648,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; default: 35 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-ohlcv-pair.md"
@@ -666,7 +666,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; default: 35 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-ohlcv.md"
@@ -684,7 +684,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "5 CU"
+      "rule": "7 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-price-volume-single.md"
@@ -725,7 +725,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed/batch",
-      "rule": "5 CU; with count: ceil(5 * count^0.5)"
+      "rule": "ceil(5 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-liquidity-history-pair.md"
@@ -743,7 +743,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic-by-resolution",
-      "rule": "1m base 20 CU, 4h base 50 CU, 1D base 200 CU; depth multiplier: <=100 x1, <=300 x2, <=500 x3; lookback multiplier: <1 day x1, 1-100 days x1.5, >100 days x3; formula: ceil(base * depth * lookback)"
+      "rule": "dynamic-by-resolution"
     },
     "cli": [
       {
@@ -766,7 +766,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic-by-resolution",
-      "rule": "1m base 20 CU; depth multiplier: <=100 x1, <=300 x2, <=500 x3; lookback multiplier: <1 day x1, 1-100 days x1.5, >100 days x3; formula: ceil(base * depth * lookback)"
+      "rule": "dynamic-by-resolution"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-liquidity-ohlc-pair.md"
@@ -784,7 +784,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic-by-resolution",
-      "rule": "1m base 20 CU, 4h base 50 CU, 1D base 200 CU; depth multiplier: <=100 x1, <=300 x2, <=500 x3; lookback multiplier: <1 day x1, 1-100 days x1.5, >100 days x3; formula: ceil(base * depth * lookback)"
+      "rule": "dynamic-by-resolution"
     },
     "cli": [
       {
@@ -807,7 +807,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU; default: 40 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-ohlcv-pair.md"
@@ -825,7 +825,7 @@
     "mcp": true,
     "cu": {
       "model": "dynamic",
-      "rule": "<=100: 12 CU; <=300: 25 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU; default: 40 CU"
+      "rule": "<=100: 25 CU; <=300: 30 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU"
     },
     "cli": [
       {
@@ -839,7 +839,7 @@
     "id": "post-defi-multi-price",
     "api": "Data API",
     "group": "Price & OHLCV",
-    "title": "Price - Multiple",
+    "title": "Price - Multiple (POST)",
     "method": "POST",
     "path": "/defi/multi_price",
     "docs": "https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-multi-price",
@@ -848,7 +848,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(3 * count^0.8)"
+      "rule": "ceil(3 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-defi-multi-price.md"
@@ -866,7 +866,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(5 * count^0.8)"
+      "rule": "ceil(7 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-defi-price-volume-multi.md"
@@ -884,7 +884,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(5 * token_count^0.8)"
+      "rule": "ceil(5 * token_count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-defi-v3-liquidity-latest-token.md"
@@ -902,7 +902,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "20 CU"
+      "rule": "25 CU"
     },
     "cli": [
       {
@@ -916,7 +916,7 @@
     "id": "get-utils-v1-credits",
     "api": "Data API",
     "group": "Search & Utils",
-    "title": "Utils - Credits Usage of current account",
+    "title": "Utils - Credits Usage of Current Account",
     "method": "GET",
     "path": "/utils/v1/credits",
     "docs": "https://data.birdeye.so/docs/data-api/search-utils/get-utils-v1-credits",
@@ -948,7 +948,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -1017,7 +1017,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "15 CU"
+      "rule": "18 CU"
     },
     "cli": [
       {
@@ -1036,11 +1036,11 @@
     "path": "/defi/v3/pair/overview/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-multiple",
     "chains": "Solana, Fogo",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(15 * pair_count^0.8)"
+      "rule": "ceil(15 * pair_count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-pair-overview-multiple.md"
@@ -1058,7 +1058,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "15 CU"
+      "rule": "18 CU"
     },
     "cli": [
       {
@@ -1081,7 +1081,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "5 CU"
+      "rule": "8 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-price-stats-single.md"
@@ -1099,7 +1099,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(15 * count^0.8)"
+      "rule": "ceil(15 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-exit-liquidity-multiple.md"
@@ -1131,11 +1131,11 @@
     "path": "/defi/v3/token/market-data/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple",
     "chains": "All chains",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(8 * count^0.8)"
+      "rule": "ceil(10 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-market-data-multiple.md"
@@ -1153,7 +1153,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "8 CU"
+      "rule": "10 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-market-data.md"
@@ -1171,7 +1171,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(3 * count^0.8)"
+      "rule": "ceil(3 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-meta-data-multiple.md"
@@ -1203,11 +1203,11 @@
     "path": "/defi/v3/token/trade-data/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-multiple",
     "chains": "All chains",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(10 * count^0.8)"
+      "rule": "ceil(12 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-defi-v3-token-trade-data-multiple.md"
@@ -1225,7 +1225,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "10 CU"
+      "rule": "12 CU"
     },
     "cli": [
       {
@@ -1244,11 +1244,11 @@
     "path": "/defi/v3/price/stats/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/stats/post-defi-v3-price-stats-multiple",
     "chains": "All chains",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(5 * count^0.8)"
+      "rule": "ceil(8 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-defi-v3-price-stats-multiple.md"
@@ -1284,7 +1284,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "20 CU"
+      "rule": "25 CU"
     },
     "cli": [
       {
@@ -1307,7 +1307,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "20 CU"
+      "rule": "25 CU"
     },
     "cli": [
       {
@@ -1326,7 +1326,7 @@
     "path": "/defi/v3/token/list/scroll",
     "docs": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll",
     "chains": "All chains",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "fixed",
@@ -1371,7 +1371,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "10 CU"
+      "rule": "12 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-txs-pair-seek-by-time.md"
@@ -1407,7 +1407,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "10 CU"
+      "rule": "12 CU"
     },
     "cli": [],
     "page": "docs/api/get-defi-txs-token-seek-by-time.md"
@@ -1533,7 +1533,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "10 CU"
+      "rule": "12 CU"
     },
     "cli": [
       {
@@ -1592,7 +1592,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(30 * count^0.8)"
+      "rule": "ceil(30 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-identity-v1-multiple.md"
@@ -1610,7 +1610,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -1633,7 +1633,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "25 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -1710,12 +1710,12 @@
     "method": "GET",
     "path": "/wallet/v2/current-net-worth",
     "docs": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth",
-    "chains": "Solana",
+    "chains": "Solana, Robinhood",
     "lowestPlan": "Standard",
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "20 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -1833,7 +1833,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(10 * count^0.8)"
+      "rule": "ceil(30 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-wallet-v2-pnl-multiple.md"
@@ -1851,7 +1851,7 @@
     "mcp": true,
     "cu": {
       "model": "fixed",
-      "rule": "20 CU"
+      "rule": "30 CU"
     },
     "cli": [
       {
@@ -1874,7 +1874,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(10 * count^0.8)"
+      "rule": "ceil(10 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/get-wallet-v2-pnl.md"
@@ -1888,11 +1888,11 @@
     "path": "/wallet/v2/net-worth-summary/multiple",
     "docs": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple",
     "chains": "Solana",
-    "lowestPlan": "Business",
+    "lowestPlan": "Premium",
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(20 * count^0.8)"
+      "rule": "ceil(25 * count^0.5)"
     },
     "cli": [],
     "page": "docs/api/post-wallet-v2-net-worth-summary-multiple.md"
@@ -1933,7 +1933,7 @@
     "mcp": true,
     "cu": {
       "model": "batch",
-      "rule": "ceil(40 * wallet_count^0.8)"
+      "rule": "ceil(40 * wallet_count^0.5)"
     },
     "cli": [
       {

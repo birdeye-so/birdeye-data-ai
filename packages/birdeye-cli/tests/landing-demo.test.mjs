@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 const bundle = await build({
-  entryPoints: ["apps/landing/components/birdeye-docs/demo-script.ts"],
+  entryPoints: ["../../apps/landing/components/birdeye-docs/demo-script.ts"],
   bundle: true,
   write: false,
   platform: "node",
@@ -13,7 +13,7 @@ const { buildDemoScripts } = await import(
   `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`
 );
 const snapshot = JSON.parse(
-  await readFile("apps/landing/public/demo-snapshots.json", "utf8"),
+  await readFile("../../apps/landing/public/demo-snapshots.json", "utf8"),
 );
 const scripts = buildDemoScripts();
 test("guided stories retain a real run and its matching budget", () => {
@@ -46,7 +46,7 @@ test("highlights preserve financial meaning, units, and unknown controls", () =>
 });
 test("offline export matches the guided stories", async () => {
   const exported = JSON.parse(
-    await readFile("apps/landing/public/demo-script.json", "utf8"),
+    await readFile("../../apps/landing/public/demo-script.json", "utf8"),
   );
   assert.equal(exported.illustrative, false);
   assert.deepEqual(exported.scripts, scripts);

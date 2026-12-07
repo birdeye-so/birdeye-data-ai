@@ -4,4 +4,10 @@ node_modules/
 !.env.example
 .DS_Store
 *.tgz
+
+# Generated app builds
+apps/*/dist/
+apps/skills-api/public/
+
+# Local Claude Code settings
 .claude/settings.local.json

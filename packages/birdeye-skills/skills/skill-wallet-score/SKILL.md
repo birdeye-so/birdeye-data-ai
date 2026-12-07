@@ -3,7 +3,7 @@ name: skill-wallet-score
 description: "Score any Solana wallet 0–100 on profitability, consistency, trade quality and activity, showing PnL, win rate and the breakdown behind each component."
 ---
 
-<!-- Generated from src/workflows/skill-wallet-score/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-wallet-score/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Wallet Score
 

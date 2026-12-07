@@ -5,13 +5,13 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { startBrowserInterface } from "../dist/interface/browser-server.js";
 await build({
-  entryPoints: ["apps/skills-api/src/server.ts"],
+  entryPoints: ["../../apps/skills-api/src/server.ts"],
   outfile: ".test-dist/category-api.mjs",
   bundle: true,
   platform: "node",
   format: "esm",
 });
-process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
 process.env.SKILL_STATS_DB_PATH = ":memory:";
 const { createSkillServer } = await import("../.test-dist/category-api.mjs");
 const api = createSkillServer({ demoDirectory: resolve("dist/browser") }),

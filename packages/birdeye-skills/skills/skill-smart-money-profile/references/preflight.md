@@ -3,7 +3,7 @@
 Run these checks in order. Stop at the first failure and tell the user what to fix.
 
 1. **CLI installed.** `birdeye-cli --version` prints a version. If not, install it (Node.js 22.16+):
-   `git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"`
+   `git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"`
 2. **Key configured.** `birdeye-cli doctor --short` reports a key. If not, ask the user to run `birdeye-cli config init` (hidden prompt) or export `BIRDEYE_API_KEY` in their own shell. Never ask for the key in chat.
 3. **Input is valid.** Token and wallet addresses match the chain: Solana base58 (32–44 chars) or EVM `0x` + 40 hex. Check the skill's supported chains; most skills are Solana-only.
 4. **Plan covers the calls.** The skill's *Lowest plan* (in its SKILL.md) must be at or below the user's plan. Otherwise calls return `403`.

@@ -3,7 +3,7 @@ name: skill-kline-pattern
 description: "Read a Solana token’s candlestick chart at a chosen resolution and window, detect the price pattern, score it 0–100 and mark observed support and resistance levels."
 ---
 
-<!-- Generated from src/workflows/skill-kline-pattern/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-kline-pattern/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Token Kline Pattern
 

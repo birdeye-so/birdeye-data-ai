@@ -14,7 +14,7 @@ npm run build
 npm pack
 npm install --global ./birdeye-cli-0.4.0.tgz
 birdeye-cli config init
-npx skills add ./skills --skill skill-price-surge --global
+npx skills add ./packages/birdeye-skills/skills --skill skill-price-surge --global
 ```
 
 Use the tarball filename printed by `npm pack`. The skill installer installs instructions; the CLI and API key are configured separately. Enter the API key in the local hidden prompt, never in a chat. For automation, use `BIRDEYE_API_KEY`. With a source build, replace `birdeye-cli` with `node dist/index.js`.

@@ -3,7 +3,7 @@ name: skill-smart-wallets
 description: "Discover smart-money wallets on Solana from the top traders of Birdeye’s smart-money tokens, with a deduplicated shortlist and fast, standard or deep scan depth."
 ---
 
-<!-- Generated from src/workflows/skill-smart-wallets/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-smart-wallets/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Smart Wallets
 

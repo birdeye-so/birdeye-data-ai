@@ -3,7 +3,7 @@ name: skill-smart-money-profile
 description: "Profile a Solana wallet in one run — 7-day and 30-day PnL, win rate, positions, holdings, swaps and net-worth history."
 ---
 
-<!-- Generated from src/workflows/skill-smart-money-profile/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-smart-money-profile/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Smart Money Profile
 

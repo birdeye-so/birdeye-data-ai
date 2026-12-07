@@ -27,10 +27,11 @@ test-results/
 /PRODUCT.md
 /DESIGN.md
 /.impeccable/
-/knowledge/birdeye/cli/docs/research/
 /in.md
 /archive/
 /.github/workflows/
 
-# Generated browser assets served by Skills API
-/apps/skills-api/public/
+
+# Built from the repository root (spec/pricing, docs/, packages/birdeye-skills, LICENSE) by npm run build
+/knowledge/
+/LICENSE

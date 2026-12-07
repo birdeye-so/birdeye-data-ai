@@ -18,12 +18,12 @@ import { DatabaseSync } from "node:sqlite";
 test("bundled API catalog exposes current skills with complete detail content", async () => {
   const current = await createResourceCatalog();
   const bundled = JSON.parse(
-    await readFile("apps/skills-api/catalog.json", "utf8"),
+    await readFile("../../apps/skills-api/catalog.json", "utf8"),
   );
   assert.deepEqual(bundled.categories, current.categories);
   assert.equal(bundled.schemaVersion, 4);
   assert.equal(
-    await readFile("apps/skills-api/src/skill-identity.ts", "utf8"),
+    await readFile("../../apps/skills-api/src/skill-identity.ts", "utf8"),
     "// Generated from src/skill-identity.ts by skills-api:sync. Do not edit.\n" +
       (await readFile("src/skill-identity.ts", "utf8")),
   );
@@ -67,7 +67,7 @@ test("bundled API catalog exposes current skills with complete detail content", 
     assert.equal(skill.description, content[skill.id].description);
     for (const useCase of content[skill.id].use_cases)
       assert.ok(skill.usage.instructions.includes(useCase));
-    const markdown = await readFile(`skills/${skill.id}/SKILL.md`, "utf8");
+    const markdown = await readFile(`../birdeye-skills/skills/${skill.id}/SKILL.md`, "utf8");
     assert.ok(markdown.includes(content[skill.id].description));
     for (const limit of content[skill.id].limitations)
       assert.ok(markdown.includes(limit));
@@ -146,10 +146,10 @@ test("skill API filters catalog, persists independent counters, and rejects inva
   const previousDb = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
-  process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
   try {
     const { listSkills: GET, recordSkillAction } = await bundle(
-      "apps/skills-api/src/api.ts",
+      "../../apps/skills-api/src/api.ts",
       resolve(directory, "api.mjs"),
     );
     const view = { POST: (request) => recordSkillAction(request, "view") };
@@ -280,7 +280,7 @@ test("SQLite increments are atomic across competing processes and survive reopen
   try {
     const modulePath = resolve(directory, "store.mjs");
     const { openSkillStats } = await bundle(
-      "apps/skills-api/src/store.ts",
+      "../../apps/skills-api/src/store.ts",
       modulePath,
     );
     const dbPath = resolve(directory, "stats.sqlite");
@@ -338,12 +338,12 @@ test("standalone HTTP server exposes routes, CORS preflight, and bounded request
   const directory = await mkdtemp(resolve(tmpdir(), "skill-http-"));
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   const previousDb = process.env.SKILL_STATS_DB_PATH;
-  process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
   let server;
   try {
     const { createSkillServer } = await bundle(
-      "apps/skills-api/src/server.ts",
+      "../../apps/skills-api/src/server.ts",
       resolve(directory, "server.mjs"),
     );
     await writeFile(
@@ -528,7 +528,7 @@ test("standalone HTTP server exposes routes, CORS preflight, and bounded request
     );
     assert.match(skill.usage.install_command, /--skill skill-token-dd-score /);
     const catalog = JSON.parse(
-      await readFile("apps/skills-api/catalog.json", "utf8"),
+      await readFile("../../apps/skills-api/catalog.json", "utf8"),
     );
     for (const expected of catalog.skills) {
       const response = await post("/agent/api/skills/view", {
@@ -591,7 +591,7 @@ test("deployed counters remain intact and a local typed-counter migration is app
   const directory = await mkdtemp(resolve(tmpdir(), "skills-upgrade-"));
   try {
     const { openSkillStats } = await bundle(
-      "apps/skills-api/src/store.ts",
+      "../../apps/skills-api/src/store.ts",
       resolve(directory, "store.mjs"),
     );
     for (const typed of [false, true]) {
@@ -639,11 +639,11 @@ test("API and both demo hosts share canonical identities for all current skills 
   const previousDb = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
-  process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
   let server, preview;
   try {
     const { createSkillServer } = await bundle(
-      "apps/skills-api/src/server.ts",
+      "../../apps/skills-api/src/server.ts",
       resolve(directory, "server.mjs"),
     );
     const { startBrowserInterface } =
@@ -661,7 +661,7 @@ test("API and both demo hosts share canonical identities for all current skills 
     const origin = `http://127.0.0.1:${server.address().port}`;
     preview = await startBrowserInterface("127.0.0.1:0");
     const catalog = JSON.parse(
-      await readFile("apps/skills-api/catalog.json", "utf8"),
+      await readFile("../../apps/skills-api/catalog.json", "utf8"),
     );
     let clientIndex = 1;
     const post = (action, id) =>
@@ -766,11 +766,11 @@ test("demo host configuration normalizes origins, overrides environment and igno
       (key) => [key, process.env[key]],
     ),
   );
-  process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
   try {
     const { createSkillServer } = await bundle(
-      "apps/skills-api/src/server.ts",
+      "../../apps/skills-api/src/server.ts",
       resolve(directory, "server.mjs"),
     );
     for (const invalid of [
@@ -859,7 +859,7 @@ for (const portSource of ["argument", "environment"])
     const child = spawn(
       process.execPath,
       [
-        "apps/skills-api/dist/index.js",
+        "../../apps/skills-api/dist/index.js",
         "--demo-host",
         "https://demo.example.com/",
         ...(portSource === "argument" ? ["--port", String(port)] : []),
@@ -872,7 +872,7 @@ for (const portSource of ["argument", "environment"])
             portSource === "argument"
               ? "invalid-overridden-value"
               : String(port),
-          SKILL_CATALOG_PATH: resolve("apps/skills-api/catalog.json"),
+          SKILL_CATALOG_PATH: resolve("../../apps/skills-api/catalog.json"),
           SKILL_STATS_DB_PATH: resolve(directory, "stats.sqlite"),
           SKILL_DEMO_HOST: "https://overridden.example",
         },

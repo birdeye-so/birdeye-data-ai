@@ -31,7 +31,7 @@ test("landing exposes one skill list with descriptions and usage instructions", 
     /--wallets/,
   );
   assert.match(
-    catalog.documents["docs/INSTALLATION.md"],
+    catalog.documents["docs/installation.md"],
     /npm install --global/,
   );
 });
@@ -63,33 +63,38 @@ test("source watcher regenerates JSON and preserves the last valid snapshot on i
   const fixture = await mkdtemp(resolve(tmpdir(), "landing-watch-"));
   let child;
   try {
-    for (const directory of ["src", "skills", "docs", "catalog"])
-      await cp(directory, resolve(fixture, directory), { recursive: true });
-    await mkdir(resolve(fixture, "scripts"), { recursive: true });
-    await mkdir(resolve(fixture, "apps/landing"), { recursive: true });
-    await cp("scripts/lib", resolve(fixture, "scripts/lib"), {
-      recursive: true,
-    });
+    // Monorepo layout: the CLI, published skills, root docs and apps.
+    const cli = resolve(fixture, "packages/birdeye-cli");
+    for (const directory of ["src", "catalog", "scripts/lib"])
+      await cp(directory, resolve(cli, directory), { recursive: true });
+    for (const directory of [
+      "packages/birdeye-skills/skills",
+      "packages/birdeye-skills/content",
+      "docs/workflows",
+    ])
+      await cp(resolve("../..", directory), resolve(fixture, directory), {
+        recursive: true,
+      });
+    for (const file of [
+      "docs/installation.md",
+      "docs/usage.md",
+      "apps/landing/catalog.config.json",
+    ]) {
+      await mkdir(resolve(fixture, file, ".."), { recursive: true });
+      await cp(resolve("../..", file), resolve(fixture, file));
+    }
     await cp(
       "scripts/sync-landing-catalog.mjs",
-      resolve(fixture, "scripts/sync-landing-catalog.mjs"),
+      resolve(cli, "scripts/sync-landing-catalog.mjs"),
     );
-    await cp("package.json", resolve(fixture, "package.json"));
-    await cp(
-      "apps/landing/catalog.config.json",
-      resolve(fixture, "apps/landing/catalog.config.json"),
-    );
-    await symlink(
-      resolve("node_modules"),
-      resolve(fixture, "node_modules"),
-      "dir",
-    );
+    await cp("package.json", resolve(cli, "package.json"));
+    await symlink(resolve("node_modules"), resolve(cli, "node_modules"), "dir");
     const output = resolve(fixture, "apps/landing/public/catalog.json");
     let log = "";
     child = spawn(
       process.execPath,
       ["scripts/sync-landing-catalog.mjs", "--watch"],
-      { cwd: fixture, stdio: ["ignore", "pipe", "pipe"] },
+      { cwd: cli, stdio: ["ignore", "pipe", "pipe"] },
     );
     child.stdout.on("data", (data) => {
       log += data;
@@ -112,7 +117,7 @@ test("source watcher regenerates JSON and preserves the last valid snapshot on i
     // Allow the watcher to establish its initial fingerprint before editing.
     await delay(300);
     const source = resolve(
-      fixture,
+      cli,
       "src/workflows/skill-token-dd-score/definition.ts",
     );
     await writeFile(

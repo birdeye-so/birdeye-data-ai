@@ -3,10 +3,15 @@ import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { z } from "zod";
-import { root, sourceFiles, createResourceCatalog } from "./lib/catalog.mjs";
-import { syncSkillPackages } from "./lib/skill-packages.mjs";
-export { root, sourceFiles };
-export const destination = resolve(root, "apps/landing/public/catalog.json");
+import {
+  apps,
+  root,
+  sourceFiles,
+  createResourceCatalog,
+} from "./lib/catalog.mjs";
+import { repo, skillsRoot, syncSkillPackages } from "./lib/skill-packages.mjs";
+export { apps, root, sourceFiles };
+export const destination = resolve(apps, "landing/public/catalog.json");
 const configSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -27,12 +32,15 @@ const configSchema = z
   .strict();
 export async function sourceFingerprint() {
   const files = [
-    resolve(root, "apps/landing/catalog.config.json"),
+    resolve(apps, "landing/catalog.config.json"),
     resolve(root, "package.json"),
     ...(await sourceFiles(resolve(root, "catalog"))),
     ...(await sourceFiles(resolve(root, "src"))),
-    ...(await sourceFiles(resolve(root, "skills"))),
-    ...(await sourceFiles(resolve(root, "docs"))),
+    ...(await sourceFiles(skillsRoot)),
+    ...(await sourceFiles(resolve(repo, "packages/birdeye-skills/content"))),
+    ...(await sourceFiles(resolve(repo, "docs/workflows"))),
+    resolve(repo, "docs/installation.md"),
+    resolve(repo, "docs/usage.md"),
   ];
   const hash = createHash("sha256");
   for (const file of files.sort()) {
@@ -44,7 +52,7 @@ export async function sourceFingerprint() {
 export async function createCatalog() {
   const config = configSchema.parse(
     JSON.parse(
-      await readFile(resolve(root, "apps/landing/catalog.config.json"), "utf8"),
+      await readFile(resolve(apps, "landing/catalog.config.json"), "utf8"),
     ),
   );
   const resources = await createResourceCatalog();

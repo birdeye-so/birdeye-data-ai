@@ -254,13 +254,13 @@ test("public stat requests deduplicate clients, ignore forged proxy headers and 
   const dir = await mkdtemp(join(tmpdir(), "birdeye-stat-policy-"));
   const previous = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
-  process.env.SKILL_CATALOG_PATH = resolve("apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
   process.env.SKILL_STATS_DB_PATH = join(dir, "stats.sqlite");
   let server;
   try {
     const module = join(dir, "server.mjs");
     await build({
-      entryPoints: ["apps/skills-api/src/server.ts"],
+      entryPoints: ["../../apps/skills-api/src/server.ts"],
       outfile: module,
       bundle: true,
       platform: "node",
@@ -323,7 +323,7 @@ test("stat deduplication survives reopening, separates actions and expires after
   try {
     const module = join(dir, "store.mjs");
     await build({
-      entryPoints: ["apps/skills-api/src/store.ts"],
+      entryPoints: ["../../apps/skills-api/src/store.ts"],
       outfile: module,
       bundle: true,
       platform: "node",
@@ -386,7 +386,7 @@ test("proxy trust walks from the peer and rate-limiter state is bounded and expi
   try {
     const module = join(dir, "policy.mjs");
     await build({
-      entryPoints: ["apps/skills-api/src/client-policy.ts"],
+      entryPoints: ["../../apps/skills-api/src/client-policy.ts"],
       outfile: module,
       bundle: true,
       platform: "node",

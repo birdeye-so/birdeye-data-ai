@@ -53,21 +53,21 @@ try {
     "bin/token-dd-score.mjs",
     "knowledge/birdeye/manifest.json",
     "README.md",
-    "CHANGELOG.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
-    "docs/INSTALLATION.md",
-    "docs/USAGE.md",
-    "docs/workflows/price-surge.md",
-    "docs/workflows/internal-api.md",
+    // Docs and skills live at the repository root; the package carries them in its knowledge base.
+    "knowledge/birdeye/cli/docs/installation.md",
+    "knowledge/birdeye/cli/docs/usage.md",
+    "knowledge/birdeye/cli/docs/workflows/price-surge.md",
+    "knowledge/birdeye/cli/docs/workflows/internal-api.md",
     "dist/internal-api/index.js",
     "dist/internal-api/server.js",
     "dist/internal-api/service.js",
-    "skills/skill-price-surge/references/internal-api.md",
-    "skills/skill-token-dd-score/references/internal-api.md",
+    "knowledge/birdeye/cli/skills/skill-price-surge/references/internal-api.md",
+    "knowledge/birdeye/cli/skills/skill-token-dd-score/references/internal-api.md",
     "dist/price-surge/api.js",
-    "skills/skill-price-surge/SKILL.md",
-    "skills/skill-price-surge/references/details.md",
+    "knowledge/birdeye/cli/skills/skill-price-surge/SKILL.md",
+    "knowledge/birdeye/cli/skills/skill-price-surge/references/details.md",
   ]) {
     assert.ok(files.has(required), `Missing package asset: ${required}`);
   }
@@ -162,9 +162,8 @@ try {
     "skill-kol-signal",
   ]) {
     for (const path of [
-      `skills/${id}/SKILL.md`,
-      `skills/${id}/references/details.md`,
-      `skills/${id}/skill.json`,
+      `knowledge/birdeye/cli/skills/${id}/SKILL.md`,
+      `knowledge/birdeye/cli/skills/${id}/references/details.md`,
     ])
       assert.ok(files.has(path), `Missing data-skill asset: ${path}`);
     const plan = JSON.parse(

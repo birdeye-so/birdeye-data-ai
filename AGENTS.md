@@ -14,6 +14,7 @@ Birdeye Data serves real-time and historical on-chain data (prices, OHLCV, token
 | Configure an MCP client | [`packages/birdeye-mcp/README.md`](packages/birdeye-mcp/README.md) |
 | Use the CLI | [`packages/birdeye-cli/README.md`](packages/birdeye-cli/README.md) |
 | Fix an error | [Troubleshoot](#troubleshoot) |
+| Look up a term (CU, plan, skill, case, evidence, x402…) | [`docs/glossary.md`](docs/glossary.md) |
 | Machine-readable lists | [`spec/endpoints.json`](spec/endpoints.json), [`spec/websockets.json`](spec/websockets.json), [`spec/skills.json`](spec/skills.json), [`spec/openapi/`](spec/openapi/) |
 
 ## Check what you can use
@@ -25,7 +26,7 @@ Take the first that applies:
 3. **Neither**: call REST with `curl` or your HTTP tool ([Query REST](#query-rest)). To add the CLI (Node.js ≥ 22.16; not on npm yet):
 
    ```bash
-   git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
+   git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
    ```
 
 ## Authenticate
@@ -127,13 +128,13 @@ Every call costs compute units (CU) from the user's monthly allowance; batch end
 | Calls fail after working earlier this month | Monthly CU allowance used up (no documented error code) | Check `birdeye-cli usage credits` or `GET /utils/v1/credits` (1 CU; returns `usage`, `remaining`, `overage_usage`); tell the user to upgrade or wait for the next cycle. See [`docs/cost-and-credits.md`](docs/cost-and-credits.md#when-credits-run-out) |
 | `402 Payment Required` | Called an `/x402/...` route without payment | Use the normal route with `X-API-KEY`, or pay only after the user confirms ([safety rules](#safety-rules)) |
 
-More CLI errors: [`packages/birdeye-cli/docs/USAGE.md#common-errors`](packages/birdeye-cli/docs/USAGE.md#common-errors). HTTP codes: [error handling](https://data.birdeye.so/docs/guides/error-handling).
+More CLI errors: [`docs/usage.md#common-errors`](docs/usage.md#common-errors). HTTP codes: [error handling](https://data.birdeye.so/docs/guides/error-handling).
 
 ## Working in this repo
 
-- `spec/` is the single source: pinned OpenAPI (`spec/openapi/`, refresh with `npm run spec:update`), hand-written `links.json` and `packages.json`, and the generated `endpoints.json`, `websockets.json`, `skills.json`. `scripts/sync.mjs` reads it plus `packages/birdeye-cli/` and generates `docs/api/`, `docs/websocket/`, `packages/birdeye-skills/skills/<id>/**` (except `_shared/`), `llms.txt`, `llms-full.txt` and the `<!-- BEGIN GENERATED:… -->` blocks. Edit the inputs, then run `npm run sync`. CI fails on drift via `npm run check`. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Skill text originates in `packages/birdeye-cli/src/workflows/*` and `packages/birdeye-cli/catalog/skill-content.json`: run `npm --prefix packages/birdeye-cli run skills:sync`, then `npm run sync`. `packages/birdeye-cli/skills/` and `packages/birdeye-cli/catalog/` are build inputs for the CLI; the published copies are `packages/birdeye-skills/skills/` and the root `spec/`.
-- CLI changes need an entry in `packages/birdeye-cli/CHANGELOG.md`; its glossary is `packages/birdeye-cli/CONTEXT.md`.
+- `spec/` is the single source: pinned OpenAPI (`spec/openapi/`, refresh with `npm run spec:update`), the Birdeye docs snapshot (`spec/pricing/`: CU table, plans, WebSocket pages; refresh with `npm --prefix packages/birdeye-cli run knowledge:sync`), hand-written `links.json` and `packages.json`, and the generated `endpoints.json`, `websockets.json`, `skills.json`. `scripts/sync.mjs` reads it plus the built CLI (`packages/birdeye-cli/dist`) and generates `docs/api/`, `docs/websocket/`, each skill's `README.md`, `examples/`, `scripts/`, shared `references/` and the cost section of its `SKILL.md`, `llms.txt`, `llms-full.txt` and the `<!-- BEGIN GENERATED:… -->` blocks. Edit the inputs, then run `npm run sync`. CI fails on drift via `npm run check`. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Skill text originates in `packages/birdeye-cli/src/workflows/*` and `packages/birdeye-skills/content/skill-content.json`: run `npm --prefix packages/birdeye-cli run skills:sync` (writes `SKILL.md`, `skill.json` and `references/details.md` into `packages/birdeye-skills/skills/`, the only copy of the skills), then `npm run sync`. CLI guides (`installation.md`, `usage.md`, `architecture.md`, `workflows/`) live in the root `docs/`; the landing page and Skills API live in `apps/`.
+- CLI changes need an entry in the root [`CHANGELOG.md`](CHANGELOG.md). Terms used across the repo: [`docs/glossary.md`](docs/glossary.md).
 
 ## Birdeye Data links
 

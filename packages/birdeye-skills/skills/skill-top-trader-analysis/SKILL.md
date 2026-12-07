@@ -3,7 +3,7 @@ name: skill-top-trader-analysis
 description: "List up to 10 top traders of a Solana token over 30m to all-time, sorted by volume, trades or PnL, showing buy/sell volume, trade count, realized, unrealized and total PnL, and wallet tags such as sniper, insider or smart trader."
 ---
 
-<!-- Generated from src/workflows/skill-top-trader-analysis/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-top-trader-analysis/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Top Trader Analysis
 

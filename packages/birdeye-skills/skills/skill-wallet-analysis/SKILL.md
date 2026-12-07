@@ -3,7 +3,7 @@ name: skill-wallet-analysis
 description: "Deep-dive a Solana wallet’s portfolio and performance — holdings, realized and unrealized PnL, ROI, win rate and per-token PnL from 24h to all-time — plus the wallet that first funded it."
 ---
 
-<!-- Generated from src/workflows/skill-wallet-analysis/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-wallet-analysis/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Wallet Analysis
 

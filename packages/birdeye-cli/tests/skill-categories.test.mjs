@@ -57,8 +57,9 @@ test("category field controls membership even when the old UI group disagrees", 
 });
 test("demo skill icons are the Skills API icons, inlined for every public skill", async () => {
   await build({
-    entryPoints: ["web/skill-icon.tsx", "apps/skills-api/src/icons.ts"],
+    entryPoints: ["web/skill-icon.tsx", "../../apps/skills-api/src/icons.ts"],
     outdir: ".test-dist/skill-icon",
+    outbase: "../..",
     bundle: true,
     platform: "node",
     format: "esm",
@@ -66,7 +67,7 @@ test("demo skill icons are the Skills API icons, inlined for every public skill"
     external: ["react"],
   });
   const { skillIconShapes } =
-    await import("../.test-dist/skill-icon/web/skill-icon.js");
+    await import("../.test-dist/skill-icon/packages/birdeye-cli/web/skill-icon.js");
   const { skillIconName, skillIconUrl } =
     await import("../.test-dist/skill-icon/apps/skills-api/src/icons.js");
   for (const skill of (await createResourceCatalog()).skills) {

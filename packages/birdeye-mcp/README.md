@@ -165,7 +165,7 @@ Tools mirror the [Data API](https://data.birdeye.so/docs) one-to-one. Your clien
 
 **Do I need `birdeye-cli`?** No. MCP covers single endpoint calls. Install the CLI and [skills](../birdeye-skills/README.md) for multi-step research with CU estimates and budgets.
 
-**Where is the server source?** Birdeye runs the server; this folder holds client configs and the [MCP Registry](https://registry.modelcontextprotocol.io) entry ([`server.json`](server.json)). Report problems to [bds.support@birdeye.so](mailto:bds.support@birdeye.so) or in [GitHub Issues](https://github.com/birdeye-so/birdeye-data/issues).
+**Where is the server source?** Birdeye runs the server; this folder holds client configs and the [MCP Registry](https://registry.modelcontextprotocol.io) entry ([`server.json`](server.json)). Report problems to [bds.support@birdeye.so](mailto:bds.support@birdeye.so) or in [GitHub Issues](https://github.com/birdeye-so/birdeye-data-ai/issues).
 
 ## Links
 

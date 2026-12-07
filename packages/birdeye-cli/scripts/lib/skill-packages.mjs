@@ -17,6 +17,17 @@ import {
 import { validateSkillContent } from "./skill-content.mjs";
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+export const repo = resolve(root, "../..");
+export const apps = resolve(repo, "apps");
+// Skills are published from birdeye-skills; this CLI only generates them.
+export const skillsRoot = resolve(repo, "packages/birdeye-skills/skills");
+// Definitions and catalogs use logical paths: skills/* in birdeye-skills, docs/* at the repository root.
+export const sourcePath = (path) =>
+  path.startsWith("skills/")
+    ? resolve(skillsRoot, path.slice("skills/".length))
+    : resolve(repo, path);
+// scripts/sync.mjs in the repository root appends this section to each generated SKILL.md.
+export const syncedSection = "\n\n## API calls, cost and plan\n";
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const manifestSchema = z
   .object({
@@ -44,13 +55,11 @@ function contained(parent, path) {
   );
 }
 export async function skillPackages() {
-  const entries = await readdir(resolve(root, "skills"), {
-    withFileTypes: true,
-  });
+  const entries = await readdir(skillsRoot, { withFileTypes: true });
   const packages = [];
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isDirectory()) continue;
-    const directory = resolve(root, "skills", entry.name);
+    if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
+    const directory = resolve(skillsRoot, entry.name);
     const raw = await readFile(resolve(directory, "SKILL.md"), "utf8");
     const id = slug.parse(field(raw, "name"));
     if (id !== entry.name)
@@ -80,7 +89,7 @@ export async function syncSkillPackages({ check = false } = {}) {
   validateSkillContent(definitions);
   for (const definition of definitions) {
     const skill = publicSkill(definition, { includeSupport: false });
-    const directory = resolve(root, "skills", skill.id);
+    const directory = resolve(skillsRoot, skill.id);
     const references =
       definition.guide ||
       definition.source.startsWith("skills/") ||
@@ -94,7 +103,7 @@ export async function syncSkillPackages({ check = false } = {}) {
     if (hasResearchApi)
       references["references/internal-api.md"] =
         "docs/workflows/internal-api.md";
-    let instructions = `---\nname: ${skill.id}\ndescription: ${JSON.stringify(skill.description)}\n---\n\n<!-- Generated from src/workflows/${skill.id}/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->\n\n# ${skill.title}\n\nRequires the separately installed birdeye-cli (Node.js >=22.16) and configured Birdeye credentials.\n\n## When to use\n\n${skill.description}\n\n## Input\n\n${skill.usage.input}\n\n## Use\n\n${skill.usage.instructions}\n\nPreview without API calls:\n\n\`\`\`bash\n${skill.usage.preview_command}\n\`\`\`\n\nRun after confirming the input and budget:\n\n\`\`\`bash\n${skill.usage.run_command} --max-cu <CU_BUDGET>\n\`\`\`\n\nUse \`birdeye-cli ${skill.id === "skill-price-surge" ? "price-surge" : `case ${skill.id}`} --help\` for optional flags. Run from any directory.\n\n## Result\n\n${skill.usage.result}\n\nReport sources, observation times, missing evidence and CU usage. Preserve unknown values; distinguish incomplete evidence from a passed check. These results support research, not automatic trading.\n`;
+    let instructions = `---\nname: ${skill.id}\ndescription: ${JSON.stringify(skill.description)}\n---\n\n<!-- Generated from src/workflows/${skill.id}/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->\n\n# ${skill.title}\n\nRequires the separately installed birdeye-cli (Node.js >=22.16) and configured Birdeye credentials.\n\n## When to use\n\n${skill.description}\n\n## Input\n\n${skill.usage.input}\n\n## Use\n\n${skill.usage.instructions}\n\nPreview without API calls:\n\n\`\`\`bash\n${skill.usage.preview_command}\n\`\`\`\n\nRun after confirming the input and budget:\n\n\`\`\`bash\n${skill.usage.run_command} --max-cu <CU_BUDGET>\n\`\`\`\n\nUse \`birdeye-cli ${skill.id === "skill-price-surge" ? "price-surge" : `case ${skill.id}`} --help\` for optional flags. Run from any directory.\n\n## Result\n\n${skill.usage.result}\n\nReport sources, observation times, missing evidence and CU usage. Preserve unknown values; distinguish incomplete evidence from a passed check. These results support research, not automatic trading.\n`;
     instructions += `\n${skillSupportMarkdown(definition)}\n`;
     if (definition.guide)
       instructions +=
@@ -122,7 +131,8 @@ export async function syncSkillPackages({ check = false } = {}) {
       try {
         previous = await readFile(path, "utf8");
       } catch {}
-      if (previous === content) continue;
+      if (previous?.split(syncedSection)[0].trimEnd() === content.trimEnd())
+        continue;
       if (check)
         throw new Error(
           `Stale generated skill: ${skill.id}/${name}; run npm run skills:sync`,
@@ -140,9 +150,9 @@ export async function syncSkillPackages({ check = false } = {}) {
       await writeFile(path, content);
     }
   }
-  const supportPath = resolve(root, "docs/workflows/skill-support.md");
+  const supportPath = sourcePath("docs/workflows/skill-support.md");
   const cell = (text) => text.replaceAll("|", "\\|");
-  const support = `# Skill chain support and limitations\n\n<!-- Generated from workflow definitions by npm run skills:sync. -->\n\nThis table describes the skills implemented by this CLI, not every network supported by Birdeye. Checked against the execution definitions and request catalog on 2026-10-28. The catalog contains ${definitions.length} current skills; one older instruction package remains for compatibility.\n\n${sharedSkillLimitations}\n\n## Current skills\n\n| Skill | Supported chains in this CLI | Limitations |\n| --- | --- | --- |\n${definitions.map((item) => `| [${item.title}](../../skills/${item.kind}/SKILL.md) (\`${item.kind}\`) | ${item.supportedChains.map((chain) => `\`${chain}\``).join(", ")} | ${item.limitations.map(cell).join("<br><br>")} |`).join("\n")}\n\n## Compatibility packages\n\nThese maintained instruction packages are outside the current public catalog. Their full research procedures remain Solana-only. Individual raw operation exceptions do not extend an entire package's chain support.\n\n| Package | Supported chain | Limits and current alternative |\n| --- | --- | --- |\n| [token-duediligence](../../skills/token-duediligence/SKILL.md) | \`solana\` | Compatibility entrypoint for Token Due-Diligence Score; identical mode, coverage, provisional liquidity-CU and re-score limits to \`skill-token-dd-score\`. |\n\nOlder \`case\` recipes remain callable on Solana for compatibility; they are not separately installable current skills. In particular, \`token-research\` is a legacy case ID, not an installable skill directory.\n\n## Endpoint support versus skill support\n\n\`birdeye-cli cases --short\` reports each current skill's \`supportedChains\` and \`limitations\`. \`birdeye-cli capabilities --short\` reports the implemented \`chains\` for each raw operation; its singular \`chain\` is the default. \`birdeye-cli chains\` summarizes implemented chains and scope. \`chains --refresh\` queries Birdeye's wider network list and does not enable new CLI support. Imported workflows and existing demo recipes remain Solana-only.\n\nThe raw \`market.token-list\`, \`token.security\` and \`token.top-traders\` operations support the five Price Surge chains. Other raw operations remain Solana-only. For EVM calls use a 20-byte \`0x\` contract address; Solana addresses must decode to 32 bytes. A supported chain does not guarantee that every upstream field is populated.\n\n[Token List V3](https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list) documents additional networks outside this implementation, but not Arbitrum. [Holder Profile](https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile) documents Robinhood as well as Solana; this CLI's holder-profile operation and Price Surge holder-health step remain Solana-only. [Top Traders](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders) has Solana-specific tag/holder options. [Security](https://data.birdeye.so/docs/data-api/security/get-defi-token-security) returns chain-dependent fields. Upstream declarations were rechecked on 2026-10-28; no live paid endpoint validation is implied.\n\nSee [Price Surge setup and API](price-surge.md), [installation](../INSTALLATION.md) and [usage](../USAGE.md) for commands and configuration.\n`;
+  const support = `# Skill chain support and limitations\n\n<!-- Generated from workflow definitions by npm run skills:sync. -->\n\nThis table describes the skills implemented by this CLI, not every network supported by Birdeye. Checked against the execution definitions and request catalog on 2026-10-28. The catalog contains ${definitions.length} current skills; one older instruction package remains for compatibility.\n\n${sharedSkillLimitations}\n\n## Current skills\n\n| Skill | Supported chains in this CLI | Limitations |\n| --- | --- | --- |\n${definitions.map((item) => `| [${item.title}](../../packages/birdeye-skills/skills/${item.kind}/SKILL.md) (\`${item.kind}\`) | ${item.supportedChains.map((chain) => `\`${chain}\``).join(", ")} | ${item.limitations.map(cell).join("<br><br>")} |`).join("\n")}\n\n## Compatibility packages\n\nThese maintained instruction packages are outside the current public catalog. Their full research procedures remain Solana-only. Individual raw operation exceptions do not extend an entire package's chain support.\n\n| Package | Supported chain | Limits and current alternative |\n| --- | --- | --- |\n| [token-duediligence](../../packages/birdeye-skills/skills/token-duediligence/SKILL.md) | \`solana\` | Compatibility entrypoint for Token Due-Diligence Score; identical mode, coverage, provisional liquidity-CU and re-score limits to \`skill-token-dd-score\`. |\n\nOlder \`case\` recipes remain callable on Solana for compatibility; they are not separately installable current skills. In particular, \`token-research\` is a legacy case ID, not an installable skill directory.\n\n## Endpoint support versus skill support\n\n\`birdeye-cli cases --short\` reports each current skill's \`supportedChains\` and \`limitations\`. \`birdeye-cli capabilities --short\` reports the implemented \`chains\` for each raw operation; its singular \`chain\` is the default. \`birdeye-cli chains\` summarizes implemented chains and scope. \`chains --refresh\` queries Birdeye's wider network list and does not enable new CLI support. Imported workflows and existing demo recipes remain Solana-only.\n\nThe raw \`market.token-list\`, \`token.security\` and \`token.top-traders\` operations support the five Price Surge chains. Other raw operations remain Solana-only. For EVM calls use a 20-byte \`0x\` contract address; Solana addresses must decode to 32 bytes. A supported chain does not guarantee that every upstream field is populated.\n\n[Token List V3](https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list) documents additional networks outside this implementation, but not Arbitrum. [Holder Profile](https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile) documents Robinhood as well as Solana; this CLI's holder-profile operation and Price Surge holder-health step remain Solana-only. [Top Traders](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders) has Solana-specific tag/holder options. [Security](https://data.birdeye.so/docs/data-api/security/get-defi-token-security) returns chain-dependent fields. Upstream declarations were rechecked on 2026-10-28; no live paid endpoint validation is implied.\n\nSee [Price Surge setup and API](price-surge.md), [installation](../installation.md) and [usage](../usage.md) for commands and configuration.\n`;
   let previousSupport;
   try {
     previousSupport = await readFile(supportPath, "utf8");
@@ -155,11 +165,11 @@ export async function syncSkillPackages({ check = false } = {}) {
   for (const skill of await skillPackages()) {
     for (const [target, source] of Object.entries(skill.resources)) {
       const destination = resolve(skill.directory, target);
-      const origin = await realpath(resolve(root, source));
+      const origin = await realpath(sourcePath(source));
       if (
         !target.startsWith("references/") ||
         !contained(skill.directory, destination) ||
-        !contained(root, origin)
+        !contained(repo, origin)
       ) {
         throw new Error(
           `Resource escapes its package/repository: ${skill.id}/${target}`,

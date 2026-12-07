@@ -10,7 +10,7 @@ import { setTimeout as delay } from "node:timers/promises";
 const temporary = await mkdtemp(resolve(tmpdir(), "birdeye-landing-test-"));
 const catalogPath = resolve(temporary, "catalog.json");
 const original = JSON.parse(
-  await readFile("apps/landing/public/catalog.json", "utf8"),
+  await readFile("../../apps/landing/public/catalog.json", "utf8"),
 );
 await writeFile(catalogPath, JSON.stringify(original));
 const port = Number(process.env.LANDING_TEST_PORT || 3107);
@@ -26,7 +26,7 @@ const server = spawn(
     String(port),
   ],
   {
-    cwd: resolve("apps/landing"),
+    cwd: resolve("../../apps/landing"),
     env: { ...process.env, CATALOG_PATH: catalogPath, CATALOG_URL: "" },
     stdio: ["ignore", "pipe", "pipe"],
   },
@@ -152,7 +152,7 @@ try {
   offline.on("pageerror", (error) => errors.push(error.message));
   await offline.route(/^https?:/, (route) => route.abort());
   await offline.goto(
-    pathToFileURL(resolve("apps/landing/public/demo.html")).href,
+    pathToFileURL(resolve("../../apps/landing/public/demo.html")).href,
   );
   await offline
     .getByRole("heading", { name: "See the research unfold." })

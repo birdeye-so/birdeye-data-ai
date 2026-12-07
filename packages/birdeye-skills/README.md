@@ -11,7 +11,7 @@ Part of [Birdeye Data AI](../../README.md) · [AGENTS.md](../../AGENTS.md)
 **1. CLI and key** (skills call the CLI):
 
 ```bash
-git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
+git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
 birdeye-cli config init      # saves your Birdeye API key through a hidden prompt (or export BIRDEYE_API_KEY)
 birdeye-cli doctor --short   # checks setup, free
 ```
@@ -19,7 +19,7 @@ birdeye-cli doctor --short   # checks setup, free
 **2. Skills**, using [`skills`](https://github.com/vercel-labs/skills), the open-source installer that copies `SKILL.md` folders into each coding agent it detects:
 
 ```bash
-npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --global
+npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --global
 ```
 
 One skill only: append `--skill skill-token-dd-score`. Preview without installing: append `--list`. From a local checkout: `npx skills@1.10.0 add ./packages/birdeye-skills/skills`.
@@ -29,8 +29,8 @@ One skill only: append `--skill skill-token-dd-score`. Preview without installin
 Installs every skill plus the [Birdeye MCP server](../birdeye-mcp/README.md) in one step. MCP reads `BIRDEYE_API_KEY`; the skills still need `birdeye-cli` from step 1.
 
 ```text
-/plugin marketplace add birdeye-so/birdeye-data
-/plugin install birdeye@birdeye-data
+/plugin marketplace add birdeye-so/birdeye-data-ai
+/plugin install birdeye@birdeye-data-ai
 ```
 
 ### Manual
@@ -64,7 +64,7 @@ Copy a skill folder into your agent's skills directory, for example `cp -r skill
 | [`skill-wallet-style`](skills/skill-wallet-style/README.md) | Tag a Solana wallet’s trading style from trade frequency and PnL profile, with a style label and the numbers behind it. | 140 | Lite | solana |
 <!-- END GENERATED:skills -->
 
-Not sure which risk skill to use? See [choosing a skill](../../AGENTS.md#research-skills). `skills/token-duediligence` is a compatibility alias of `skill-token-dd-score`; install the latter. Chain scope and limits per skill: [birdeye-cli/docs/workflows/skill-support.md](../birdeye-cli/docs/workflows/skill-support.md).
+Not sure which risk skill to use? See [choosing a skill](../../AGENTS.md#research-skills). `skills/token-duediligence` is a compatibility alias of `skill-token-dd-score`; install the latter. Chain scope and limits per skill: [docs/workflows/skill-support.md](../../docs/workflows/skill-support.md).
 
 ## What is in a skill folder
 
@@ -112,7 +112,7 @@ Each folder is self-contained, so copying one folder is enough. [`tests/`](tests
 
 **Which chains?** Most research skills are Solana-only; `skill-price-surge` also covers BSC, Base, Ethereum and Robinhood. See the Chains column above.
 
-**Can I edit a skill here?** Only `skills/_shared/`. The rest of `skills/` is generated from `birdeye-cli` by `scripts/sync.mjs`: change the skill in `birdeye-cli/` and run `npm run sync` from the repo root.
+**Can I edit a skill here?** Edit `content/skill-content.json` (descriptions, prompts, limitations) and `skills/_shared/` by hand. Each skill's `SKILL.md`, `skill.json` and `references/details.md` come from the skill definition in `packages/birdeye-cli/src/workflows/` (`npm --prefix packages/birdeye-cli run skills:sync`); its README, examples, scripts and cost section come from `npm run sync` at the repo root. This folder is the only copy of the skills: the CLI no longer keeps its own.
 
 ## Links
 

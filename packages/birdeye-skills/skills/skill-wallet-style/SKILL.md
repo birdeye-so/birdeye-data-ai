@@ -3,7 +3,7 @@ name: skill-wallet-style
 description: "Tag a Solana wallet’s trading style from trade frequency and PnL profile, with a style label and the numbers behind it."
 ---
 
-<!-- Generated from src/workflows/skill-wallet-style/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-wallet-style/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Wallet Style
 

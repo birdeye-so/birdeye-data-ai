@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { startBrowserInterface } from "../dist/interface/browser-server.js";
-import { readCatalog } from "../apps/skills-api/dist/catalog.js";
+import { readCatalog } from "../../../apps/skills-api/dist/catalog.js";
 
 const token = "So11111111111111111111111111111111111111112";
 const preview = await startBrowserInterface("127.0.0.1:0");

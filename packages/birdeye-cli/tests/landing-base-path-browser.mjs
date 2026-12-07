@@ -14,7 +14,7 @@ const server = spawn(
     "--port",
     "3119",
   ],
-  { cwd: "apps/landing", env: process.env, stdio: ["ignore", "pipe", "pipe"] },
+  { cwd: "../../apps/landing", env: process.env, stdio: ["ignore", "pipe", "pipe"] },
 );
 let logs = "";
 server.stdout.on("data", (c) => (logs += c));

@@ -3,7 +3,7 @@ name: skill-trending-list
 description: "Rank trending Solana tokens by trending rank, volume or liquidity over 1h to 24h, showing price, price and volume change, market cap, FDV and liquidity."
 ---
 
-<!-- Generated from src/workflows/skill-trending-list/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-trending-list/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Token Trending
 

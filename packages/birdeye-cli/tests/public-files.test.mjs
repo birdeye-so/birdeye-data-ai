@@ -29,7 +29,7 @@ test("public content policy rejects internal source and generated copies", () =>
   }
   for (const path of [
     "docs/workflows/README.md",
-    "docs/INSTALLATION.md",
+    "docs/installation.md",
     "README.vi.md",
     "knowledge/birdeye/docs/data-api/token.md",
     "skills/skill-price-surge/SKILL.md",

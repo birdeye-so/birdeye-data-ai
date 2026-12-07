@@ -3,7 +3,7 @@ name: skill-smart-money-holders
 description: "See which smart traders hold a Solana token, showing each wallet’s share of supply, average buy price, PnL, buy/sell volume and first trade time, plus the cohort’s buy/sell activity over time."
 ---
 
-<!-- Generated from src/workflows/skill-smart-money-holders/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-smart-money-holders/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Smart Money Holder Analysis
 

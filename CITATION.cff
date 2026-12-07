@@ -10,7 +10,7 @@ authors:
   - name: "Birdeye"
     website: "https://birdeye.so/data-api"
     email: "bds.support@birdeye.so"
-repository-code: "https://github.com/birdeye-so/birdeye-data"
+repository-code: "https://github.com/birdeye-so/birdeye-data-ai"
 url: "https://data.birdeye.so/docs"
 license: MIT
 keywords:

@@ -7,5 +7,5 @@ contact_links:
     url: mailto:bds.support@birdeye.so
     about: Problems with your Birdeye Data account, plan, keys or API responses.
   - name: Security vulnerability
-    url: https://github.com/birdeye-so/birdeye-data/security/advisories/new
+    url: https://github.com/birdeye-so/birdeye-data-ai/security/advisories/new
     about: Report privately. Do not open a public issue.

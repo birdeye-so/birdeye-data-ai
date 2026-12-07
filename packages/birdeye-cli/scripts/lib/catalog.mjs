@@ -1,9 +1,15 @@
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
-import { root, skillPackages, syncSkillPackages } from "./skill-packages.mjs";
+import {
+  apps,
+  root,
+  skillPackages,
+  sourcePath,
+  syncSkillPackages,
+} from "./skill-packages.mjs";
 import { loadSkillRuntime, publicSkill } from "./skill-runtime.mjs";
-export { root };
+export { apps, root };
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const configSchema = z
   .object({
@@ -55,7 +61,7 @@ export async function createResourceCatalog() {
     await Promise.all(
       files.map(async (file) => [
         file,
-        (await readFile(resolve(root, file), "utf8"))
+        (await readFile(sourcePath(file), "utf8"))
           .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
           .trim(),
       ]),

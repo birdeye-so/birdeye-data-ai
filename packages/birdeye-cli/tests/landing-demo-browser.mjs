@@ -22,7 +22,7 @@ try {
     networkRequests.push(route.request().url());
     return route.abort();
   });
-  await page.goto(pathToFileURL(resolve("apps/landing/public/demo.html")).href);
+  await page.goto(pathToFileURL(resolve("../../apps/landing/public/demo.html")).href);
   const demo = page.locator("#demo");
   assert.equal(
     await demo.getByRole("complementary").getByRole("button").count(),

@@ -5,7 +5,7 @@
     "event": "SUBSCRIBE_BASE_QUOTE_PRICE",
     "chains": "",
     "docs": "https://data.birdeye.so/docs/websockets/base-quote-ohlcv",
-    "cupb": 0.0015,
+    "cupb": 0.0018,
     "lowestPlan": "Premium",
     "page": "docs/websocket/base-quote-ohlcv.md"
   },
@@ -13,11 +13,21 @@
     "id": "meme-stats",
     "title": "Meme Stats",
     "event": "SUBSCRIBE_MEME",
-    "chains": "Solana, Monad, BSC",
+    "chains": "Solana",
     "docs": "https://data.birdeye.so/docs/websockets/meme-stats",
-    "cupb": 0.001,
+    "cupb": 0.0008,
     "lowestPlan": "Premium",
     "page": "docs/websocket/meme-stats.md"
+  },
+  {
+    "id": "money-flow",
+    "title": "Money Flow",
+    "event": "SUBSCRIBE_MONEY_FLOW",
+    "chains": "Solana",
+    "docs": "https://data.birdeye.so/docs/websockets/money-flow",
+    "cupb": null,
+    "lowestPlan": "Premium",
+    "page": "docs/websocket/money-flow.md"
   },
   {
     "id": "new-pair",
@@ -45,7 +55,7 @@
     "event": "SUBSCRIBE_PRICE",
     "chains": "All chains",
     "docs": "https://data.birdeye.so/docs/websockets/subscribe-price-ohlcv",
-    "cupb": 0.0015,
+    "cupb": 0.0018,
     "lowestPlan": "Premium",
     "page": "docs/websocket/subscribe-price-ohlcv.md"
   },
@@ -55,7 +65,7 @@
     "event": "SUBSCRIBE_TOKEN_STATS",
     "chains": "Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo",
     "docs": "https://data.birdeye.so/docs/websockets/token-stats",
-    "cupb": 0.002,
+    "cupb": 0.003,
     "lowestPlan": "Premium",
     "page": "docs/websocket/token-stats.md"
   },

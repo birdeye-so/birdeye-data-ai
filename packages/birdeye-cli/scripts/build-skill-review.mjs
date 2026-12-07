@@ -1,5 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { loadSkillRuntime, root } from "./lib/skill-runtime.mjs";
 
 const { workflowCatalog, planCase } = await loadSkillRuntime();
@@ -187,7 +187,11 @@ const content =
 if (process.argv.includes("--check")) {
   if (previous !== content)
     throw new Error("Skill review is stale; run npm run skills:review");
-} else await writeFile(path, content);
+} else {
+  // Private maintainer note (gitignored); the public guides live in the repository's docs/.
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, content);
+}
 console.log(
   `Skill review: ${complex.length} multi-step/dependent skills; no API calls`,
 );

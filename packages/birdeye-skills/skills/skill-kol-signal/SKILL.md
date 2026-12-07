@@ -3,7 +3,7 @@ name: skill-kol-signal
 description: "Summarize KOL buying and selling on a Solana token over a chosen window, showing buy and sell USD, net flow, a buy/sell dominance label and optional wallet-level activity."
 ---
 
-<!-- Generated from src/workflows/skill-kol-signal/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-kol-signal/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # KOL Buy/Sell Signal
 

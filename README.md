@@ -76,7 +76,7 @@ Then ask: *"What is SOL's price and 24h volume on Birdeye?"* Configs for other c
 <summary><b>B. Use the terminal</b>: <a href="packages/birdeye-cli/README.md">birdeye-cli</a></summary>
 
 ```bash
-git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
+git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
 birdeye-cli doctor --short                                                                       # checks setup, free
 birdeye-cli token price So11111111111111111111111111111111111111112 --estimate-cu --short        # shows the cost, free
 birdeye-cli token price So11111111111111111111111111111111111111112 --max-cu 3 --short           # live call
@@ -89,7 +89,7 @@ birdeye-cli token price So11111111111111111111111111111111111111112 --max-cu 3 -
 Install the CLI (path B) first; skills run through it. Then:
 
 ```bash
-npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --global
+npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --global
 ```
 
 Then ask your agent: *"Use skill-token-dd-score on token address `<address>` with a 200 CU budget and list the risk signals."*
@@ -110,15 +110,15 @@ curl "https://public-api.birdeye.so/defi/price?address=So11111111111111111111111
 | Package | What it is | Install (one line) |
 | --- | --- | --- |
 | [`birdeye-mcp`](packages/birdeye-mcp/) | Let AI assistants (Claude, Cursor, Codex, VS Code) call Birdeye data as tools through Birdeye's hosted MCP server. Nothing to install. | `claude mcp add --transport http birdeye https://mcp.birdeye.so/mcp --header "x-api-key: $BIRDEYE_API_KEY"` |
-| [`birdeye-cli`](packages/birdeye-cli/) | Command-line tool for people and agents: raw API calls, multi-step research, CU estimates and budgets, saved history, local web UI. Needs Node.js 22.16+. | `git clone https://github.com/birdeye-so/birdeye-data && cd birdeye-data/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent \| tail -1)"` |
-| [`birdeye-skills`](packages/birdeye-skills/) | Ready-made research recipes (SKILL.md) for coding agents: token due diligence, wallet scoring, smart money, trending. Runs through birdeye-cli, so install that too. | `npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-skills/skills --global` |
+| [`birdeye-cli`](packages/birdeye-cli/) | Command-line tool for people and agents: raw API calls, multi-step research, CU estimates and budgets, saved history, local web UI. Needs Node.js 22.16+. | `git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent \| tail -1)"` |
+| [`birdeye-skills`](packages/birdeye-skills/) | Ready-made research recipes (SKILL.md) for coding agents: token due diligence, wallet scoring, smart money, trending. Runs through birdeye-cli, so install that too. | `npx skills@1.10.0 add https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-skills/skills --global` |
 <!-- END GENERATED:packages -->
 
 **Using Claude Code?** One plugin adds every skill and the MCP server. Skills still need `birdeye-cli` installed (path B).
 
 ```text
-/plugin marketplace add birdeye-so/birdeye-data
-/plugin install birdeye@birdeye-data
+/plugin marketplace add birdeye-so/birdeye-data-ai
+/plugin install birdeye@birdeye-data-ai
 ```
 
 ## Example prompts
@@ -185,13 +185,13 @@ const { success, data } = await res.json();
 | API | Group | Endpoints | Chains | MCP tools | CLI commands | Reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | Data API | Alltime & History | 2 | All chains | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/alltime-history) |
-| Data API | Balance & Transfer | 7 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/balance-transfer) |
+| Data API | Balance & Transfer | 7 | Solana, Robinhood, Ethereum, Base, BSC | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/balance-transfer) |
 | Data API | Blockchain | 2 | Multi-chain; some endpoints Solana-only | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/blockchain) |
 | Data API | Creation & Trending | 2 | Multi-chain; varies by endpoint | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/creation-trending) |
 | Data API | DEX & Protocol | 1 | Solana | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/dex-protocol) |
 | Data API | Global Fees Paid | 2 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/global-fees-paid) |
-| Data API | Holder | 10 | Solana | ✅ | 7 | [docs](https://data.birdeye.so/docs/data-api/holder) |
-| Data API | Meme | 2 | Solana, BSC, Monad | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/meme) |
+| Data API | Holder | 10 | Solana, Robinhood | ✅ | 7 | [docs](https://data.birdeye.so/docs/data-api/holder) |
+| Data API | Meme | 2 | Solana, BSC, Monad, Robinhood | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/meme) |
 | Data API | Price & OHLCV | 17 | Multi-chain; some endpoints Solana-only | ✅ | 4 | [docs](https://data.birdeye.so/docs/data-api/price-ohlcv) |
 | Data API | Search & Utils | 2 | All chains | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/search-utils) |
 | Data API | Security | 1 | All supported chains except Sui | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/security) |
@@ -200,7 +200,7 @@ const { success, data } = await res.json();
 | Data API | Token/Market List | 5 | Multi-chain | ✅ | 3 | [docs](https://data.birdeye.so/docs/data-api/tokenmarket-list) |
 | Data API | Transactions | 10 | Multi-chain; some endpoints Solana-only | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/transactions) |
 | Data API | Wallet Identity | 3 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/wallet-identity) |
-| Data API | Wallet, Networth & PnL | 17 | Multi-chain; some endpoints Solana-only | ✅ | 8 | [docs](https://data.birdeye.so/docs/data-api/wallet-networth-pnl) |
+| Data API | Wallet, Networth & PnL | 17 | Multi-chain; varies by endpoint | ✅ | 8 | [docs](https://data.birdeye.so/docs/data-api/wallet-networth-pnl) |
 | Blockchain Data API | Account | 3 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/account) |
 | Blockchain Data API | Token | 2 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/token) |
 | Blockchain Data API | Transaction | 1 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/transaction) |
@@ -215,12 +215,13 @@ const { success, data } = await res.json();
 <!-- BEGIN GENERATED:websockets -->
 | Stream | Subscribe message | Chains | CU per byte | Guide |
 | --- | --- | --- | --- | --- |
-| Base-Quote OHLCV | `SUBSCRIBE_BASE_QUOTE_PRICE` | see docs | 0.0015 | [base-quote-ohlcv](docs/websocket/base-quote-ohlcv.md) |
-| Meme Stats | `SUBSCRIBE_MEME` | Solana, Monad, BSC | 0.001 | [meme-stats](docs/websocket/meme-stats.md) |
+| Base-Quote OHLCV | `SUBSCRIBE_BASE_QUOTE_PRICE` | see docs | 0.0018 | [base-quote-ohlcv](docs/websocket/base-quote-ohlcv.md) |
+| Meme Stats | `SUBSCRIBE_MEME` | Solana | 0.0008 | [meme-stats](docs/websocket/meme-stats.md) |
+| Money Flow | `SUBSCRIBE_MONEY_FLOW` | Solana | see docs | [money-flow](docs/websocket/money-flow.md) |
 | New Pair | `SUBSCRIBE_NEW_PAIR` | see docs | 0.03 | [new-pair](docs/websocket/new-pair.md) |
 | New Token Listing | `SUBSCRIBE_TOKEN_NEW_LISTING` | see docs | 0.04 | [new-token-listing](docs/websocket/new-token-listing.md) |
-| Token/Pair OHLCV | `SUBSCRIBE_PRICE` | All chains | 0.0015 | [subscribe-price-ohlcv](docs/websocket/subscribe-price-ohlcv.md) |
-| Token Stats | `SUBSCRIBE_TOKEN_STATS` | Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo | 0.002 | [token-stats](docs/websocket/token-stats.md) |
+| Token/Pair OHLCV | `SUBSCRIBE_PRICE` | All chains | 0.0018 | [subscribe-price-ohlcv](docs/websocket/subscribe-price-ohlcv.md) |
+| Token Stats | `SUBSCRIBE_TOKEN_STATS` | Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo | 0.003 | [token-stats](docs/websocket/token-stats.md) |
 | Token/Pair Transactions | `SUBSCRIBE_TXS` | see docs | 0.00015 | [tokenpair-transactions](docs/websocket/tokenpair-transactions.md) |
 | Track Large Transactions | `SUBSCRIBE_LARGE_TRADE_TXS` | see docs | 0.005 | [track-large-transactions](docs/websocket/track-large-transactions.md) |
 | Transfer | `SUBSCRIBE_TRANSFER` | see docs | 0.0002 | [transfer](docs/websocket/transfer.md) |
@@ -264,7 +265,7 @@ Endpoint: `wss://public-api.birdeye.so/socket/<chain>?x-api-key=<KEY>`. WebSocke
 | [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | Claude Code and Gemini CLI entry points; both import `AGENTS.md` |
 | [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt) | Index and full text for LLMs ([llmstxt.org](https://llmstxt.org)) |
 | [`spec/`](spec/README.md) | Machine-readable endpoints, WebSockets and skills with chains, plan and CU, plus the pinned OpenAPI files |
-| [`docs/`](docs/README.md) | One page per endpoint and stream, getting started, cost and credits |
+| [`docs/`](docs/README.md) | One page per endpoint and stream, getting started, cost and credits, CLI guides, [glossary](docs/glossary.md) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace |
 | [`packages/birdeye-mcp/server.json`](packages/birdeye-mcp/server.json) | Entry for the official [MCP Registry](https://registry.modelcontextprotocol.io) |
 | [`CITATION.cff`](CITATION.cff) | Citation metadata (GitHub "Cite this repository") |
@@ -272,22 +273,30 @@ Endpoint: `wss://public-api.birdeye.so/socket/<chain>?x-api-key=<KEY>`. WebSocke
 ## Repository layout
 
 ```text
-birdeye-data/
+birdeye-data-ai/
 ├── README.md · AGENTS.md · CLAUDE.md · GEMINI.md · llms.txt · llms-full.txt · .claude-plugin/
+├── CHANGELOG.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · LICENSE
 ├── spec/                  Single source: OpenAPI snapshots, endpoints/streams/skills with chains, plan and CU, links
+│   └── pricing/               Birdeye docs snapshot: CU table, plans, WebSocket pages (also the CLI's knowledge base)
 ├── scripts/               sync.mjs generates docs, MCP tool list, CLI map and every listing from spec/; --check runs in CI
 ├── docs/
 │   ├── getting-started.md     account → key → x402 → first call
 │   ├── cost-and-credits.md    CU rules, estimates, remaining credits
+│   ├── glossary.md            terms used across the repo
+│   ├── installation.md · usage.md · workflows/   birdeye-cli guides
 │   ├── api/<endpoint>.md      curl, parameters, response fields, CU, plan, errors (generated)
 │   └── websocket/<stream>.md  connect, subscribe, payload, cost (generated)
-└── packages/
-    ├── birdeye-cli/       The CLI (TypeScript, Node.js 22.16+)
-    ├── birdeye-mcp/       Client setup for Birdeye's hosted MCP server + MCP Registry entry
-    └── birdeye-skills/    Agent skills + Claude Code plugin
-        ├── skills/_shared/    preflight, errors, presentation rules, glossary
-        ├── skills/<name>/     SKILL.md · README.md · references/ · examples/ · scripts/run.mjs
-        └── tests/             structure and routing tests
+├── packages/
+│   ├── birdeye-cli/       The CLI (TypeScript, Node.js 22.16+): src/, web/, catalog/, tests/
+│   ├── birdeye-mcp/       Client setup for Birdeye's hosted MCP server + MCP Registry entry
+│   └── birdeye-skills/    Agent skills + Claude Code plugin
+│       ├── content/           skill-content.json: descriptions, prompts, limitations (hand-written)
+│       ├── skills/_shared/    preflight, errors, presentation rules, glossary
+│       ├── skills/<name>/     SKILL.md · README.md · skill.json · references/ · examples/ · scripts/run.mjs
+│       └── tests/             structure and routing tests
+└── apps/
+    ├── skills-api/        Skills Hub backend; serves the browser demo built from packages/birdeye-cli/web/
+    └── landing/           Landing page (Next.js)
 ```
 
 ## Contributing

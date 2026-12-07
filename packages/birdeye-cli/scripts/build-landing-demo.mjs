@@ -1,8 +1,8 @@
 import { build } from "esbuild";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { root } from "./sync-landing-catalog.mjs";
-const app = resolve(root, "apps/landing");
+import { apps } from "./sync-landing-catalog.mjs";
+const app = resolve(apps, "landing");
 const catalog = JSON.parse(
   await readFile(resolve(app, "public/catalog.json"), "utf8"),
 );

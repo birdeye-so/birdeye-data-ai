@@ -3,7 +3,7 @@ name: skill-contract-dd
 description: "Check a Solana token’s contract controls, holder concentration and optional candle pattern, with missing controls kept unknown and no overall safety score."
 ---
 
-<!-- Generated from src/workflows/skill-contract-dd/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-contract-dd/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Contract Due-Diligence Score
 

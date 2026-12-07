@@ -3,7 +3,7 @@ name: skill-top-holder-analysis
 description: "Break down a Solana token’s top holders by share of supply with top-N concentration, and group holders by tag — dev, sniper, bundler, insider — showing each group’s holding, buy/sell volume, average buy price and PnL."
 ---
 
-<!-- Generated from src/workflows/skill-top-holder-analysis/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-top-holder-analysis/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Top Holder Analysis
 

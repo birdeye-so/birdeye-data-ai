@@ -10,26 +10,17 @@
   },
   "files": [
     "dist",
-    "skills",
-    "docs/workflows",
     "README.md",
     "knowledge/birdeye",
-    "CHANGELOG.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
-    "SECURITY.md",
-    "CONTRIBUTING.md",
-    "docs/INSTALLATION.md",
-    "docs/USAGE.md",
-    "docs/RELEASING.md",
-    "bin",
-    "docs/BROWSER_DEMO.md"
+    "bin"
   ],
   "engines": {
     "node": ">=22.16.0"
   },
   "scripts": {
-    "build": "npm run skills:sync && tsc -p tsconfig.json && node scripts/build-web.mjs && node scripts/build-browser.mjs",
+    "build": "npm run skills:sync && node scripts/build-knowledge.mjs && node -e \"require('fs').copyFileSync('../../LICENSE','LICENSE')\" && tsc -p tsconfig.json && node scripts/build-web.mjs && node scripts/build-browser.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json",
     "dev": "npm run build && node dist/index.js",
     "api:start": "node dist/internal-api/index.js",
@@ -40,24 +31,23 @@
     "knowledge:sync": "node scripts/sync-knowledge.mjs",
     "test:demos:browser": "node tests/demo-ui-browser.mjs",
     "test:token-data:browser": "node tests/token-data-ui-browser.mjs",
-    "check:changelog": "node scripts/check-changelog.mjs",
+    "check:changelog": "node scripts/check-changelog.mjs --changelog ../../CHANGELOG.md --license ../../LICENSE",
     "test:package": "npm run build && node scripts/package-smoke.mjs",
-    "landing:install": "npm --prefix apps/landing ci",
+    "landing:install": "npm --prefix ../../apps/landing ci",
     "landing:sync": "node scripts/sync-landing-catalog.mjs",
     "landing:watch": "node scripts/sync-landing-catalog.mjs --watch",
     "landing:dev": "node scripts/landing-dev.mjs",
-    "landing:build": "npm run landing:demo && npm --prefix apps/landing run build",
-    "landing:start": "npm --prefix apps/landing run start",
-    "landing:typecheck": "npm --prefix apps/landing run typecheck",
+    "landing:build": "npm run landing:demo && npm --prefix ../../apps/landing run build",
+    "landing:start": "npm --prefix ../../apps/landing run start",
+    "landing:typecheck": "npm --prefix ../../apps/landing run typecheck",
     "test:landing": "node --test tests/landing-catalog.test.mjs",
     "test:landing:browser": "node tests/landing-browser.mjs",
     "pretest": "npm run build",
     "check:public": "node scripts/check-public-files.mjs",
-    "knowledge:sync:cli": "node scripts/sync-cli-knowledge.mjs",
     "landing:demo": "npm run landing:sync && node scripts/build-landing-demo.mjs",
     "skills-api:sync": "node scripts/sync-skills-api-catalog.mjs",
-    "skills-api:build": "npm run skills-api:sync && npm --prefix apps/skills-api run build && node scripts/build-browser.mjs apps/skills-api/public",
-    "skills-api:start": "npm --prefix apps/skills-api start --",
+    "skills-api:build": "npm run skills-api:sync && npm --prefix ../../apps/skills-api run build",
+    "skills-api:start": "npm --prefix ../../apps/skills-api start --",
     "test:skills-api": "node --test tests/skills-api.test.mjs",
     "skills:sync": "node scripts/sync-skill-packages.mjs",
     "skills:check": "node scripts/sync-skill-packages.mjs --check",
@@ -70,7 +60,8 @@
     "test:price-surge:browser": "node tests/price-surge-ui-browser.mjs",
     "test:chat-shortcut": "node tests/chat-shortcut-browser.mjs",
     "format": "prettier --write .",
-    "lint": "prettier --check ."
+    "lint": "prettier --check .",
+    "knowledge:build": "node scripts/build-knowledge.mjs"
   },
   "dependencies": {
     "bignumber.js": "9.3.1",
@@ -92,11 +83,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/birdeye-so/birdeye-data.git",
+    "url": "git+https://github.com/birdeye-so/birdeye-data-ai.git",
     "directory": "packages/birdeye-cli"
   },
-  "homepage": "https://github.com/birdeye-so/birdeye-data/tree/main/packages/birdeye-cli#readme",
+  "homepage": "https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-cli#readme",
   "bugs": {
-    "url": "https://github.com/birdeye-so/birdeye-data/issues"
+    "url": "https://github.com/birdeye-so/birdeye-data-ai/issues"
   }
 }

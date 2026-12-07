@@ -3,7 +3,7 @@ name: skill-smart-money-leaderboard
 description: "Rank up to 10 Solana wallets side by side on 7-day and 30-day PnL and win rate, to see which one performs best."
 ---
 
-<!-- Generated from src/workflows/skill-smart-money-leaderboard/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-smart-money-leaderboard/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Smart Money Leaderboard
 

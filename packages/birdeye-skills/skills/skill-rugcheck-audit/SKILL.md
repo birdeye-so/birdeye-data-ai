@@ -3,7 +3,7 @@ name: skill-rugcheck-audit
 description: "Review a Solana token’s rug risk — contract controls, holder concentration, labeled holder groups and liquidity history — with every unverified check listed instead of assumed safe."
 ---
 
-<!-- Generated from src/workflows/skill-rugcheck-audit/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-rugcheck-audit/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # RugCheck Audit
 

@@ -32,7 +32,10 @@ const schema = z
 let previous, parsed;
 export function readSkillContent() {
   const text = readFileSync(
-    new URL("../../catalog/skill-content.json", import.meta.url),
+    new URL(
+      "../../../birdeye-skills/content/skill-content.json",
+      import.meta.url,
+    ),
     "utf8",
   );
   if (text !== previous) {
@@ -45,7 +48,7 @@ export function skillContent(id) {
   const content = readSkillContent()[id];
   if (!content)
     throw new Error(
-      `Missing editorial content for ${id}: edit catalog/skill-content.json`,
+      `Missing editorial content for ${id}: edit packages/birdeye-skills/content/skill-content.json`,
     );
   return content;
 }

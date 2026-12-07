@@ -3,7 +3,7 @@ name: skill-lp-analysis
 description: "Analyze where and how deep a Solana token can be traded — its top pools with venue, liquidity, 24h volume and age, plus total and exit liquidity over time."
 ---
 
-<!-- Generated from src/workflows/skill-lp-analysis/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-lp-analysis/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Liquidity Pool Analysis
 

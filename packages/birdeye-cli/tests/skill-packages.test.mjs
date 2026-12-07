@@ -60,7 +60,7 @@ test("retired workflows cannot be discovered as installable skills", async () =>
   assert.equal(retired.length, 12);
   for (const { kind } of retired) {
     assert.ok(!catalog.skills.some((skill) => skill.id === kind));
-    await assert.rejects(access(resolve("skills", kind)));
+    await assert.rejects(access(resolve("../birdeye-skills/skills", kind)));
   }
 });
 

@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "websiteUrl": "https://data.birdeye.so/docs/agents/birdeye-mcp",
   "repository": {
-    "url": "https://github.com/birdeye-so/birdeye-data",
+    "url": "https://github.com/birdeye-so/birdeye-data-ai",
     "source": "github",
     "subfolder": "packages/birdeye-mcp"
   },

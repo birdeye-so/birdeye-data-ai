@@ -8,7 +8,7 @@ const children = [
   }),
   spawn(
     process.platform === "win32" ? "npm.cmd" : "npm",
-    ["--prefix", "apps/landing", "run", "dev"],
+    ["--prefix", "../../apps/landing", "run", "dev"],
     { cwd: root, stdio: "inherit" },
   ),
 ];

@@ -7,6 +7,9 @@ const { values } = parseArgs({
   options: {
     base: { type: "string" },
     release: { type: "boolean", default: false },
+    // The repository keeps one CHANGELOG.md and LICENSE at its root.
+    changelog: { type: "string", default: "CHANGELOG.md" },
+    license: { type: "string", default: "LICENSE" },
   },
 });
 try {
@@ -30,7 +33,7 @@ try {
     pkg.version,
     "Update src/index.ts CLI version alongside package.json",
   );
-  const changelog = readFileSync("CHANGELOG.md", "utf8");
+  const changelog = readFileSync(values.changelog, "utf8");
   const sections = [
     ...changelog.matchAll(/^## (.+)\r?\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm),
   ];
@@ -78,7 +81,7 @@ try {
       "Move Unreleased entries into the release section",
     );
     assert.ok(
-      existsSync("LICENSE") && pkg.license,
+      existsSync(values.license) && pkg.license,
       "A release needs a LICENSE and package license metadata",
     );
     if (process.env.GITHUB_REF_TYPE === "tag") {

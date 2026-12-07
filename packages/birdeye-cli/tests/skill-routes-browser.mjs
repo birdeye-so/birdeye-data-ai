@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { chromium } from "playwright-core";
-import { createSkillServer } from "../apps/skills-api/dist/server.js";
+import { createSkillServer } from "../../../apps/skills-api/dist/server.js";
 import { skillAliases } from "../dist/skill-identity.js";
 import { startBrowserInterface } from "../dist/interface/browser-server.js";
-import { readCatalog } from "../apps/skills-api/dist/catalog.js";
+import { readCatalog } from "../../../apps/skills-api/dist/catalog.js";
 
 const server = createSkillServer({
-  demoDirectory: resolve("apps/skills-api/public"),
+  demoDirectory: resolve("../../apps/skills-api/public"),
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 // Native validation blocks Run with only a browser tooltip, so every default must be in range.

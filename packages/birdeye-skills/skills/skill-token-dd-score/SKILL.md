@@ -3,7 +3,7 @@ name: skill-token-dd-score
 description: "Score any Solana token 0–100 with an A+ to F rating across five pillars — security, holder concentration, trading activity, liquidity and smart money — showing each pillar’s points and the reason behind every deduction."
 ---
 
-<!-- Generated from src/workflows/skill-token-dd-score/definition.ts and catalog/skill-content.json; run npm run skills:sync. -->
+<!-- Generated from src/workflows/skill-token-dd-score/definition.ts and packages/birdeye-skills/content/skill-content.json; run npm run skills:sync. -->
 
 # Token Due-Diligence Score
 
