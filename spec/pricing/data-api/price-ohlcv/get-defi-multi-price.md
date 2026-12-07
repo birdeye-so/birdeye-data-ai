@@ -1,23 +1,27 @@
 ---
-title: "Price - Multiple"
-description: "Retrieve the latest price information for multiple tokens. Maximum 100 tokens"
+title: "Price - Multiple (GET)"
+description: "Get the latest prices for up to 100 tokens in one GET request. Use it to refresh watchlists and portfolios without one call per token."
 hidden: false
 metadata:
-  title: Birdeye Data API | Price - Multiple
-  description: >-
-    Retrieve the latest price information for multiple tokens. Maximum 100
-    tokens
+  title: "Birdeye Data API | Price - Multiple"
+  description: "Retrieve the latest price information for multiple tokens. Maximum 100 tokens"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/multi_price"
+keywords:
+  - "multiple token prices"
+  - "batch price"
+  - "bulk price API"
+sidebarTitle: "Price - Multiple"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Batch spot pricing with query-string input.</strong></p>
@@ -47,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/multi_price"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(3 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(3 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -78,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/multi_price"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

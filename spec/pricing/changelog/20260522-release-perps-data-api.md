@@ -1,9 +1,11 @@
 ---
-title: 2026.05.22 - Release Perps Data API
-description: Added release note.
+title: "2026.05.22 - Release Perps Data API"
+description: "A new API suite for Hyperliquid perpetuals market data, including ranked token lists, open interest, and long and short exposure."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "perps data api"
 ---
-
-# 2026.05.22 - Release Perps Data API
 
 New API suite for perpetuals market data, starting with Hyperliquid support. Covers token-level market stats and wallet-level trading analytics.
 

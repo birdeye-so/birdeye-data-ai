@@ -1,21 +1,26 @@
 ---
 title: "Token - List (V1)"
-description: "Retrieve a list of tokens on a specified chain."
+description: "List tokens on a chain using the V1 endpoint. For new builds, use Token List V3, which offers more filters and fields."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - List (V1)
-  description: Retrieve a list of tokens on a specified chain.
+  title: "Birdeye Data API | Token - List (V1)"
+  description: "Retrieve a list of tokens on a specified chain."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/tokenlist"
+keywords:
+  - "token list V1"
+  - "list tokens"
+  - "token list by chain"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Legacy token directory list.</strong></p>
@@ -77,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/tokenlist"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

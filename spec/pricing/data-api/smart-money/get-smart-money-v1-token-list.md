@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /smart-money/v1/token/list"
+keywords:
+  - "smart money tokens"
+  - "smart wallet buys"
+  - "smart money token list"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -125,6 +129,10 @@ GET /smart-money/v1/token/list
       "schema": {
         "type": "string",
         "enum": [
+          "30m",
+          "1h",
+          "4h",
+          "12h",
           "1d",
           "7d",
           "30d"

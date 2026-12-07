@@ -1,9 +1,11 @@
 ---
-title: 2026.07.17 - Adding Robinhood Support for Token Security API
-description: Added release note.
+title: "2026.07.17 - Robinhood Token Security API"
+description: "The Token Security API now accepts robinhood as an x-chain value."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "robinhood support for token security api"
 ---
-
-# 2026.07.17 - Adding Robinhood Support for Token Security API
 
 New update for the Token Security API, adding Robinhood chain support.
 

@@ -10,7 +10,7 @@ Retrieve the latest total, exit, and stable liquidity with the latest price for 
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | ceil(5 * token_count^0.8) (batch) |
+| Compute units | ceil(5 * token_count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token](https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token) |

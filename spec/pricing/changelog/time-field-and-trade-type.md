@@ -1,9 +1,11 @@
 ---
-title: Time Field And Trade Type
-description: Improved release note.
+title: "Time Field And Trade Type"
+description: "Synchronizes lastTradeUnixTime and lastTradeHumanTime and updates trade type handling."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "time field and trade type"
 ---
-
-# Time Field And Trade Type
 
 Synchronized `lastTradeUnixTime` and `lastTradeHumanTime` 🔧 **`Updated`**
 

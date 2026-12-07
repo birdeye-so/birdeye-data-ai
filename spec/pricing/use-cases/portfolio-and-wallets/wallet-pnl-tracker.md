@@ -1,6 +1,11 @@
 ---
 title: "Wallet PnL Tracker"
 description: "Snapshot net worth, plot the equity curve, compute realized and unrealized profit per token, and compare wallets on a single token"
+keywords:
+  - "wallet PnL tracker"
+  - "net worth"
+  - "profit and loss"
+  - "equity curve"
 ---
 
 A raw balance shows what a wallet holds right now, but it hides the cost paid to get there and ignores every trade already closed. A wallet PnL tracker answers the question a balance cannot: did this wallet make money, and on which tokens.

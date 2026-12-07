@@ -1,29 +1,33 @@
 ---
 title: "Token - Holder Profile"
-description: "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol)."
+description: "Get a token's holder profile: market data, holder summary, and a breakdown by tag such as bundler, sniper, insider, dev, and smart trader."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Holder Profile
-  description: >-
-    Retrieve holder profile summary for a specified token, including token
-    market data, holder summary, and breakdown by holder tags (bundler, sniper,
-    insider, dev, smart_trader, kol).
+  title: "Birdeye Data API | Token - Holder Profile"
+  description: "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol)."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-profile"
+keywords:
+  - "holder profile"
+  - "holder tags"
+  - "snipers"
+  - "insiders"
+  - "bundlers"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Cohort-level holder summary for labeled wallets.</strong></p>
   <ul>
-    <li>Supported holder tags are <code>bundler</code>, <code>sniper</code>, <code>insider</code>, <code>dev</code>, <code>smart_trader</code>, and <code>kol</code>.</li>
+    <li>Supported holder tags are <code>bundler</code>, <code>sniper</code>, <code>insider</code>, <code>dev</code>, <code>smart_trader</code>, and <code>kol</code> on Solana. Robinhood computes only <code>bundler</code>, <code>sniper</code>, <code>smart_trader</code>, and <code>kol</code>.</li>
     <li><code>holder_summary</code> aggregates all labeled holders returned by the profile.</li>
     <li><code>tags</code> breaks the token down by holder label, with holder count, held amount, supply share, buy/sell volume, average buy price, and PnL.</li>
     <li><code>top10_holder</code> summarizes the token's top 10 holders separately from labeled cohorts.</li>
@@ -43,19 +47,20 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-profile"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood</strong></p>
 </Tab>
 </Tabs>
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 
 <Accordion title="Wallet Tag Definitions 🏷️" icon="fa-tags">
   <ul>
     <li><strong>dev</strong> — The wallet that created the token: the mint creator from the initialize-mint transaction.</li>
+    <li><strong>Chef</strong> — The dev wallet that sends its own token out via direct token transfer (not via swap).</li>
   </ul>
   <ul>
     <li><strong>sniper</strong> — A wallet that bought within the first <code>n</code> blocks of the token, counted from the token's first swap. On Solana, <code>n = 5</code>; a buy qualifies when its slot is within <code>first_trade_slot + 5</code>.</li>
@@ -87,9 +92,9 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-profile"
 
 <Accordion title="How to Use 🛠️" icon="fa-book-open">
   <ul>
-    <li>Provide a Solana <code>token_address</code>.</li>
+    <li>Provide a Solana mint address or a Robinhood EVM contract address in <code>token_address</code>.</li>
     <li>Use <code>interval=1h</code> for the volume fields returned in the profile.</li>
-    <li>Set <code>ui_amount_mode=raw</code> for raw token amounts or <code>ui_amount_mode=scaled</code> for Solana Token-2022 scaled UI amounts when the token supports scaled UI amount extension.</li>
+    <li>Set <code>ui_amount_mode=raw</code> for raw token amounts or <code>ui_amount_mode=scaled</code> for supported Solana Token-2022 tokens. Robinhood amounts are always raw.</li>
     <li>Set <code>include_zero_balance=false</code> when you only want wallets that still hold the token.</li>
     <li>Read <code>token</code>, <code>holder_summary</code>, and <code>tags</code> together to connect market context with cohort behavior.</li>
   </ul>
@@ -106,7 +111,9 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-profile"
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>Supported chains are Solana and Robinhood.</li>
+    <li>On Robinhood, only <code>bundler</code>, <code>sniper</code>, <code>smart_trader</code>, and <code>kol</code> tags are computed.</li>
+    <li>Robinhood token amounts are always raw; scaled UI amounts apply only to Solana.</li>
     <li><code>interval</code> currently supports <code>1h</code>.</li>
     <li>Holder labels depend on available indexing and classification coverage.</li>
     <li>Cohort summaries are not wallet-level evidence; use holder-positions when you need exact wallets.</li>
@@ -129,17 +136,18 @@ GET /token/v1/holder-profile
     "Holder"
   ],
   "summary": "Token - Holder Profile",
-  "description": "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol).",
+  "description": "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol, whales). Supported chains: Solana and Robinhood. On Robinhood, only the bundler, sniper, smart_trader and kol tags are computed and returned, and token amounts are always raw (no scaled UI).",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. On Robinhood, token_address is an EVM contract address and only the bundler, sniper, smart_trader and kol tags are computed.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -148,7 +156,7 @@ GET /token/v1/holder-profile
       "name": "token_address",
       "in": "query",
       "required": true,
-      "description": "Token mint address",
+      "description": "Token address: the mint address on Solana, the EVM contract address on Robinhood",
       "schema": {
         "type": "string",
         "example": "J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A"
@@ -171,7 +179,7 @@ GET /token/v1/holder-profile
       "name": "ui_amount_mode",
       "in": "query",
       "required": false,
-      "description": "Display mode for token amounts. Default: raw",
+      "description": "Display mode for token amounts. `scaled` applies only to Solana scaled UI tokens; Robinhood amounts are always raw. Default: raw",
       "schema": {
         "type": "string",
         "enum": [
@@ -292,7 +300,7 @@ GET /token/v1/holder-profile
                   },
                   "tags": {
                     "type": "array",
-                    "description": "Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. A tag with no matching holder is still returned, with zeroed metrics.",
+                    "description": "Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`, `whales`. A tag with no matching holder is still returned, with zeroed metrics.",
                     "items": {
                       "type": "object",
                       "properties": {
@@ -304,7 +312,8 @@ GET /token/v1/holder-profile
                             "insider",
                             "dev",
                             "smart_trader",
-                            "kol"
+                            "kol",
+                            "whales"
                           ],
                           "description": "Holder category tag."
                         },
@@ -352,7 +361,7 @@ GET /token/v1/holder-profile
             }
           },
           "examples": {
-            "Sample": {
+            "Solana": {
               "value": {
                 "success": true,
                 "data": {
@@ -449,6 +458,96 @@ GET /token/v1/holder-profile
                       "sell_volume_usd": "0",
                       "avg_buy_price": "0",
                       "pnl": "0"
+                    },
+                    {
+                      "tag": "whales",
+                      "holder_count": 0,
+                      "hold_amount": "0",
+                      "percent_of_supply": 0,
+                      "buy_volume": "0",
+                      "sell_volume": "0",
+                      "buy_volume_usd": "0",
+                      "sell_volume_usd": "0",
+                      "avg_buy_price": "0",
+                      "pnl": "0"
+                    }
+                  ]
+                }
+              }
+            },
+            "Robinhood": {
+              "value": {
+                "success": true,
+                "data": {
+                  "token": {
+                    "creation_time": 1782962972,
+                    "market_cap": 12018000,
+                    "liquidity": 214380.55,
+                    "volume_1h": 1532874.211,
+                    "volume_1h_usd": 18421.96,
+                    "buy_volume_1h": 812640.5,
+                    "buy_volume_1h_usd": 9765.33,
+                    "sell_volume_1h": 720233.711,
+                    "sell_volume_1h_usd": 8656.63,
+                    "is_scaled_ui_token": false,
+                    "top10_holder": {
+                      "hold_amount": "412880553.21",
+                      "percent_of_supply": 41.28806
+                    }
+                  },
+                  "holder_summary": {
+                    "total_holder": 1873,
+                    "total_holding": 998211340.55,
+                    "percent_of_supply": 99.82113
+                  },
+                  "tags": [
+                    {
+                      "tag": "bundler",
+                      "holder_count": 12,
+                      "hold_amount": "86420117.5",
+                      "percent_of_supply": 8.64201,
+                      "buy_volume": "121500000",
+                      "sell_volume": "35079882.5",
+                      "buy_volume_usd": "500580",
+                      "sell_volume_usd": "421590.027885",
+                      "avg_buy_price": "0.00412",
+                      "pnl": "959607"
+                    },
+                    {
+                      "tag": "sniper",
+                      "holder_count": 5,
+                      "hold_amount": "31205440.25",
+                      "percent_of_supply": 3.12054,
+                      "buy_volume": "48000000",
+                      "sell_volume": "16794559.75",
+                      "buy_volume_usd": "143040",
+                      "sell_volume_usd": "201837.019075",
+                      "avg_buy_price": "0.00298",
+                      "pnl": "433824"
+                    },
+                    {
+                      "tag": "smart_trader",
+                      "holder_count": 3,
+                      "hold_amount": "9802113.8",
+                      "percent_of_supply": 0.98021,
+                      "buy_volume": "14250000",
+                      "sell_volume": "4447886.2",
+                      "buy_volume_usd": "124117.5",
+                      "sell_volume_usd": "53454.696352",
+                      "avg_buy_price": "0.00871",
+                      "pnl": "47139"
+                    },
+                    {
+                      "tag": "kol",
+                      "holder_count": 1,
+                      "hold_amount": "2500000",
+                      "percent_of_supply": 0.25,
+                      "buy_volume": "2500000",
+                      "sell_volume": "0",
+                      "buy_volume_usd": "27625",
+                      "sell_volume_usd": "0",
+                      "avg_buy_price": "0.01105",
+                      "pnl": "2420"
                     }
                   ]
                 }

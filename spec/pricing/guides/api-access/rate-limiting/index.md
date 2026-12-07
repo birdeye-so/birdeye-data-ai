@@ -1,13 +1,20 @@
 ---
 title: "Rate Limiting"
-description: "Birdeye Data provides powerful APIs for accessing and analyzing data. To ensure fair usage and maintain system stability, Birdeye Data implements rate limiting."
+description: "Understand Birdeye Data rate limits in requests per minute, how limits differ by plan, and how to handle 429 responses without losing data."
 metadata:
   robots: "index"
-next:
-
+next: null
+sidebarTitle: "Rate Limiting"
+keywords:
+  - "rate limit"
+  - "requests per minute"
+  - "rpm"
+  - "429"
+  - "too many requests"
+  - "throttling"
 ---
 
-# Per User Account Rate Limit
+## Per User Account Rate Limit
 
 Birdeye Data applies a rate limit at the user account level. This rate limit dictates the total number of requests that can be made across all APIs associated with a user account within a specified time frame. Birdeye's data APIs are designed to cater to users with varying needs, and as such, we offer different tiers of access with corresponding rate limits. This page outlines the rate limits for each tier: Free, Premium, Business, and Enterprise. View details for each tiers below.
 
@@ -130,7 +137,7 @@ Birdeye Data applies a rate limit at the user account level. This rate limit dic
 
 ---
 
-# Per API Rate Limit
+## Per API Rate Limit
 
 | **API Name** | **API Endpoint** | **Rate Limit (rps)** |
 | :-- | :-- | :-- |
@@ -183,7 +190,7 @@ Birdeye Data applies a rate limit at the user account level. This rate limit dic
 
 For most APIs within Birdeye Data Services, a very high limit is applied and our clients can query as much as their user account rate limit allows. However there are some exceptions for the heavier APIs that have lower rate limit:
 
-### **Wallet API Group**
+#### **Wallet API Group**
 
 It's important to note that endpoints belonging to the Wallet API group have a different rate limit due to their sensitive nature and potential for high-frequency updates. The rate limit for endpoints within the Wallet API group is set to **30 requests per minute (rpm)**. This stricter rate limit helps to mitigate excessive traffic and maintain optimal performance for these critical endpoints.
 
@@ -193,15 +200,15 @@ These endpoints include:
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | List of Supported Chains | Provides a list of supported blockchains that are available for wallet integration through the Birdeye APIs. | [https://docs.birdeye.so/reference/get\_v1-wallet-list-supported-chain](../../../../data-api/wallet-networth-pnl/get-v1-wallet-list-supported-chain) | 30 |
 | 2 | Wallet - Portfolio - Selected Chain | Access detailed information about a user's portfolio, including current holdings, transaction history, and performance metrics. | [https://docs.birdeye.so/reference/get\_v1-wallet-token-list](../../../../data-api/wallet-networth-pnl/get-v1-wallet-token-list) | 30 |
-| 3 | Wallet - Portfolio - Multichain | Retrieve portfolio data across multiple blockchain networks, providing a comprehensive view of the user's assets. | [https://docs.birdeye.so/reference/get\_v1-wallet-multichain-token-list](https://docs.birdeye.so/reference/get_v1-wallet-multichain-token-list) | 30 |
+| 3 | Wallet - Portfolio - Multichain | Retrieve portfolio data across multiple blockchain networks, providing a comprehensive view of the user's assets. | [https://docs.birdeye.so/reference/get_v1-wallet-multichain-token-list](../../../../data-api/wallet-networth-pnl/get-v1-wallet-token-list) | 30 |
 | 4 | Wallet - Token Balance | Check wallet's balance of a specific token. | [https://docs.birdeye.so/reference/get\_v1-wallet-token-balance](../../../../data-api/balance-transfer/get-v1-wallet-token-balance) | 30 |
 | 5 | Wallet - Transaction List - Selected Chain | Retrieve portfolio data of a wallet in a specific blockchain network, providing a comprehensive view of the user's assets. | [https://docs.birdeye.so/reference/get\_v1-wallet-tx-list](../../../../data-api/wallet-networth-pnl/get-v1-wallet-tx-list) | 30 |
-| 6 | Wallet - Transaction List - Multichain | Access a consolidated transaction history that spans various blockchain networks, providing users with a comprehensive record of their multichain activities. | [https://docs.birdeye.so/reference/get\_v1-wallet-multichain-tx-list](https://docs.birdeye.so/reference/get_v1-wallet-multichain-tx-list) | 30 |
-| 7 | Transaction Simulation | Retrieve a preview of transactions for users to check before they finalize and sign the transaction. | [https://docs.birdeye.so/reference/post\_v1-wallet-simulate](https://docs.birdeye.so/reference/post_v1-wallet-simulate) | 30 |
+| 6 | Wallet - Transaction List - Multichain | Access a consolidated transaction history that spans various blockchain networks, providing users with a comprehensive record of their multichain activities. | [https://docs.birdeye.so/reference/get_v1-wallet-multichain-tx-list](../../../../data-api/wallet-networth-pnl/get-v1-wallet-tx-list) | 30 |
+| 7 | Transaction Simulation | Retrieve a preview of transactions for users to check before they finalize and sign the transaction. | `post_v1-wallet-simulate` | 30 |
 
 ---
 
-# Managing Rate Limits:
+## Managing Rate Limits:
 
 To ensure optimal performance and prevent exceeding your rate limit, consider the following best practices:
 
@@ -214,7 +221,7 @@ By understanding and effectively managing the rate limits associated with Birdey
 
 ---
 
-# Usage Guidelines
+## Usage Guidelines
 
 **API Key Requirement:** All tiers require an API key for authentication. [Details](/authentication)
 
@@ -224,6 +231,6 @@ By understanding and effectively managing the rate limits associated with Birdey
 
 **Enterprise Customization:** Enterprises seeking specialized data access and rate limits can reach out to our sales team for personalized solutions.
 
-# Need Assistance?
+## Need Assistance?
 
-If you have any questions, encounter issues, or require assistance with rate limits or tier upgrades, please contact our sales team or support [HERE](https://docs.birdeye.so/docs/enterprise-contact). We are here to help you make the most out of Birdeye's data APIs! 🚀📊
+If you have any questions, encounter issues, or require assistance with rate limits or tier upgrades, please contact our sales team or support [HERE](/enterprise-contact). We are here to help you make the most out of Birdeye's data APIs! 🚀📊

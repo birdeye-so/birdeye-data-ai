@@ -1,9 +1,11 @@
 ---
-title: 2025.11.04 - Release Wallet PnL Details
-description: Added release note.
+title: "2025.11.04 - Release Wallet PnL Details"
+description: "Fetch a wallet's PnL broken down by token."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet pnl details"
 ---
-
-# 2025.11.04 - Release Wallet PnL Details
 
 Now support fetching PnL details of a wallet broken down into tokens
 
@@ -11,7 +13,7 @@ Now support fetching PnL details of a wallet broken down into tokens
 
 ### Wallet - Wallet PnL Details - Solana Only
 
-#### [GET /wallet/v2/pnl/details](../data-api/wallet-networth-pnl/post-wallet-v2-pnl-details#/)
+#### [POST /wallet/v2/pnl/details](../data-api/wallet-networth-pnl/post-wallet-v2-pnl-details#/)
 
 Retrieve PnL details of a wallet broken down into tokens
 

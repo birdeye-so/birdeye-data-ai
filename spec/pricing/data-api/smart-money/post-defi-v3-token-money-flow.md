@@ -15,6 +15,11 @@ metadata:
     - smart money
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /defi/v3/token/money-flow"
+keywords:
+  - "token money flow"
+  - "net flow"
+  - "inflows and outflows"
+  - "buy sell pressure"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -137,18 +142,9 @@ POST /defi/v3/token/money-flow
               "type": "array",
               "maxItems": 8,
               "items": {
-                "type": "string",
-                "enum": [
-                  "1m",
-                  "5m",
-                  "30m",
-                  "1h",
-                  "2h",
-                  "4h",
-                  "8h",
-                  "24h"
-                ]
+                "type": "string"
               },
+              "description": "A list of custom time intervals separated by comma (,). Users can pass up to 8 intervals.\nRules:\n- Minute intervals: from 1m up to 1440m (e.g. 1m,15m,16m,17m,89m,90m,92m,1440m ...).\n- Second intervals: must be multiples of 5s, from 5s up to 3600s (e.g. 5s,10s,15s,90s,3600s   ...).\n- Hours intervals: only support (1h 2h 4h 8h 24h)\n",
               "example": [
                 "1m",
                 "5m",

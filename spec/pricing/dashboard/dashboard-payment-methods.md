@@ -1,13 +1,17 @@
 ---
 title: Payment Methods
 description: Securely manage the payment options linked to your subscription
+keywords:
+  - "payment methods"
+  - "credit card"
+  - "billing"
+  - "add payment method"
+sidebarTitle: "Payment Methods"
 ---
 
 The Payment Methods section allows users to securely manage the payment options linked to their Birdeye Data subscription. This is where you add, update, or remove cards or banking methods used for billing.
 
-<Frame>
-  <img src="https://files.readme.io/695c30256a36920d930f27275396268c4a19bb2d9c2f00ae9319103cd02fa685-Payment_Method.png" alt="Dashboard - Payment Methods" />
-</Frame>
+![Birdeye Data Payment Methods Screen](/images/birdeye-data-payment-methods-screen.png "Birdeye Data Payment Methods Screen")
 
 ## Adding a New Payment Method
 

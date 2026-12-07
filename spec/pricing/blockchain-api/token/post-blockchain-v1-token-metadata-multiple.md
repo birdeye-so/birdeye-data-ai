@@ -3,6 +3,11 @@ title: "Blockchain - Multiple Token Metadata"
 description: "Returns metadata for up to 100 Solana token mints.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json POST /blockchain/v1/token/metadata/multiple"
+sidebarTitle: "Token Metadata (Multiple)"
+keywords:
+  - "batch token metadata"
+  - "multiple mints"
+  - "onchain metadata"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -61,6 +66,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json POST /blockchain/v1/to
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

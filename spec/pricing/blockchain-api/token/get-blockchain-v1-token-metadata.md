@@ -1,9 +1,16 @@
 ---
 title: "Blockchain - Token Metadata"
-description: "Returns metadata for a Solana token mint.\n"
+description: "Get onchain metadata for a Solana token mint, such as name, symbol, and decimals. Use it when you need data straight from the chain.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/token/metadata"
+sidebarTitle: "Token Metadata"
+keywords:
+  - "token metadata"
+  - "mint metadata"
+  - "onchain metadata"
+  - "Solana token"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <ul>
@@ -63,6 +70,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/tok
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

@@ -1,21 +1,27 @@
 ---
 title: "Token - Fee (Single)"
-description: "Get global fees paid data for a single token."
+description: "Get the total fees paid for one token across the network, including trading and priority fees. Use it to gauge real trading cost."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Fee (Single)
-  description: Get global fees paid data for a single token.
+  title: "Birdeye Data API | Token - Fee (Single)"
+  description: "Get global fees paid data for a single token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/single"
+keywords:
+  - "token fees"
+  - "global fees paid"
+  - "trading fees"
+  - "priority fees"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Fee-generation metrics for one token across selected intervals.</strong></p>
@@ -43,7 +49,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/single"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>3 CU</code> per request.</li>
+    <li>This endpoint consumes <code>5 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -77,6 +83,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

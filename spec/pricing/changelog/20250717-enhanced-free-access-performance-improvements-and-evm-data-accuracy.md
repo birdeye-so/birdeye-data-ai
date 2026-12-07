@@ -1,9 +1,13 @@
 ---
-title: 2025.07.17 - Enhanced Free Access, Performance Improvements, and EVM Data Accuracy
-description: Improved release note.
+title: "2025.07.17 - Free Access & EVM Accuracy"
+description: "Free access is enhanced, performance improves, EVM data is more accurate, and OHLCV v3 caps requests at 5,000 candles."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "enhanced free access"
+  - "performance improvements"
+  - "and evm data accuracy"
 ---
-
-# 2025.07.17 - Enhanced Free Access, Performance Improvements, and EVM Data Accuracy
 
 ## OHLCV v3 API – Candle Limit Update
 

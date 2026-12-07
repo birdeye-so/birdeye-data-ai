@@ -1,9 +1,11 @@
 ---
-title: 2025.10.30 - Release Wallet Net worth Summary in batch
-description: Added release note.
+title: "2025.10.30 - Net Worth Summary in Batch"
+description: "Fetch net worth summaries for up to 100 wallets in one request."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet net worth summary in batch"
 ---
-
-# 2025.10.30 - Release Wallet Net worth Summary in batch
 
 Now support fetching net worth summary of up to 100 wallets
 

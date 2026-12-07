@@ -1,6 +1,11 @@
 ---
 title: "Smart Money Copy Trading"
 description: "Find the tokens smart wallets are buying, verify the wallets behind the flow, score their full history, and monitor them for live moves"
+keywords:
+  - "smart money copy trading"
+  - "copy trading"
+  - "smart wallets"
+  - "wallet verification"
 ---
 
 Copying a profitable wallet sounds simple until you try to automate it. You need to know which tokens skilled wallets are actually buying, which specific wallets are driving that flow, whether those wallets have a real track record or just got lucky once, and when they enter or exit next. Guessing at any one of those turns a promising idea into a money loser.

@@ -59,6 +59,8 @@ test("parseWebsocket falls back to the first SUBSCRIBE_ token and splits chain l
   assert.equal(chainsOf("**Chain support**: All chains<br />"), "All chains");
   assert.equal(chainsOf("timestamps. Only support on **Solana, Monad, Bsc**\n"), "Solana, Monad, BSC");
   assert.equal(chainsOf("* Supported blockchains: EVM compatible chains, Solana, etc.\n"), "EVM compatible chains, Solana");
+  assert.equal(chainsOf("  This subscription is supported only on Solana.\n"), "Solana");
+  assert.equal(chainsOf("lifecycle timestamps. Only support on **Solana.**\n"), "Solana");
   assert.equal(chainsOf("no statement"), "");
 });
 

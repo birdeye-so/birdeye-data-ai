@@ -1,9 +1,11 @@
 ---
-title: 2026.07.23 - Release Wallet Identity APIs and Solana Top Traders Improvements
-description: Added release note.
+title: "2026.07.23 - Wallet Identity & Top Traders"
+description: "Resolve a wallet address or .sol domain to a compact identity, with Solana Top Traders improvements."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet identity apis and solana top traders improvements"
 ---
-
-# 2026.07.23 - Release Wallet Identity APIs and Solana Top Traders Improvements
 
 New Identity APIs to resolve Solana wallet labels and domains, plus Solana-only improvements for the Token Top Traders API.
 

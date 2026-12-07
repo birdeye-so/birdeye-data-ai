@@ -1,30 +1,32 @@
 ---
 title: "Liquidity History - Token"
-description: "A historical liquidity time-series API for Solana tokens, returning snapshot liquidity data from the open value of each liquidity candle. Supports 1m, 4h, and 1D resolutions. Maximum 100 records."
+description: "Historical liquidity snapshots for a Solana token, taken from each liquidity candle's close value. Supports 1m, 5m, 15m, 30m, 1h, 4h, and 1D. Up to 100 records per request."
 hidden: false
 metadata:
-  title: Birdeye Data API | Liquidity History - Token
-  description: >-
-    A historical liquidity time-series API for Solana tokens, returning snapshot
-    liquidity data from the open value of each liquidity candle. Supports 1m,
-    4h, and 1D resolutions. Maximum 100 records.
+  title: "Birdeye Data API | Liquidity History - Token"
+  description: "A historical liquidity time-series API for Solana tokens, returning snapshot liquidity data from the close value of each liquidity candle. Supports 1m, 5m, 15m, 30m, 1h, 4h, and 1D resolutions. Maximum 100 records."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/history/token"
+keywords:
+  - "token liquidity history"
+  - "liquidity snapshots"
+  - "exit liquidity"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Historical token liquidity snapshots on Solana.</strong></p>
   <ul>
-    <li>This endpoint returns snapshot liquidity values from the open of each liquidity candle rather than full OHLC candle structure.</li>
-    <li>Supported <code>resolution</code> values are <code>1m</code>, <code>4h</code>, and <code>1D</code>.</li>
+    <li>This endpoint returns snapshot liquidity values from the close of each liquidity candle rather than full OHLC candle structure.</li>
+    <li>Supported <code>resolution</code> values are <code>1m</code>, <code>5m</code>, <code>15m</code>, <code>30m</code>, <code>1h</code>, <code>4h</code>, and <code>1D</code>.</li>
     <li>Maximum <code>count</code> is <code>100</code> records per request.</li>
     <li>Historical liquidity data is available from January 1, 2024 onward.</li>
   </ul>
@@ -46,7 +48,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/history/token"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>CU is dynamic by resolution: base <code>20 CU</code> for <code>1m</code>, <code>50 CU</code> for <code>4h</code>, <code>200 CU</code> for <code>1D</code>, with depth and lookback multipliers applied.</li>
+    <li>CU is dynamic by resolution, with depth and lookback multipliers applied.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +86,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/history/token"
 
 <br />
 
+
 ## Resolved API contract
 
 GET /defi/v3/liquidity/history/token
@@ -97,7 +100,7 @@ GET /defi/v3/liquidity/history/token
     "Price & OHLCV"
   ],
   "summary": "Liquidity History - Token",
-  "description": "A historical liquidity time-series API for Solana tokens, returning snapshot liquidity data from the open value of each liquidity candle. Supports 1m, 4h, and 1D resolutions. Maximum 100 records.",
+  "description": "A historical liquidity time-series API for Solana tokens, returning snapshot liquidity data from the open value of each liquidity candle. Supports 1m, 5m, 15m, 30m, 1h, 4h, and 1D resolutions. Maximum 100 records.",
   "parameters": [
     {
       "name": "x-chain",
@@ -144,6 +147,10 @@ GET /defi/v3/liquidity/history/token
         "type": "string",
         "enum": [
           "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
           "4h",
           "1D"
         ],

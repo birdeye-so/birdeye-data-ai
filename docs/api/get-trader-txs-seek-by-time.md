@@ -10,7 +10,7 @@ Retrieve a list of trades of a trader with time bound option.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 10 CU (fixed) |
+| Compute units | 12 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli portfolio trades` |
 | Official reference | [data.birdeye.so/docs/data-api/transactions/get-trader-txs-seek-by-time](https://data.birdeye.so/docs/data-api/transactions/get-trader-txs-seek-by-time) |

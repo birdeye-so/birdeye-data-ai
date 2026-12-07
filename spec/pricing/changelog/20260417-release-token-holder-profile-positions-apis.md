@@ -1,9 +1,11 @@
 ---
-title: 2026.04.17 - Release Token Holder Profile & Positions APIs
-description: Added release note.
+title: "2026.04.17 - Holder Profile & Positions"
+description: "Two new APIs analyze token holder composition on Solana, covering holder profiles and positions."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token holder profile & positions apis"
 ---
-
-# 2026.04.17 - Release Token Holder Profile & Positions APIs
 
 Introducing 2 new APIs to analyze token holder composition on Solana — identify bundlers, snipers, insiders, and developers, with per-wallet PnL and volume data.
 

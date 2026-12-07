@@ -15,6 +15,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /token/v1/transfer"
+keywords:
+  - "token transfers"
+  - "transfer list"
+  - "token transfer history"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -46,7 +50,7 @@ openapi: "openapi/data/openapi_docs.json POST /token/v1/transfer"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>8 CU</code> per request.</li>
+    <li>This endpoint consumes <code>10 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +88,7 @@ openapi: "openapi/data/openapi_docs.json POST /token/v1/transfer"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

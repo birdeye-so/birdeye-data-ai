@@ -1,24 +1,26 @@
 ---
 title: "Token - Holder Distribution"
-description: "Retrieve distribution statistics for token holders based on their share of the total supply. Set include_list=true to return the wallet list for the specified range."
+description: "Get holder distribution by share of total supply. Set include_list=true to return the wallets in each range."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Holder Distribution
-  description: >-
-    Retrieve distribution statistics for token holders based on their share of
-    the total supply. Set include_list=true to return the wallet list for the
-    specified range.
+  title: "Birdeye Data API | Token - Holder Distribution"
+  description: "Retrieve distribution statistics for token holders based on their share of the total supply. Set include_list=true to return the wallet list for the specified range."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /holder/v1/distribution"
+keywords:
+  - "holder distribution"
+  - "supply distribution"
+  - "whale concentration"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Two distribution modes. Pick one mode and only use filters for that mode.</strong></p>
@@ -92,6 +94,7 @@ openapi: "openapi/data/openapi_docs.json GET /holder/v1/distribution"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

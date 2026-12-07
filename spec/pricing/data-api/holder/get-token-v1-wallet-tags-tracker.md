@@ -1,25 +1,28 @@
 ---
 title: "Token - Wallet Tags Tracker"
-description: "Track how tagged wallets trade a token over time. Returns buy/sell volume, distinct wallet counts, and transaction counts bucketed by interval, so you can see when developers took profit, whether snipers exited or held, and how smart money timed entries relative to price."
+description: "Track how tagged wallets trade a token over time: buy and sell volume, wallet counts, and transactions per interval, by tag."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Wallet Tags Tracker
-  description: >-
-    Track how tagged wallets trade a token over time. Returns buy/sell volume,
-    distinct wallet counts, and transaction counts bucketed by interval, so you
-    can see when developers took profit, whether snipers exited or held, and how
-    smart money timed entries relative to price.
+  title: "Birdeye Data API | Token - Wallet Tags Tracker"
+  description: "Track how tagged wallets trade a token over time. Returns buy/sell volume, distinct wallet counts, and transaction counts bucketed by interval, so you can see when developers took profit, whether snipers exited or held, and how smart money timed entries relative to price."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /token/v1/wallet-tags-tracker"
+keywords:
+  - "wallet tags"
+  - "tag tracker"
+  - "sniper activity"
+  - "dev selling"
+  - "smart money"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Three groupings under <code>groups</code>. They overlap each other — never sum one block into another.</strong></p>
@@ -55,6 +58,7 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/wallet-tags-tracker"
 <Accordion title="Wallet Tag Definitions 🏷️" icon="fa-tags">
   <ul>
     <li><strong>dev</strong> — The wallet that created the token: the mint creator from the initialize-mint transaction.</li>
+    <li><strong>Chef</strong> — The dev wallet that sends its own token out via direct token transfer (not via swap).</li>
   </ul>
   <ul>
     <li><strong>sniper</strong> — A wallet that bought within the first <code>n</code> blocks of the token, counted from the token's first swap. On Solana, <code>n = 5</code>; a buy qualifies when its slot is within <code>first_trade_slot + 5</code>.</li>

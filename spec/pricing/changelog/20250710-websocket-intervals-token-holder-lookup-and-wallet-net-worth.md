@@ -1,11 +1,15 @@
 ---
-title: 2025.07.10 - WebSocket Intervals, Token Holder Lookup, and Wallet Net Worth
-description: Added release note.
+title: "2025.07.10 - WebSocket Intervals & Net Worth"
+description: "The WebSocket adds 1s, 15s, and 30s intervals, alongside token holder lookup and wallet net worth."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "websocket intervals"
+  - "token holder lookup"
+  - "and wallet net worth"
 ---
 
-# 2025.07.10 - WebSocket Intervals, Token Holder Lookup, and Wallet Net Worth
-
-### Smaller Interval Support for [WebSocket API ](https://docs.birdeye.so/docs/websocket#/) on Solana
+### Smaller Interval Support for [WebSocket API ](/websockets/subscribe-price-ohlcv) on Solana
 
 * Supported intervals: 1s, 15s, 30s
 * Enables high-frequency real-time price updates

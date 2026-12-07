@@ -1,9 +1,11 @@
 ---
-title: 2025.09.11 - Release Wallet First Tx Funded on Solana
-description: Added release note.
+title: "2025.09.11 - Wallet First Tx Funded API"
+description: "Returns the first funding transactions of multiple Solana wallets."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet first tx funded on solana"
 ---
-
-# 2025.09.11 - Release Wallet First Tx Funded on Solana
 
 ## New Features
 

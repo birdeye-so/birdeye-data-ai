@@ -1,6 +1,11 @@
 ---
 title: "Solana TradingView Chart"
 description: "Resolve a token, seed the viewport with up to 5000 candles, backfill history on scroll, and keep the live bar fresh over REST or WebSocket"
+keywords:
+  - "TradingView chart"
+  - "Solana chart"
+  - "OHLCV candles"
+  - "live chart"
 ---
 
 Most Solana charts break at the data layer, not the UI. The candlestick widget renders fine, but candles arrive out of order, history stops loading when the user scrolls back, and the last bar freezes because the live feed quietly dropped. The hard part of a TradingView integration is the feed, not the chart.

@@ -1,9 +1,11 @@
 ---
-title: 2026.08.18 - Add Filters For Top Traders API
-description: Improved release note.
+title: "2026.08.18 - Add Filters For Top Traders API"
+description: "Filter Top Traders by trade count, volume, and PnL on both Solana and EVM-supported chains."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "filters for top traders api"
 ---
-
-# 2026.08.18 - Add Filters For Top Traders API
 
 Add min/max filters to the Token Top Traders API for Solana and EVM chains
 

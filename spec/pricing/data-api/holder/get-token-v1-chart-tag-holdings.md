@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /token/v1/chart/tag-holdings"
+keywords:
+  - "tag holdings chart"
+  - "holder tags over time"
+  - "smart money holdings"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -54,6 +58,7 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/chart/tag-holdings"
 <Accordion title="Wallet Tag Definitions 🏷️" icon="fa-tags">
   <ul>
     <li><strong>dev</strong> — The wallet that created the token: the mint creator from the initialize-mint transaction.</li>
+    <li><strong>Chef</strong> — The dev wallet that sends its own token out via direct token transfer (not via swap).</li>
   </ul>
   <ul>
     <li><strong>sniper</strong> — A wallet that bought within the first <code>n</code> blocks of the token, counted from the token's first swap. On Solana, <code>n = 5</code>; a buy qualifies when its slot is within <code>first_trade_slot + 5</code>.</li>
@@ -110,6 +115,7 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/chart/tag-holdings"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

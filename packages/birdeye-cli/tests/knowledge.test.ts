@@ -37,7 +37,7 @@ test("whole documentation snapshot indexes resolved OpenAPI and reviewed skills 
     );
     assert.equal(kb.info.documents, manifest.entries.length);
     assert.equal(manifest.operationPages, 113);
-    assert.ok(manifest.documentationPages >= 298);
+    assert.ok(manifest.documentationPages >= 290); // docs site master, 2026-12
     assert.ok(
       manifest.entries.every(
         (e: Data) =>

@@ -1,21 +1,28 @@
 ---
 title: "Token - Overview"
-description: "Retrieve stats of a specified token."
+description: "Get a token's overview in one call: price, liquidity, market cap, volume, holders, and trading activity. A good first call when profiling any token."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Overview
-  description: Retrieve stats of a specified token.
+  title: "Birdeye Data API | Token - Overview"
+  description: "Retrieve stats of a specified token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/token_overview"
+keywords:
+  - "token overview"
+  - "token stats"
+  - "market cap"
+  - "holders"
+  - "token profile"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Full market-intelligence snapshot for one token.</strong></p>
@@ -23,6 +30,8 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_overview"
     <li>Returns identity, metadata links, market cap, FDV, supply, holder count, liquidity, price, last trade time, price changes, unique wallets, trade counts, buy/sell counts, and buy/sell volume across multiple frames.</li>
     <li>Use <code>frames</code> to request specific timeframes. If omitted, the endpoint returns the default timeframe set.</li>
     <li><code>ui_amount_mode=scaled</code> applies Solana Token-2022 scaled UI amount when the token supports scaled UI amount extension.</li>
+    <li>On Solana only, pass <code>includes=money_flow</code> to include token money flow metrics for the requested frames. The field is omitted unless explicitly requested, and using this include adds <code>3 CU</code> to the request cost.</li>
+    <li>On Solana, the overview also includes unique buyer and seller counts by interval, with matching history and change-percent fields when available.</li>
     <li>Frames selection is only supported on solana, base, bsc, ethereum, robinhood</li>
     <li>User can optionally select one or multiple timeframes using the <code>frames</code> parameter.</li>
     <li>If <code>frames</code> are not specified, the API will return data for default timeframes: 1m 5m 30m 1h 2h 4h 8h 24h.</li>
@@ -54,7 +63,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_overview"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>15 CU</code> per request.</li>
+    <li>This endpoint consumes <code>18 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -64,6 +73,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_overview"
     <li>Build rich token profile pages that blend fundamentals (<code>marketCap</code>, <code>fdv</code>, supply) with real-time market behavior.</li>
     <li>Power alpha screens that compare price momentum, wallet growth, buy/sell pressure, trade count, and volume shifts across timeframes.</li>
     <li>Feed bots, alerts, portfolio dashboards, and risk engines before deciding whether to trade, watch, rank, or filter a token.</li>
+    <li>Use <code>includes=money_flow</code> to add buy and sell flow context to token profiles, smart-money dashboards, and flow-based alerts without making a separate request.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +94,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_overview"
     <li>Keep timeframe selection consistent across watchlists so ranking and alerts compare tokens fairly.</li>
   </ul>
 </Accordion>
+
 
 ## Resolved API contract
 
@@ -169,6 +180,19 @@ GET /defi/token_overview
           "value": "5s,300s,30m,90m,1440m"
         }
       }
+    },
+    {
+      "name": "includes",
+      "description": "Specify additional information to include in the response. `money_flow` is supported only on Solana. Use `includes=money_flow` to include money flow data.",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "enum": [
+          "money_flow"
+        ]
+      },
+      "example": "money_flow"
     },
     {
       "name": "ui_amount_mode",
@@ -316,6 +340,36 @@ GET /defi/token_overview
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 1m window."
                       },
+                      "uniqueBuyer1m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 1m window. Solana only."
+                      },
+                      "uniqueBuyerHistory1m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 1m window. Solana only."
+                      },
+                      "uniqueBuyer1mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 1m window. Solana only."
+                      },
+                      "uniqueSeller1m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 1m window. Solana only."
+                      },
+                      "uniqueSellerHistory1m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 1m window. Solana only."
+                      },
+                      "uniqueSeller1mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 1m window. Solana only."
+                      },
                       "trade1m": {
                         "type": "number",
                         "description": "Total trade count during the latest 1m window."
@@ -432,6 +486,36 @@ GET /defi/token_overview
                         "type": "number",
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 5m window."
+                      },
+                      "uniqueBuyer5m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 5m window. Solana only."
+                      },
+                      "uniqueBuyerHistory5m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 5m window. Solana only."
+                      },
+                      "uniqueBuyer5mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 5m window. Solana only."
+                      },
+                      "uniqueSeller5m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 5m window. Solana only."
+                      },
+                      "uniqueSellerHistory5m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 5m window. Solana only."
+                      },
+                      "uniqueSeller5mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 5m window. Solana only."
                       },
                       "trade5m": {
                         "type": "number",
@@ -550,6 +634,36 @@ GET /defi/token_overview
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 30m window."
                       },
+                      "uniqueBuyer30m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 30m window. Solana only."
+                      },
+                      "uniqueBuyerHistory30m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 30m window. Solana only."
+                      },
+                      "uniqueBuyer30mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 30m window. Solana only."
+                      },
+                      "uniqueSeller30m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 30m window. Solana only."
+                      },
+                      "uniqueSellerHistory30m": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 30m window. Solana only."
+                      },
+                      "uniqueSeller30mChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 30m window. Solana only."
+                      },
                       "trade30m": {
                         "type": "number",
                         "description": "Total trade count during the latest 30m window."
@@ -666,6 +780,36 @@ GET /defi/token_overview
                         "type": "number",
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 1h window."
+                      },
+                      "uniqueBuyer1h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 1h window. Solana only."
+                      },
+                      "uniqueBuyerHistory1h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 1h window. Solana only."
+                      },
+                      "uniqueBuyer1hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 1h window. Solana only."
+                      },
+                      "uniqueSeller1h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 1h window. Solana only."
+                      },
+                      "uniqueSellerHistory1h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 1h window. Solana only."
+                      },
+                      "uniqueSeller1hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 1h window. Solana only."
                       },
                       "trade1h": {
                         "type": "number",
@@ -784,6 +928,36 @@ GET /defi/token_overview
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 2h window."
                       },
+                      "uniqueBuyer2h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 2h window. Solana only."
+                      },
+                      "uniqueBuyerHistory2h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 2h window. Solana only."
+                      },
+                      "uniqueBuyer2hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 2h window. Solana only."
+                      },
+                      "uniqueSeller2h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 2h window. Solana only."
+                      },
+                      "uniqueSellerHistory2h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 2h window. Solana only."
+                      },
+                      "uniqueSeller2hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 2h window. Solana only."
+                      },
                       "trade2h": {
                         "type": "number",
                         "description": "Total trade count during the latest 2h window."
@@ -900,6 +1074,36 @@ GET /defi/token_overview
                         "type": "number",
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 4h window."
+                      },
+                      "uniqueBuyer4h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 4h window. Solana only."
+                      },
+                      "uniqueBuyerHistory4h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 4h window. Solana only."
+                      },
+                      "uniqueBuyer4hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 4h window. Solana only."
+                      },
+                      "uniqueSeller4h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 4h window. Solana only."
+                      },
+                      "uniqueSellerHistory4h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 4h window. Solana only."
+                      },
+                      "uniqueSeller4hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 4h window. Solana only."
                       },
                       "trade4h": {
                         "type": "number",
@@ -1018,6 +1222,36 @@ GET /defi/token_overview
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 6h window."
                       },
+                      "uniqueBuyer6h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 6h window. Solana only."
+                      },
+                      "uniqueBuyerHistory6h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 6h window. Solana only."
+                      },
+                      "uniqueBuyer6hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 6h window. Solana only."
+                      },
+                      "uniqueSeller6h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 6h window. Solana only."
+                      },
+                      "uniqueSellerHistory6h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 6h window. Solana only."
+                      },
+                      "uniqueSeller6hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 6h window. Solana only."
+                      },
                       "trade6h": {
                         "type": "number",
                         "description": "Total trade count during the latest 6h window."
@@ -1134,6 +1368,36 @@ GET /defi/token_overview
                         "type": "number",
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 8h window."
+                      },
+                      "uniqueBuyer8h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 8h window. Solana only."
+                      },
+                      "uniqueBuyerHistory8h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 8h window. Solana only."
+                      },
+                      "uniqueBuyer8hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 8h window. Solana only."
+                      },
+                      "uniqueSeller8h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 8h window. Solana only."
+                      },
+                      "uniqueSellerHistory8h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 8h window. Solana only."
+                      },
+                      "uniqueSeller8hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 8h window. Solana only."
                       },
                       "trade8h": {
                         "type": "number",
@@ -1252,6 +1516,36 @@ GET /defi/token_overview
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 12h window."
                       },
+                      "uniqueBuyer12h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 12h window. Solana only."
+                      },
+                      "uniqueBuyerHistory12h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 12h window. Solana only."
+                      },
+                      "uniqueBuyer12hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 12h window. Solana only."
+                      },
+                      "uniqueSeller12h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 12h window. Solana only."
+                      },
+                      "uniqueSellerHistory12h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 12h window. Solana only."
+                      },
+                      "uniqueSeller12hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 12h window. Solana only."
+                      },
                       "trade12h": {
                         "type": "number",
                         "description": "Total trade count during the latest 12h window."
@@ -1368,6 +1662,36 @@ GET /defi/token_overview
                         "type": "number",
                         "nullable": true,
                         "description": "Percentage change in distinct trading wallets versus the previous 24h window."
+                      },
+                      "uniqueBuyer24h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the latest 24h window. Solana only."
+                      },
+                      "uniqueBuyerHistory24h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct buyers that traded the token during the previous 24h window. Solana only."
+                      },
+                      "uniqueBuyer24hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct buyers versus the previous 24h window. Solana only."
+                      },
+                      "uniqueSeller24h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the latest 24h window. Solana only."
+                      },
+                      "uniqueSellerHistory24h": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Number of distinct sellers that traded the token during the previous 24h window. Solana only."
+                      },
+                      "uniqueSeller24hChangePercent": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Percentage change in distinct sellers versus the previous 24h window. Solana only."
                       },
                       "trade24h": {
                         "type": "number",
@@ -1740,6 +2064,884 @@ GET /defi/token_overview
             }
           },
           "examples": {
+            "TokenOverviewWithIncludes": {
+              "value": {
+                "data": {
+                  "address": "So11111111111111111111111111111111111111112",
+                  "decimals": 9,
+                  "symbol": "SOL",
+                  "name": "Wrapped SOL",
+                  "marketCap": 70942300680.11641,
+                  "fdv": 76599438295.92957,
+                  "extensions": {
+                    "description": null,
+                    "twitter": "https://twitter.com/solana",
+                    "website": "https://solana.com/",
+                    "discord": "https://discordapp.com/invite/pquxPsq",
+                    "medium": "https://medium.com/solana-labs",
+                    "coingeckoId": "wrapped-solana"
+                  },
+                  "logoURI": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+                  "liquidity": 7192692569.360489,
+                  "lastTradeUnixTime": 1791278593,
+                  "lastTradeHumanTime": "2026-10-06T09:23:13",
+                  "price": 120.57108839807631,
+                  "history1mPrice": 120.57794925343833,
+                  "priceChange1mPercent": -0.0056899751608814305,
+                  "history5mPrice": 120.23596438482386,
+                  "priceChange5mPercent": 0.2787219406165906,
+                  "history30mPrice": 120.44244804855228,
+                  "priceChange30mPercent": 0.10680648858297584,
+                  "history1hPrice": 120.77701801500243,
+                  "priceChange1hPercent": -0.17050397526831915,
+                  "history2hPrice": 119.74389953081206,
+                  "priceChange2hPercent": 0.690798337539864,
+                  "history4hPrice": 120.03601548904871,
+                  "priceChange4hPercent": 0.44576030522807647,
+                  "history6hPrice": 120.16352716773012,
+                  "priceChange6hPercent": 0.3391721597663288,
+                  "history8hPrice": 121.0119276147015,
+                  "priceChange8hPercent": -0.3642940206925818,
+                  "history12hPrice": 120.6714757214429,
+                  "priceChange12hPercent": -0.08319059891032017,
+                  "history24hPrice": 120.77682626271907,
+                  "priceChange24hPercent": -0.17034548017947293,
+                  "uniqueWallet1m": 9649,
+                  "uniqueWalletHistory1m": 9421,
+                  "uniqueWallet1mChangePercent": 2.4201252520963803,
+                  "uniqueWallet5m": 27973,
+                  "uniqueWalletHistory5m": 30413,
+                  "uniqueWallet5mChangePercent": -8.022884950514582,
+                  "uniqueWallet30m": 90945,
+                  "uniqueWalletHistory30m": 91240,
+                  "uniqueWallet30mChangePercent": -0.32332310390179747,
+                  "uniqueWallet1h": 136730,
+                  "uniqueWalletHistory1h": 143612,
+                  "uniqueWallet1hChangePercent": -4.792078656379689,
+                  "uniqueWallet2h": 202182,
+                  "uniqueWalletHistory2h": 195448,
+                  "uniqueWallet2hChangePercent": 3.4454177070115835,
+                  "uniqueWallet4h": 289432,
+                  "uniqueWalletHistory4h": 356950,
+                  "uniqueWallet4hChangePercent": -18.915254237288135,
+                  "uniqueWallet8h": 494072,
+                  "uniqueWalletHistory8h": 611641,
+                  "uniqueWallet8hChangePercent": -19.221896504648967,
+                  "uniqueWallet24h": 1132141,
+                  "uniqueWalletHistory24h": 1021378,
+                  "uniqueWallet24hChangePercent": 10.844466984798968,
+                  "totalSupply": 635305190.602822,
+                  "circulatingSupply": 588385670.4178866,
+                  "holder": 8578709,
+                  "trade1m": 22744,
+                  "tradeHistory1m": 24775,
+                  "trade1mChangePercent": -8.197780020181634,
+                  "sell1m": 13731,
+                  "sellHistory1m": 14505,
+                  "sell1mChangePercent": -5.3360910031023785,
+                  "buy1m": 9013,
+                  "buyHistory1m": 10270,
+                  "buy1mChangePercent": -12.239532619279455,
+                  "v1m": 17595.994679368,
+                  "v1mUSD": 2117943.1333318846,
+                  "vHistory1m": 18354.088623561995,
+                  "vHistory1mUSD": 2209018.7339269873,
+                  "v1mChangePercent": -4.130381844298142,
+                  "vBuy1m": 8466.125674642,
+                  "vBuy1mUSD": 1019069.3168510068,
+                  "vBuyHistory1m": 9218.900994292997,
+                  "vBuyHistory1mUSD": 1109595.3542306086,
+                  "vBuy1mChangePercent": -8.165564638529101,
+                  "vSell1m": 9129.869004725997,
+                  "vSell1mUSD": 1098873.8164808776,
+                  "vSellHistory1m": 9135.187629268998,
+                  "vSellHistory1mUSD": 1099423.379696379,
+                  "vSell1mChangePercent": -0.05822129504992141,
+                  "trade5m": 122264,
+                  "tradeHistory5m": 134613,
+                  "trade5mChangePercent": -9.173705362780712,
+                  "sell5m": 73867,
+                  "sellHistory5m": 82022,
+                  "sell5mChangePercent": -9.94245446343664,
+                  "buy5m": 48397,
+                  "buyHistory5m": 52591,
+                  "buy5mChangePercent": -7.974748531117491,
+                  "v5m": 95238.98556401298,
+                  "v5mUSD": 11463090.75542289,
+                  "vHistory5m": 105022.97181183299,
+                  "vHistory5mUSD": 12630374.616394833,
+                  "v5mChangePercent": -9.316043984500581,
+                  "vBuy5m": 46977.020434449,
+                  "vBuy5mUSD": 5654346.721105797,
+                  "vBuyHistory5m": 52644.16101661899,
+                  "vBuyHistory5mUSD": 6331274.271152733,
+                  "vBuy5mChangePercent": -10.76499363411065,
+                  "vSell5m": 48261.96512956399,
+                  "vSell5mUSD": 5808744.034317092,
+                  "vSellHistory5m": 52378.810795214,
+                  "vSellHistory5mUSD": 6299100.345242101,
+                  "vSell5mChangePercent": -7.85975397903874,
+                  "trade30m": 776994,
+                  "tradeHistory30m": 853014,
+                  "trade30mChangePercent": -8.91192876084097,
+                  "sell30m": 470679,
+                  "sellHistory30m": 512936,
+                  "sell30mChangePercent": -8.238259743905672,
+                  "buy30m": 306315,
+                  "buyHistory30m": 340078,
+                  "buy30mChangePercent": -9.928016513858585,
+                  "v30m": 539238.047655618,
+                  "v30mUSD": 64903477.36314988,
+                  "vHistory30m": 597271.4661293929,
+                  "vHistory30mUSD": 71947774.66888906,
+                  "v30mChangePercent": -9.716422391623585,
+                  "vBuy30m": 260736.801049083,
+                  "vBuy30mUSD": 31383794.59947417,
+                  "vBuyHistory30m": 292161.712480552,
+                  "vBuyHistory30mUSD": 35193611.300306015,
+                  "vBuy30mChangePercent": -10.755999191222172,
+                  "vSell30m": 278501.246606535,
+                  "vSell30mUSD": 33519682.76367571,
+                  "vSellHistory30m": 305109.7536488409,
+                  "vSellHistory30mUSD": 36754163.368583046,
+                  "vSell30mChangePercent": -8.720962448460545,
+                  "trade1h": 1510285,
+                  "tradeHistory1h": 1558611,
+                  "trade1hChangePercent": -3.1005812226399017,
+                  "sell1h": 911412,
+                  "sellHistory1h": 926038,
+                  "sell1hChangePercent": -1.5794168273872131,
+                  "buy1h": 598873,
+                  "buyHistory1h": 632573,
+                  "buy1hChangePercent": -5.3274483735474005,
+                  "v1h": 1066441.579337088,
+                  "v1hUSD": 128414724.5843477,
+                  "vHistory1h": 1079027.477424051,
+                  "vHistory1hUSD": 129691982.57467476,
+                  "v1hChangePercent": -1.1664112685071883,
+                  "vBuy1h": 518668.74863573915,
+                  "vBuy1hUSD": 62456016.49424573,
+                  "vBuyHistory1h": 540859.64813612,
+                  "vBuyHistory1hUSD": 65007385.372742295,
+                  "vBuy1hChangePercent": -4.102894267829728,
+                  "vSell1h": 547772.8307013488,
+                  "vSell1hUSD": 65958708.09010196,
+                  "vSellHistory1h": 538167.8292879309,
+                  "vSellHistory1hUSD": 64684597.20193245,
+                  "vSell1hChangePercent": 1.7847594915003935,
+                  "trade2h": 2945309,
+                  "tradeHistory2h": 2746014,
+                  "trade2hChangePercent": 7.2576104855983985,
+                  "sell2h": 1764408,
+                  "sellHistory2h": 1628990,
+                  "sell2hChangePercent": 8.313003763067913,
+                  "buy2h": 1180901,
+                  "buyHistory2h": 1117024,
+                  "buy2hChangePercent": 5.718498438708568,
+                  "v2h": 2056000.6721587707,
+                  "v2hUSD": 247328762.09867185,
+                  "vHistory2h": 1819225.781834118,
+                  "vHistory2hUSD": 217886577.61097986,
+                  "v2hChangePercent": 13.015145931251013,
+                  "vBuy2h": 1014961.333816526,
+                  "vBuy2hUSD": 122095059.83421792,
+                  "vBuyHistory2h": 892185.146436549,
+                  "vBuyHistory2hUSD": 106858047.91346446,
+                  "vBuy2hChangePercent": 13.761290228867157,
+                  "vSell2h": 1041039.3383422447,
+                  "vSell2hUSD": 125233702.26445395,
+                  "vSellHistory2h": 927040.6353975692,
+                  "vSellHistory2hUSD": 111028529.69751541,
+                  "vSell2hChangePercent": 12.297055662051564,
+                  "trade4h": 6027093,
+                  "tradeHistory4h": 6563956,
+                  "trade4hChangePercent": -8.178954886352072,
+                  "sell4h": 3598476,
+                  "sellHistory4h": 3906666,
+                  "sell4hChangePercent": -7.8888238718129475,
+                  "buy4h": 2428617,
+                  "buyHistory4h": 2657290,
+                  "buy4hChangePercent": -8.605496577340071,
+                  "v4h": 4109391.069276084,
+                  "v4hUSD": 493373984.5269258,
+                  "vHistory4h": 5232926.501346139,
+                  "vHistory4hUSD": 629857235.6883464,
+                  "v4hChangePercent": -21.470498998620222,
+                  "vBuy4h": 2022055.5641683028,
+                  "vBuy4hUSD": 242771517.39014423,
+                  "vBuyHistory4h": 2567510.489886997,
+                  "vBuyHistory4hUSD": 309048618.1133429,
+                  "vBuy4hChangePercent": -21.244506219824675,
+                  "vSell4h": 2087335.5051077812,
+                  "vSell4hUSD": 250602467.1367816,
+                  "vSellHistory4h": 2665416.011459143,
+                  "vSellHistory4hUSD": 320808617.5750035,
+                  "vSell4hChangePercent": -21.688190656395886,
+                  "trade8h": 11916316,
+                  "tradeHistory8h": 13988873,
+                  "trade8hChangePercent": -14.815753920991348,
+                  "sell8h": 7099997,
+                  "sellHistory8h": 8264281,
+                  "sell8hChangePercent": -14.088146325131007,
+                  "buy8h": 4816319,
+                  "buyHistory8h": 5724592,
+                  "buy8hChangePercent": -15.86616129149466,
+                  "v8h": 8878242.678606343,
+                  "v8hUSD": 1067479005.0547758,
+                  "vHistory8h": 9767299.26081711,
+                  "vHistory8hUSD": 1176736789.0568645,
+                  "v8hChangePercent": -9.102378850798019,
+                  "vBuy8h": 4358770.672147533,
+                  "vBuy8hUSD": 524091816.05508304,
+                  "vBuyHistory8h": 4849647.3184901625,
+                  "vBuyHistory8hUSD": 584291009.9294673,
+                  "vBuy8hChangePercent": -10.121904008794063,
+                  "vSell8h": 4519472.0064588105,
+                  "vSell8hUSD": 543387188.9996928,
+                  "vSellHistory8h": 4917651.942326948,
+                  "vSellHistory8hUSD": 592445779.1273972,
+                  "vSell8hChangePercent": -8.096952377636667,
+                  "trade24h": 35945489,
+                  "tradeHistory24h": 35312022,
+                  "trade24hChangePercent": 1.7939131324736939,
+                  "sell24h": 21507146,
+                  "sellHistory24h": 20636535,
+                  "sell24hChangePercent": 4.2187847911483205,
+                  "buy24h": 14438343,
+                  "buyHistory24h": 14675487,
+                  "buy24hChangePercent": -1.615919117368984,
+                  "v24h": 26896886.352221377,
+                  "v24hUSD": 3236017719.892928,
+                  "vHistory24h": 27798138.41170101,
+                  "vHistory24hUSD": 3371311117.1289825,
+                  "v24hChangePercent": -3.2421309878084124,
+                  "vBuy24h": 13331780.07686683,
+                  "vBuy24hUSD": 1604059558.764837,
+                  "vBuyHistory24h": 13696836.36633116,
+                  "vBuyHistory24hUSD": 1661169097.485912,
+                  "vBuy24hChangePercent": -2.665259916236514,
+                  "vSell24h": 13565106.27535455,
+                  "vSell24hUSD": 1631958161.1280913,
+                  "vSellHistory24h": 14101302.045369847,
+                  "vSellHistory24hUSD": 1710142019.6430702,
+                  "vSell24hChangePercent": -3.802455746924143,
+                  "numberMarkets": 215201,
+                  "moneyFlow": [
+                    {
+                      "uniqTrader": 75,
+                      "traderBuy": 55,
+                      "traderSell": 53,
+                      "frame": "1m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791278535,
+                      "totalAmountBuy": "310222417935",
+                      "totalAmountSell": "416408793832",
+                      "totalUiAmountBuy": 310.222417935,
+                      "totalUiAmountSell": 416.40879383199996,
+                      "totalValueBuy": 37352.403786863615,
+                      "totalValueSell": 50133.81029628323,
+                      "totalTxBuy": 447,
+                      "totalTxSell": 157,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 47,
+                      "traderBuy": 32,
+                      "traderSell": 29,
+                      "frame": "1m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791278535,
+                      "totalAmountBuy": "97819823309",
+                      "totalAmountSell": "91000758170",
+                      "totalUiAmountBuy": 97.819823309,
+                      "totalUiAmountSell": 91.00075817,
+                      "totalValueBuy": 11777.609541089658,
+                      "totalValueSell": 10953.679667771421,
+                      "totalTxBuy": 38,
+                      "totalTxSell": 43,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 11,
+                      "traderBuy": 5,
+                      "traderSell": 9,
+                      "frame": "1m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791278535,
+                      "totalAmountBuy": "7732299179",
+                      "totalAmountSell": "15196503986",
+                      "totalUiAmountBuy": 7.732299179000001,
+                      "totalUiAmountSell": 15.196503986,
+                      "totalValueBuy": 932.212626269539,
+                      "totalValueSell": 1828.810780394628,
+                      "totalTxBuy": 29,
+                      "totalTxSell": 13,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 20,
+                      "traderBuy": 18,
+                      "traderSell": 18,
+                      "frame": "1m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791278535,
+                      "totalAmountBuy": "204670295447",
+                      "totalAmountSell": "316500644557",
+                      "totalUiAmountBuy": 204.670295447,
+                      "totalUiAmountSell": 316.500644557,
+                      "totalValueBuy": 24642.581619504417,
+                      "totalValueSell": 38108.512314307016,
+                      "totalTxBuy": 380,
+                      "totalTxSell": 104,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 213,
+                      "traderBuy": 148,
+                      "traderSell": 157,
+                      "frame": "5m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791278295,
+                      "totalAmountBuy": "5600065898346",
+                      "totalAmountSell": "3672788225550",
+                      "totalUiAmountBuy": 5600.065898346,
+                      "totalUiAmountSell": 3672.78822555,
+                      "totalValueBuy": 674138.9451490454,
+                      "totalValueSell": 442106.8930672368,
+                      "totalTxBuy": 2441,
+                      "totalTxSell": 879,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 169,
+                      "traderBuy": 112,
+                      "traderSell": 119,
+                      "frame": "5m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791278295,
+                      "totalAmountBuy": "1088671340549",
+                      "totalAmountSell": "1158295194886",
+                      "totalUiAmountBuy": 1088.671340549,
+                      "totalUiAmountSell": 1158.2951948859998,
+                      "totalValueBuy": 131055.27783236625,
+                      "totalValueSell": 139423.91841753692,
+                      "totalTxBuy": 182,
+                      "totalTxSell": 201,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 23,
+                      "traderBuy": 13,
+                      "traderSell": 18,
+                      "frame": "5m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791278295,
+                      "totalAmountBuy": "65642940255",
+                      "totalAmountSell": "54902217362",
+                      "totalUiAmountBuy": 65.642940255,
+                      "totalUiAmountSell": 54.902217362,
+                      "totalValueBuy": 7903.698009101305,
+                      "totalValueSell": 6603.634796761284,
+                      "totalTxBuy": 136,
+                      "totalTxSell": 46,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 26,
+                      "traderBuy": 24,
+                      "traderSell": 25,
+                      "frame": "5m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791278295,
+                      "totalAmountBuy": "4449880459633",
+                      "totalAmountSell": "2477461465548",
+                      "totalUiAmountBuy": 4449.880459633,
+                      "totalUiAmountSell": 2477.461465548,
+                      "totalValueBuy": 535677.031994544,
+                      "totalValueSell": 298230.46832384553,
+                      "totalTxBuy": 2124,
+                      "totalTxSell": 642,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 564,
+                      "traderBuy": 466,
+                      "traderSell": 490,
+                      "frame": "30m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791276795,
+                      "totalAmountBuy": "16326083327094",
+                      "totalAmountSell": "25824701830904",
+                      "totalUiAmountBuy": 16326.083327094002,
+                      "totalUiAmountSell": 25824.701830904007,
+                      "totalValueBuy": 1965294.6745703868,
+                      "totalValueSell": 3107906.709370972,
+                      "totalTxBuy": 11197,
+                      "totalTxSell": 4921,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 490,
+                      "traderBuy": 397,
+                      "traderSell": 424,
+                      "frame": "30m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791276795,
+                      "totalAmountBuy": "3094601566102",
+                      "totalAmountSell": "3676538955745",
+                      "totalUiAmountBuy": 3094.6015661019997,
+                      "totalUiAmountSell": 3676.538955744999,
+                      "totalValueBuy": 372559.49842886336,
+                      "totalValueSell": 442589.777527871,
+                      "totalTxBuy": 1129,
+                      "totalTxSell": 1154,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 52,
+                      "traderBuy": 48,
+                      "traderSell": 46,
+                      "frame": "30m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791276795,
+                      "totalAmountBuy": "284491812060",
+                      "totalAmountSell": "338168569030",
+                      "totalUiAmountBuy": 284.4918120600001,
+                      "totalUiAmountSell": 338.1685690299999,
+                      "totalValueBuy": 34262.989770692984,
+                      "totalValueSell": 40694.87709638295,
+                      "totalTxBuy": 292,
+                      "totalTxSell": 301,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 30,
+                      "traderBuy": 29,
+                      "traderSell": 28,
+                      "frame": "30m",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791276795,
+                      "totalAmountBuy": "12986847708636",
+                      "totalAmountSell": "21869926880751",
+                      "totalUiAmountBuy": 12986.847708636004,
+                      "totalUiAmountSell": 21869.926880751,
+                      "totalValueBuy": 1563270.622043856,
+                      "totalValueSell": 2631834.5512897614,
+                      "totalTxBuy": 9792,
+                      "totalTxSell": 3500,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 822,
+                      "traderBuy": 700,
+                      "traderSell": 705,
+                      "frame": "1h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791274980,
+                      "totalAmountBuy": "29567227523228",
+                      "totalAmountSell": "43021552637304",
+                      "totalUiAmountBuy": 29567.22752322801,
+                      "totalUiAmountSell": 43021.55263730401,
+                      "totalValueBuy": 3561125.1820521355,
+                      "totalValueSell": 5179823.340482504,
+                      "totalTxBuy": 21484,
+                      "totalTxSell": 9042,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 730,
+                      "traderBuy": 611,
+                      "traderSell": 626,
+                      "frame": "1h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791274980,
+                      "totalAmountBuy": "5529708769441",
+                      "totalAmountSell": "7917061203017",
+                      "totalUiAmountBuy": 5529.708769440999,
+                      "totalUiAmountSell": 7917.061203016998,
+                      "totalValueBuy": 665994.0892216895,
+                      "totalValueSell": 953517.2908279236,
+                      "totalTxBuy": 2352,
+                      "totalTxSell": 2226,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 73,
+                      "traderBuy": 69,
+                      "traderSell": 62,
+                      "frame": "1h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791274980,
+                      "totalAmountBuy": "573384596153",
+                      "totalAmountSell": "680640795755",
+                      "totalUiAmountBuy": 573.384596153,
+                      "totalUiAmountSell": 680.6407957549999,
+                      "totalValueBuy": 69076.82384498477,
+                      "totalValueSell": 81955.29356929062,
+                      "totalTxBuy": 681,
+                      "totalTxSell": 555,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 33,
+                      "traderBuy": 32,
+                      "traderSell": 30,
+                      "frame": "1h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791274980,
+                      "totalAmountBuy": "23538867975122",
+                      "totalAmountSell": "34522383331881",
+                      "totalUiAmountBuy": 23538.867975122,
+                      "totalUiAmountSell": 34522.38333188101,
+                      "totalValueBuy": 2835057.5876075462,
+                      "totalValueSell": 4156214.3942799876,
+                      "totalTxBuy": 18487,
+                      "totalTxSell": 6324,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 1258,
+                      "traderBuy": 1105,
+                      "traderSell": 1096,
+                      "frame": "2h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791271380,
+                      "totalAmountBuy": "75306821951282",
+                      "totalAmountSell": "79697481485493",
+                      "totalUiAmountBuy": 75306.82195128202,
+                      "totalUiAmountSell": 79697.48148549306,
+                      "totalValueBuy": 9060853.338251757,
+                      "totalValueSell": 9589198.641273502,
+                      "totalTxBuy": 42728,
+                      "totalTxSell": 17842,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 1138,
+                      "traderBuy": 992,
+                      "traderSell": 995,
+                      "frame": "2h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791271380,
+                      "totalAmountBuy": "16849377001439",
+                      "totalAmountSell": "19402811917672",
+                      "totalUiAmountBuy": 16849.377001439,
+                      "totalUiAmountSell": 19402.811917671992,
+                      "totalValueBuy": 2025495.1763577661,
+                      "totalValueSell": 2333217.2985530067,
+                      "totalTxBuy": 5170,
+                      "totalTxSell": 4818,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 99,
+                      "traderBuy": 94,
+                      "traderSell": 83,
+                      "frame": "2h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791271380,
+                      "totalAmountBuy": "1417681085565",
+                      "totalAmountSell": "1179559616197",
+                      "totalUiAmountBuy": 1417.681085565,
+                      "totalUiAmountSell": 1179.5596161969997,
+                      "totalValueBuy": 170542.23929930787,
+                      "totalValueSell": 141925.90807596126,
+                      "totalTxBuy": 1023,
+                      "totalTxSell": 961,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 39,
+                      "traderBuy": 35,
+                      "traderSell": 35,
+                      "frame": "2h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791271380,
+                      "totalAmountBuy": "57409325747170",
+                      "totalAmountSell": "59291886279899",
+                      "totalUiAmountBuy": 57409.32574716998,
+                      "totalUiAmountSell": 59291.88627989899,
+                      "totalValueBuy": 6909246.219345342,
+                      "totalValueSell": 7135328.122367456,
+                      "totalTxBuy": 36612,
+                      "totalTxSell": 12163,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 2164,
+                      "traderBuy": 1966,
+                      "traderSell": 1743,
+                      "frame": "4h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791264180,
+                      "totalAmountBuy": "148232689253876",
+                      "totalAmountSell": "153838554751338",
+                      "totalUiAmountBuy": 148232.68925387604,
+                      "totalUiAmountSell": 153838.55475133803,
+                      "totalValueBuy": 17792802.06779189,
+                      "totalValueSell": 18464537.76562053,
+                      "totalTxBuy": 81485,
+                      "totalTxSell": 34983,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 1793,
+                      "traderBuy": 1612,
+                      "traderSell": 1595,
+                      "frame": "4h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791264180,
+                      "totalAmountBuy": "38390368723852",
+                      "totalAmountSell": "47909118832172",
+                      "totalUiAmountBuy": 38390.368723852,
+                      "totalUiAmountSell": 47909.11883217197,
+                      "totalValueBuy": 4605013.171964577,
+                      "totalValueSell": 5747916.662532026,
+                      "totalTxBuy": 11284,
+                      "totalTxSell": 10280,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 149,
+                      "traderBuy": 136,
+                      "traderSell": 131,
+                      "frame": "4h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791264180,
+                      "totalAmountBuy": "2729591961478",
+                      "totalAmountSell": "2958209316284",
+                      "totalUiAmountBuy": 2729.5919614780005,
+                      "totalUiAmountSell": 2958.209316284,
+                      "totalValueBuy": 327691.205757646,
+                      "totalValueSell": 354902.50660791004,
+                      "totalTxBuy": 1639,
+                      "totalTxSell": 2103,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 252,
+                      "traderBuy": 243,
+                      "traderSell": 46,
+                      "frame": "4h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791264180,
+                      "totalAmountBuy": "108293572910827",
+                      "totalAmountSell": "108241368735064",
+                      "totalUiAmountBuy": 108293.57291082697,
+                      "totalUiAmountSell": 108241.36873506402,
+                      "totalValueBuy": 13001681.406053053,
+                      "totalValueSell": 12992092.812061915,
+                      "totalTxBuy": 68742,
+                      "totalTxSell": 22839,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 3603,
+                      "traderBuy": 3345,
+                      "traderSell": 2924,
+                      "frame": "8h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791249780,
+                      "totalAmountBuy": "324165271140050",
+                      "totalAmountSell": "369408150566203",
+                      "totalUiAmountBuy": 324165.2711400501,
+                      "totalUiAmountSell": 369408.150566203,
+                      "totalValueBuy": 38964003.92125055,
+                      "totalValueSell": 44398952.92751972,
+                      "totalTxBuy": 173753,
+                      "totalTxSell": 76984,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 2941,
+                      "traderBuy": 2711,
+                      "traderSell": 2682,
+                      "frame": "8h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791249780,
+                      "totalAmountBuy": "101971720372137",
+                      "totalAmountSell": "120387410276644",
+                      "totalUiAmountBuy": 101971.72037213696,
+                      "totalUiAmountSell": 120387.41027664396,
+                      "totalValueBuy": 12254744.577986907,
+                      "totalValueSell": 14465726.825076189,
+                      "totalTxBuy": 28252,
+                      "totalTxSell": 24663,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 239,
+                      "traderBuy": 223,
+                      "traderSell": 224,
+                      "frame": "8h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791249780,
+                      "totalAmountBuy": "6592735553763",
+                      "totalAmountSell": "7946999956691",
+                      "totalUiAmountBuy": 6592.735553762999,
+                      "totalUiAmountSell": 7946.999956690998,
+                      "totalValueBuy": 792604.577907611,
+                      "totalValueSell": 955269.4010974749,
+                      "totalTxBuy": 3761,
+                      "totalTxSell": 6152,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 468,
+                      "traderBuy": 453,
+                      "traderSell": 61,
+                      "frame": "8h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791249780,
+                      "totalAmountBuy": "219548203969665",
+                      "totalAmountSell": "254949130594242",
+                      "totalUiAmountBuy": 219548.2039696648,
+                      "totalUiAmountSell": 254949.130594242,
+                      "totalValueBuy": 26391161.65045695,
+                      "totalValueSell": 30642153.670832902,
+                      "totalTxBuy": 142166,
+                      "totalTxSell": 46672,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 6030,
+                      "traderBuy": 5751,
+                      "traderSell": 5311,
+                      "frame": "24h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "all",
+                      "unixTime": 1791192180,
+                      "totalAmountBuy": "1263414506239145",
+                      "totalAmountSell": "1171993536659699",
+                      "totalUiAmountBuy": 1263414.5062391446,
+                      "totalUiAmountSell": 1171993.5366596987,
+                      "totalValueBuy": 152045495.64836928,
+                      "totalValueSell": 140944586.7940261,
+                      "totalTxBuy": 578233,
+                      "totalTxSell": 273167,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 5205,
+                      "traderBuy": 4960,
+                      "traderSell": 4919,
+                      "frame": "24h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "smart_money",
+                      "unixTime": 1791192180,
+                      "totalAmountBuy": "466347636534366",
+                      "totalAmountSell": "342554279611760",
+                      "totalUiAmountBuy": 466347.63653436594,
+                      "totalUiAmountSell": 342554.2796117599,
+                      "totalValueBuy": 56146965.32523782,
+                      "totalValueSell": 41201566.30288623,
+                      "totalTxBuy": 105503,
+                      "totalTxSell": 92709,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    },
+                    {
+                      "uniqTrader": 382,
+                      "traderBuy": 365,
+                      "traderSell": 359,
+                      "frame": "24h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "kol",
+                      "unixTime": 1791192180,
+                      "totalAmountBuy": "27512817364756",
+                      "totalAmountSell": "28322572436360",
+                      "totalUiAmountBuy": 27512.817364756003,
+                      "totalUiAmountSell": 28322.572436360002,
+                      "totalValueBuy": 3309399.902483445,
+                      "totalValueSell": 3406176.3316962053,
+                      "totalTxBuy": 16096,
+                      "totalTxSell": 24288,
+                      "lastUnixTime": 1791278592,
+                      "lastBlockNumber": 453860052
+                    },
+                    {
+                      "uniqTrader": 511,
+                      "traderBuy": 489,
+                      "traderSell": 99,
+                      "frame": "24h",
+                      "tokenAddress": "So11111111111111111111111111111111111111112",
+                      "tag": "whales",
+                      "unixTime": 1791192180,
+                      "totalAmountBuy": "779939232810578",
+                      "totalAmountSell": "820693183129062",
+                      "totalUiAmountBuy": 779939.2328105777,
+                      "totalUiAmountSell": 820693.183129062,
+                      "totalValueBuy": 93837005.28351842,
+                      "totalValueSell": 98686376.58025037,
+                      "totalTxBuy": 458124,
+                      "totalTxSell": 157776,
+                      "lastUnixTime": 1791278593,
+                      "lastBlockNumber": 453860055
+                    }
+                  ],
+                  "isScaledUiToken": false,
+                  "multiplier": null
+                },
+                "success": true
+              }
+            },
             "SolanaScaledUIAmount": {
               "value": {
                 "success": true,

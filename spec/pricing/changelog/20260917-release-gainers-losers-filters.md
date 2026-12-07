@@ -1,9 +1,11 @@
 ---
-title: 2026.09.17 - Gainers/Losers Trader Filters
-description: Added filtering options to the Trader - Gainers/Losers API.
+title: "2026.09.17 - Gainers/Losers Trader Filters"
+description: "The Trader Gainers/Losers API adds filtering options to narrow results."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "gainers/losers trader filters"
 ---
-
-# 2026.09.17 - Gainers/Losers Trader Filters
 
 The **Trader - Gainers/Losers** API now supports more ways to filter ranked traders for wallet and trader analytics workflows.
 

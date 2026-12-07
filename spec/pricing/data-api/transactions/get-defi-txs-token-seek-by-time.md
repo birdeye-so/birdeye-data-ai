@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/txs/token/seek_by_time"
+keywords:
+  - "seek by time"
+  - "token trades"
+  - "historical trades"
+  - "time-based pagination"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -48,7 +53,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/token/seek_by_time"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>10 CU</code> per request.</li>
+    <li>This endpoint consumes <code>12 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/token/seek_by_time"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -649,6 +655,14 @@ GET /defi/txs/token/seek_by_time
                           "type": "string",
                           "description": "Transaction signature or hash."
                         },
+                        "txIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
+                        },
                         "source": {
                           "type": "string",
                           "description": "DEX, AMM, or protocol source of the trade."
@@ -742,6 +756,7 @@ GET /defi/txs/token/seek_by_time
                       "basePrice": 0.000003840642989117913,
                       "quotePrice": 133.58588874466795,
                       "txHash": "2rfQEtcrKmbCrwLet9REvUMWd6PoKjRV5fjUhYfmUjdS3ECkwF12s2bmswi8VGYxX1zp96nTfFxeSafjxDmASH6q",
+                      "txIndex": 32,
                       "source": "pump_dot_fun",
                       "blockUnixTime": 1741531132,
                       "txType": "swap",
@@ -813,6 +828,7 @@ GET /defi/txs/token/seek_by_time
                       "basePrice": null,
                       "quotePrice": null,
                       "txHash": "SYypBp6KSdMSfe3M2m4qK86p2JDJRmNKPrqwDxGb3MuPYq6yPodWApoEQBXAvzpfTf9WCmCFbEkPEM4HET84u2L",
+                      "txIndex": 32,
                       "source": "raydium_clamm",
                       "blockUnixTime": 1731556704,
                       "txType": "swap",
@@ -873,6 +889,7 @@ GET /defi/txs/token/seek_by_time
                       "basePrice": null,
                       "quotePrice": null,
                       "txHash": "5hEDZZXh9PJreM16Wp7UVYzuVvDy2u9vvzaHeP7gnfRh9ebv6CLnnPuUgxjKCfsLt5FwpgohAw3hhzBjFbnEkVTB",
+                      "txIndex": 32,
                       "source": "meteora_dlmm",
                       "blockUnixTime": 1731556704,
                       "txType": "swap",

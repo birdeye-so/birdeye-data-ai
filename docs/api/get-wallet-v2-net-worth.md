@@ -41,7 +41,7 @@ curl -s "https://public-api.birdeye.so/wallet/v2/net-worth?wallet=eJpBLoF3bgXpzj
 
 - Set `x-chain=solana`.
 - Pass the wallet address in `wallet`.
-- Choose `type=1h` for short windows and `type=1d` for broader history.
+- Choose `type=1d` for full history, `1h` or `4h` for up to 365 days, `15m` for up to 90 days, or `5m` for up to 30 days.
 - Use `time`, `direction`, and `count` to anchor and shape the series you want.
 
 ## Example response
@@ -91,7 +91,7 @@ Arrays are cut to two items.
 ## Limitations
 
 - Solana only.
-- `type=1h` is limited to the last 7 days.
+- `5m` is limited to the last 30 days; `15m` to 90 days; `1h` and `4h` to 365 days.
 
 ## Errors
 

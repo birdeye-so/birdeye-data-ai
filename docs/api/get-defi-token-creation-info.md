@@ -10,7 +10,7 @@ Retrieve the creation transaction information of a specified token
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana, BSC, Base, Ethereum, Monad |
-| Compute units | 30 CU (fixed) |
+| Compute units | 35 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/creation-trending/get-defi-token-creation-info](https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-creation-info) |

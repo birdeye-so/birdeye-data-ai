@@ -17,6 +17,12 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/txs-by-volume"
+keywords:
+  - "trades by volume"
+  - "large trades"
+  - "whale trades"
+  - "volume filter"
+sidebarTitle: "Token Trades by Volume"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -85,6 +91,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/txs-by-volume"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -679,6 +686,14 @@ GET /defi/v3/token/txs-by-volume
                           "type": "string",
                           "description": "Transaction signature or hash."
                         },
+                        "tx_index": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
+                        },
                         "ins_index": {
                           "type": [
                             "integer",
@@ -801,6 +816,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "buy",
                       "tx_hash": "3fqsirN8vbhBLHS2cVAaCXTdsCcCua75LgcBX6Z2G2yupM9cDEsmo2TP5AhXvEUBZ91xyy3KWiuDdHxoFVnp1R88",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": 0,
                       "block_unix_time": 1740380278,
@@ -848,6 +864,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "buy",
                       "tx_hash": "3fqsirN8vbhBLHS2cVAaCXTdsCcCua75LgcBX6Z2G2yupM9cDEsmo2TP5AhXvEUBZ91xyy3KWiuDdHxoFVnp1R88",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": 0,
                       "block_unix_time": 1740380278,
@@ -895,6 +912,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "sell",
                       "tx_hash": "MCUsTrq9kxxLncqYLPEEBBhnB6qQ8xzpFQ61v9WDpHuLWhKhpPk3Y72KDB8ZaYFAF4sQ1ePmMpeyv8XajRhHGgL",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": 0,
                       "block_unix_time": 1741033247,
@@ -942,6 +960,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "add",
                       "tx_hash": "4YQCb9m5RCTKVqrXVyBV67wQzn9gqJLy3f9UJY6MaeJFmFhMHqVtmru52iHt77PSFmBg7G3HbA8Lv9u1Urpr4jis",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": 0,
                       "block_unix_time": 1740380441,
@@ -983,6 +1002,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "remove",
                       "tx_hash": "44xsqnqTgUwRyQrzjxKtj81Y1ETcdS8DqWMbjWkgfBCLSftQZHx6d4kxYLNAyCK9zf5WhE4aaWCFbaPwuz5YL1Fw",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": 0,
                       "block_unix_time": 1741033233,
@@ -1026,6 +1046,7 @@ GET /defi/v3/token/txs-by-volume
                     {
                       "tx_type": "buy",
                       "tx_hash": "351zF2LEwyW9izUT9WeKEL4yr3Ej4fjwDgbuijWSMTsCZoXHVverNwUEh4YjggAcYAP8j2cv1BW9j2CFNWbXUGSh",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": null,
                       "block_unix_time": 1754884657,

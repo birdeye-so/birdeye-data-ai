@@ -1,24 +1,27 @@
 ---
 title: "Liquidity Latest - Token"
-description: "Retrieve the latest total, exit, and stable liquidity with the latest price for Solana token addresses. Lite packages can request one address. Starter and higher packages can request up to 100 addresses."
+description: "Latest total, exit, and stable liquidity, plus price, for Solana tokens. Lite plans can request one address; Starter and above can request up to 100."
 hidden: false
 metadata:
-  title: Birdeye Data API | Liquidity Latest - Token
-  description: >-
-    Retrieve the latest total, exit, and stable liquidity with the latest price
-    for Solana token addresses. Lite packages can request one address. Starter
-    and higher packages can request up to 100 addresses.
+  title: "Birdeye Data API | Liquidity Latest - Token"
+  description: "Retrieve the latest total, exit, and stable liquidity with the latest price for Solana token addresses. Lite packages can request one address. Starter and higher packages can request up to 100 addresses."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /defi/v3/liquidity/latest/token"
+keywords:
+  - "latest liquidity"
+  - "current liquidity"
+  - "exit liquidity"
+  - "batch liquidity"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Latest liquidity snapshot for one or many Solana tokens.</strong></p>
@@ -47,7 +50,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/liquidity/latest/token"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(5 * token_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(5 * token_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +87,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/liquidity/latest/token"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

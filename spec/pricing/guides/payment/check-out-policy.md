@@ -3,6 +3,13 @@ title: "Check-Out Policy"
 excerpt: "Effective Date: 2025-02-05"
 metadata:
   robots: "index"
+description: "How check-out works for Birdeye Data plans, including accepted payment steps, when charges apply, and what happens after payment."
+sidebarTitle: "Check-Out Policy"
+keywords:
+  - "check-out"
+  - "payment"
+  - "billing"
+  - "purchase plan"
 ---
 
 This Check-Out Policy applies to all transactions conducted Birdeye.so and Birdeye.so/data-api for online data dashboard services. By completing the check-out process, you agree to the terms and conditions outlined below.

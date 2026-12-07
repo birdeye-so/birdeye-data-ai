@@ -17,6 +17,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/price/stats/single"
+keywords:
+  - "price stats"
+  - "price change"
+  - "price statistics"
+  - "token performance"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -48,7 +53,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/price/stats/single"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>5 CU</code> per request.</li>
+    <li>This endpoint consumes <code>8 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -79,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/price/stats/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

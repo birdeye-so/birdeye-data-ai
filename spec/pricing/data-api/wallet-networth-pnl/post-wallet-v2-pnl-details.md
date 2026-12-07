@@ -17,6 +17,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /wallet/v2/pnl/details"
+keywords:
+  - "PnL details"
+  - "per-token PnL"
+  - "wallet profit breakdown"
+  - "position scope"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -156,6 +161,7 @@ POST /wallet/v2/pnl/details
                 "7d",
                 "24h"
               ],
+              "description": "Time period of data used to calculate aggregated PnL.",
               "default": "all"
             },
             "position_scope": {
@@ -169,7 +175,7 @@ POST /wallet/v2/pnl/details
             },
             "pnl_method": {
               "type": "string",
-              "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `netcash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
+              "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `net_cash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
               "required": false,
               "schema": {
                 "type": "string",

@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /trader/gainers-losers"
+keywords:
+  - "gainers and losers"
+  - "top gainers"
+  - "top losers"
+  - "trader performance"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -44,7 +49,7 @@ openapi: "openapi/data/openapi_docs.json GET /trader/gainers-losers"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 

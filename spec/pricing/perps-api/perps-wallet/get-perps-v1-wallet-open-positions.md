@@ -15,6 +15,11 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/wallet/open_positions"
+description: "List a wallet's open perp positions, with market, size, side, and entry price. Use it to monitor a trader's live exposure."
+keywords:
+  - "wallet open positions"
+  - "perp positions"
+  - "trader exposure"
 ---
 
 <Tabs>

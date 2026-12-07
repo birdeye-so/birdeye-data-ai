@@ -2,8 +2,16 @@
 title: "Overage Charge rule"
 metadata:
   robots: "index"
-next:
-
+next: {}
+description: "How Birdeye Data bills usage beyond your plan's included compute units, when overage starts, and how to avoid unexpected charges."
+sidebarTitle: "Overage Charge rules"
+keywords:
+  - "overage"
+  - "extra usage"
+  - "over limit"
+  - "additional CU"
+  - "billing"
+  - "overcharge"
 ---
 
 ## 1. Stripe Users

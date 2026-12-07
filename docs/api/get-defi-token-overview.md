@@ -10,7 +10,7 @@ Retrieve stats of a specified token.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 15 CU (fixed) |
+| Compute units | 18 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token overview` |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-token-overview](https://data.birdeye.so/docs/data-api/stats/get-defi-token-overview) |

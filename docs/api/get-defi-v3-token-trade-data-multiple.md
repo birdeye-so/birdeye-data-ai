@@ -8,9 +8,9 @@ Retrieve trade data of multiple tokens. Maximum 20 addresses.
 | --- | --- |
 | Route | `GET /defi/v3/token/trade-data/multiple` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(10 * count^0.8) (batch) |
+| Compute units | ceil(12 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-multiple](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-multiple) |
@@ -39,6 +39,8 @@ curl -s "https://public-api.birdeye.so/defi/v3/token/trade-data/multiple?list_ad
 - Set `x-chain` for the target network.
 - Pass `list_address` as comma-separated token addresses.
 - Use the same `frames` across the batch so every token is comparable.
+- Use `includes=money_flow` on Solana to add buy/sell flow context to every token returned in the batch.
+- Compare `unique_buyer_&ast;` and `unique_seller_&ast;` across tokens to measure participation breadth consistently within the batch.
 - Use this endpoint when you want multi-token activity windows, not just current price or valuation snapshots.
 - Use the single endpoint for drill-down views after a user selects one token.
 

@@ -18,6 +18,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/exit-liquidity"
+keywords:
+  - "token liquidity"
+  - "exit liquidity"
+  - "liquidity check"
+  - "real liquidity"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -83,6 +88,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/exit-liquidity"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

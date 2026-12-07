@@ -10,7 +10,7 @@ Get the price stats (current price, high/low, percentage change) by time frame f
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 5 CU (fixed) |
+| Compute units | 8 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-price-stats-single](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-price-stats-single) |

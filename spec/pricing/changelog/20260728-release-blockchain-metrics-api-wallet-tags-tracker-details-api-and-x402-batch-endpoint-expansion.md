@@ -1,9 +1,13 @@
 ---
-title: 2026.07.28 - Release Blockchain Metrics API, Wallet Tags Tracker Details API, and x402 Batch Endpoint Expansion
-description: Added release note.
+title: "2026.07.28 - Blockchain Metrics & Wallet Tags"
+description: "Adds the Blockchain Metrics API and Wallet Tags Tracker details, and expands the x402 batch endpoint."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "blockchain metrics api"
+  - "wallet tags tracker details api"
+  - "and x402 batch endpoint expansion"
 ---
-
-# 2026.07.28 - Release Blockchain Metrics API, Wallet Tags Tracker Details API, and x402 Batch Endpoint Expansion
 
 Add two new  APIs for blockchain market metrics and Wallet Tags Tracker drilldowns, plus expand x402 coverage to 12 additional batch and multi-item endpoints.
 

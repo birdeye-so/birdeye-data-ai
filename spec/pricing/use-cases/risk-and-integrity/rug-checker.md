@@ -1,6 +1,11 @@
 ---
 title: "Rug Checker"
 description: "Score a token across authority, mint and burn history, holder concentration, and sellability, on Solana and EVM"
+keywords:
+  - "rug checker"
+  - "rug pull detection"
+  - "token risk score"
+  - "mint authority"
 ---
 
 A token can pass every surface glance, a clean name, a real logo, a live price, and still be built to trap your money. A rug checker exists to find what a price chart hides: a mint authority that can print more supply, a freeze authority that can lock your wallet, liquidity that looks deep but cannot actually be sold into.

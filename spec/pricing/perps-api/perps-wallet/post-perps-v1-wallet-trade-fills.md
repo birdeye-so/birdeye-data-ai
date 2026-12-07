@@ -13,6 +13,12 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json POST /perps/v1/wallet/trade_fills"
+description: "Get a wallet's perp trade fills, with price, size, side, and fees for each fill. Use it to audit a trader's history."
+keywords:
+  - "perp trade fills"
+  - "fills history"
+  - "trader fees"
+  - "trade audit"
 ---
 
 <Tabs>

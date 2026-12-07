@@ -1,9 +1,11 @@
 ---
-title: 2026.08.21 - Release API Wallet - Funded By
-description: Added release note.
+title: "2026.08.21 - Release API Wallet - Funded By"
+description: "A new Wallet API shows who first funded a wallet and when the funding happened."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "api wallet - funded by"
 ---
-
-# 2026.08.21 - Release API Wallet - Funded By
 
 A new wallet intelligence endpoint is now available to identify the earliest known SOL funding source for a Solana wallet.
 

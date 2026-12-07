@@ -1,9 +1,14 @@
 ---
 title: "Blockchain - Token Accounts"
-description: "Returns token accounts owned by a Solana address. Omit state to return all states. hide_zero defaults to false.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/account/token-accounts"
+sidebarTitle: "Token Accounts"
+keywords:
+  - "token accounts"
+  - "SPL token accounts"
+  - "wallet token accounts"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <ul>
@@ -63,6 +68,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/acc
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

@@ -17,6 +17,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /defi/v3/price/stats/multiple"
+keywords:
+  - "batch price stats"
+  - "multiple tokens"
+  - "price change"
+  - "token performance"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -33,6 +38,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/price/stats/multiple"
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -45,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/price/stats/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(5 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(8 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -76,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/price/stats/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

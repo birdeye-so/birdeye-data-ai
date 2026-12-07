@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/ohlcv/base_quote"
+keywords:
+  - "base quote OHLCV"
+  - "quote token candles"
+  - "price vs quote asset"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -47,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/ohlcv/base_quote"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>CU is dynamic: <code>12 CU</code> for up to <code>100</code> items, <code>25 CU</code> for up to <code>300</code> items, and <code>35 CU</code> by default.</li>
+    <li>CU is dynamic: <code>0-100</code> items cost <code>25 CU</code>, <code>101-300</code> cost <code>30 CU</code>, and <code>301-1000</code> cost <code>40 CU</code>.</li>
   </ul>
 </Accordion>
 

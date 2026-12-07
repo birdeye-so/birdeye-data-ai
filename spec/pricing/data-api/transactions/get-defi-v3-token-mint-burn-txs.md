@@ -17,6 +17,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/mint-burn-txs"
+keywords:
+  - "mint and burn"
+  - "token mint"
+  - "token burn"
+  - "supply changes"
 ---
 <Tabs>
   <Tab title="Usage Note">

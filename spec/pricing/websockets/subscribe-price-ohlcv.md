@@ -5,8 +5,15 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Stream real-time OHLCV candles for a token or pair over WebSocket. Use it for live price charts without polling."
+keywords:
+  - "websocket OHLCV"
+  - "real-time candles"
+  - "live price chart"
+  - "SUBSCRIBE_PRICE"
 ---
-# Subscribing to Real-Time Price Updates (SUBSCRIBE_PRICE)
+
+## Subscribing to Real-Time Price Updates (SUBSCRIBE_PRICE)
 
 The "SUBSCRIBE_PRICE" event allows you to receive real-time updates about price changes for tokens or token pairs. You can subscribe to price updates for individual tokens, token pairs, or a combination of both. This subscription is useful for tracking price movements and trends on the Birdeye platform.
 

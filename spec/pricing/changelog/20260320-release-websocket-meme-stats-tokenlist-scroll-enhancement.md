@@ -1,9 +1,11 @@
 ---
-title: 2026.03.20 - Release WebSocket Meme Stats & TokenList Scroll Enhancement
-description: Added release note.
+title: "2026.03.20 - Meme Stats WebSocket & Scroll"
+description: "Adds WebSocket support for real-time meme stats updates, plus TokenList scroll enhancements."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "websocket meme stats & tokenlist scroll enhancement"
 ---
-
-# 2026.03.20 - Release WebSocket Meme Stats & TokenList Scroll Enhancement
 
 **WebSocket support for real-time meme stats updates**
 

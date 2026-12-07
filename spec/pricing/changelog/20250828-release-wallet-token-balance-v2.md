@@ -1,9 +1,11 @@
 ---
-title: 2025.08.28 - Release Wallet Token Balance V2
-description: Added release note.
+title: "2025.08.28 - Release Wallet Token Balance V2"
+description: "A new endpoint returns wallet token balances with normalized amounts and USD values."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet token balance v2"
 ---
-
-# 2025.08.28 - Release Wallet Token Balance V2
 
 ## New Features
 

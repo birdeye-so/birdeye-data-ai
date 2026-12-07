@@ -1,9 +1,11 @@
 ---
-title: Fixes & EVM Wallet API Removal
-description: Deprecated release note.
+title: "Fixes & EVM Wallet API Removal"
+description: "Fixes price nulls and enforces float for liquidity, and removes the EVM wallet API."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "fixes & evm wallet api removal"
 ---
-
-# Fixes & EVM Wallet API Removal
 
 Resolved price nulls and enforced `float` for liquidity **🔧`Updated`**
 

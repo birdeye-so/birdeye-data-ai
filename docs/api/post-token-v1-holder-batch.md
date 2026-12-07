@@ -10,7 +10,7 @@ Retrieve the token balance held by a list of wallet owners.
 | API | Data API |
 | Lowest plan | Premium |
 | Chains | Solana |
-| Compute units | ceil(30 * wallet_count^0.8) (batch) |
+| Compute units | ceil(30 * wallet_count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/holder/post-token-v1-holder-batch](https://data.birdeye.so/docs/data-api/holder/post-token-v1-holder-batch) |

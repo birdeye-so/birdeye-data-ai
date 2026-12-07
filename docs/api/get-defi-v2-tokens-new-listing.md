@@ -10,7 +10,7 @@ Retrieve a list of newly listed tokens.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All supported chains except Sui |
-| Compute units | 20 CU (fixed) |
+| Compute units | 25 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli market new-listings` |
 | Official reference | [data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing](https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing) |

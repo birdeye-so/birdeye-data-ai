@@ -1,9 +1,11 @@
 ---
-title: 2026.07.02 - Release Token Liquidity History APIs
-description: Added release note.
+title: "2026.07.02 - Token Liquidity History APIs"
+description: "New APIs return historical OHLC liquidity candles for Solana tokens, including total and exit liquidity."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token liquidity history apis"
 ---
-
-# 2026.07.02 - Release Token Liquidity History APIs
 
 New liquidity APIs for Solana tokens, covering historical OHLC liquidity candles, historical liquidity snapshots, and latest token liquidity lookup.
 
@@ -42,5 +44,3 @@ New liquidity APIs for Solana tokens, covering historical OHLC liquidity candles
 - Return latest total liquidity, exit liquidity, stable liquidity, and token price
 - Support batch lookup with up to 100 unique addresses
 - Lite packages can request one address, while Starter and higher packages can request multiple addresses
-
-####

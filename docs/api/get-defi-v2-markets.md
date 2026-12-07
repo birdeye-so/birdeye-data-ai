@@ -10,7 +10,7 @@ Retrieve a list of markets for a specified token.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 20 CU (fixed) |
+| Compute units | 25 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token markets` |
 | Official reference | [data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-markets](https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-markets) |

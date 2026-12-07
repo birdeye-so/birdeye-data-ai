@@ -15,6 +15,11 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/wallet/overview"
+description: "Get a perp wallet's overview: PnL, volume, and positions summary. Use it to profile a trader before following them."
+keywords:
+  - "perps wallet overview"
+  - "trader PnL"
+  - "perp trader profile"
 ---
 
 <Tabs>

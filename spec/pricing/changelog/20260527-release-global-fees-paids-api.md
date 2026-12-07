@@ -1,9 +1,11 @@
 ---
-title: 2026.05.27 - Release Global Fees Paid API
-description: Added release note.
+title: "2026.05.27 - Release Global Fees Paid API"
+description: "New APIs return global fees paid for Solana tokens, with an aggregated summary and source-level details."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "global fees paid api"
 ---
-
-# 2026.05.27 - Release Global Fees Paid API
 
 New APIs to retrieve global fees paid analytics for Solana tokens, including fee composition breakdowns across network, priority, tips, and trading platforms.
 

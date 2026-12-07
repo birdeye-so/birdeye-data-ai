@@ -1,31 +1,27 @@
 ---
 title: "Liquidity OHLC - Pair"
-description: "A historical liquidity time-series API for Solana pools, converting raw on-chain pool states into OHLC data for TVL, token balances, and USD-denominated liquidity. It enables TradingView-style liquidity charting, deep liquidity analytics, pool-level liquidity provider tracking, abnormal liquidity event detection, manipulation and rug-risk surveillance, and quantitative backtesting of liquidity-driven strategies. Unlike traditional APIs limited to current snapshots or price/volume data, this dataset reveals the full historical evolution of pool liquidity structure over time, unlocking a new analytical layer for DeFi market intelligence and risk modeling. Maximum 100 records."
+description: "Historical liquidity candles for a Solana pool: OHLC for TVL, token balances, and USD liquidity. Chart liquidity or spot abnormal liquidity events."
 hidden: false
 metadata:
-  title: Birdeye Data API | Liquidity OHLC - Pair
-  description: >-
-    A historical liquidity time-series API for Solana pools, converting raw
-    on-chain pool states into OHLC data for TVL, token balances, and
-    USD-denominated liquidity. It enables TradingView-style liquidity charting,
-    deep liquidity analytics, pool-level liquidity provider tracking, abnormal
-    liquidity event detection, manipulation and rug-risk surveillance, and
-    quantitative backtesting of liquidity-driven strategies. Unlike traditional
-    APIs limited to current snapshots or price/volume data, this dataset reveals
-    the full historical evolution of pool liquidity structure over time,
-    unlocking a new analytical layer for DeFi market intelligence and risk
-    modeling. Maximum 100 records.
+  title: "Birdeye Data API | Liquidity OHLC - Pair"
+  description: "A historical liquidity time-series API for Solana pools, converting raw on-chain pool states into OHLC data for TVL, token balances, and USD-denominated liquidity. It enables TradingView-style liquidity charting, deep liquidity analytics, pool-level liquidity provider tracking, abnormal liquidity event detection, manipulation and rug-risk surveillance, and quantitative backtesting of liquidity-driven strategies. Unlike traditional APIs limited to current snapshots or price/volume data, this dataset reveals the full historical evolution of pool liquidity structure over time, unlocking a new analytical layer for DeFi market intelligence and risk modeling. Maximum 100 records."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/ohlc/pair"
+keywords:
+  - "liquidity OHLC"
+  - "pool liquidity"
+  - "TVL history"
+  - "Solana liquidity"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Historical liquidity candles for one Solana pool.</strong></p>
@@ -90,6 +86,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/ohlc/pair"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

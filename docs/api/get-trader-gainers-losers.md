@@ -10,7 +10,7 @@ Retrieve detailed information about top gainers/losers
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 25 CU (fixed) |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli market trader-ranking` |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers) |

@@ -1,9 +1,11 @@
 ---
-title: 2026.07.22 - Release Wallet Tag Tracker API
-description: Added release note.
+title: "2026.07.22 - Release Wallet Tag Tracker API"
+description: "A new API tracks how tagged wallets trade a Solana token over time, with buy and sell volume and wallet counts."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet tag tracker api"
 ---
-
-# 2026.07.22 - Release Wallet Tag Tracker API
 
 New API to track tagged wallet trading behavior for a Solana token over time.
 

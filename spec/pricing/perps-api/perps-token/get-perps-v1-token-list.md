@@ -15,6 +15,11 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/token/list"
+description: "List perpetual futures tokens with key market stats. Use it to browse perp markets and rank them by activity."
+keywords:
+  - "perps token list"
+  - "perp markets"
+  - "perpetual futures tokens"
 ---
 
 <Tabs>

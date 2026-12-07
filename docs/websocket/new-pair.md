@@ -30,6 +30,8 @@ Replace `solana` in the URL with the chain you need. Send pings or reconnect wit
 
 ## Reference (from the official docs)
 
+## Subscribing to Real-Time New Pairs (SUBSCRIBE_NEW_PAIR)
+
 The "SUBSCRIBE_NEW_PAIR" event allows you to receive real-time updates about new pairs. This subscription is useful for tracking new tokens being added on a requested blockchain. However, please note that the DEX Openbook pairs are not supported. Currently, this feature supports the Solana and EVM chains.
 
 The instructions for each type of objects are described below.

@@ -1,14 +1,20 @@
 ---
 title: "Authentication"
-description: "Generate a Birdeye API key from the Security tab and use it in the X-API-KEY header."
+description: "Generate an API key in the Security section of your dashboard and pass it in the X-API-KEY header. Learn how to set chain and manage access."
 metadata:
   title: "Authentication"
   description: "Generate a Birdeye API key from the Security tab and use it in the X-API-KEY header."
   robots: "index"
 icon: "house-user"
+sidebarTitle: "Authentication"
+keywords:
+  - "authentication"
+  - "API key"
+  - "X-API-KEY"
+  - "x-chain header"
+  - "generate API key"
+  - "security"
 ---
-
-# Authentication
 
 Birdeye APIs use API-key authentication.
 

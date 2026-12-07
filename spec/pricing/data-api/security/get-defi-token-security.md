@@ -15,6 +15,12 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
+keywords:
+  - "token security"
+  - "rug check"
+  - "mint authority"
+  - "freeze authority"
+  - "honeypot"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -22,6 +28,8 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
   <ul>
     <li>Use this endpoint when you need safety signals before listing, surfacing, or trading a token.</li>
     <li>Designed for token review and risk scoring, not price or holder analytics.</li>
+    <li>On Solana, <code>risk_score</code> is included by default. Request optional components with the comma-separated <code>include</code> query parameter: <code>holder</code>, <code>market</code>, <code>liquidity</code>, <code>risk_score_history</code>, or <code>top_holder_list</code>.</li>
+    <li>On non-Solana chains, <code>include</code> is ignored and only the base security data is returned.</li>
   </ul>
 </Tab>
 
@@ -42,7 +50,8 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>Base cost is <code>30 CU</code> per request.</li>
+    <li>On Solana, each distinct requested <code>include</code> component adds <code>10 CU</code>. Invalid components are rejected before the upstream request.</li>
   </ul>
 </Accordion>
 
@@ -51,6 +60,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
     <li>Add safety context to token pages, scanners, and listing workflows.</li>
     <li>Flag risky tokens before bots, alerts, or trading automations react to them.</li>
     <li>Feed internal risk review or trust-scoring pipelines.</li>
+    <li>On Solana, use <code>market</code> and <code>liquidity</code> for market-quality context, <code>risk_score_history</code> to review score changes over time, and <code>top_holder_list</code> to inspect concentration among leading holders.</li>
   </ul>
 </Accordion>
 
@@ -58,6 +68,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
   <ul>
     <li>Set <code>x-chain</code> for a supported non-Sui network.</li>
     <li>Pass the token <code>address</code>.</li>
+    <li>On Solana, pass <code>include=holder,market,liquidity</code> or any supported subset when you need additional security components.</li>
     <li>Combine the result with price, liquidity, and holder data for a fuller decision picture.</li>
   </ul>
 </Accordion>
@@ -71,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_security"
 
 <br />
 
+
 ## Resolved API contract
 
 GET /defi/token_security
@@ -81,8 +93,30 @@ GET /defi/token_security
     "Security"
   ],
   "summary": "Token - Security",
-  "description": "Retrieve security information of a specified token.",
+  "description": "Retrieve security information of a specified token. On Solana, risk_score and token_rating are always included directly in data. Base cost: 30 CU; each distinct include adds 10 CU on Solana. Other chains ignore include and return base security data.",
   "parameters": [
+    {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "Optional security components, separated by commas. Supported only on Solana, where each distinct component adds 10 CU. Ignored on other chains without additional CU charges.",
+      "style": "form",
+      "explode": false,
+      "schema": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "holder",
+            "market",
+            "liquidity",
+            "risk_score_history",
+            "top_holder_list"
+          ]
+        }
+      }
+    },
     {
       "name": "x-chain",
       "description": "A chain name listed in supported networks except Sui.",
@@ -408,6 +442,54 @@ GET /defi/token_security
                           "null"
                         ],
                         "description": "Whether the token appears on Jupiter's strict list."
+                      },
+                      "risk_score": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Risk score and token rating. Included by default.",
+                        "additionalProperties": true
+                      },
+                      "holder": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Holder metrics. Returned when include contains holder (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "market": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Market metrics. Returned when include contains market (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "liquidity": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Liquidity metrics. Returned when include contains liquidity (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "risk_score_history": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Risk score history. Returned when requested (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "top_holder_list": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Top holders. Returned when requested (+10 CU).",
+                        "additionalProperties": true
                       }
                     }
                   },
@@ -762,6 +844,54 @@ GET /defi/token_security
                           "null"
                         ],
                         "description": "Flag indicating token transfers can be paused by a privileged role."
+                      },
+                      "risk_score": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Risk score and token rating. Included by default.",
+                        "additionalProperties": true
+                      },
+                      "holder": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Holder metrics. Returned when include contains holder (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "market": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Market metrics. Returned when include contains market (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "liquidity": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Liquidity metrics. Returned when include contains liquidity (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "risk_score_history": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Risk score history. Returned when requested (+10 CU).",
+                        "additionalProperties": true
+                      },
+                      "top_holder_list": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "description": "Top holders. Returned when requested (+10 CU).",
+                        "additionalProperties": true
                       }
                     }
                   }
@@ -774,41 +904,156 @@ GET /defi/token_security
             "Solana": {
               "value": {
                 "data": {
-                  "creatorAddress": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw",
+                  "creatorAddress": "AYEHKbGooTCishm755ArC88YZPJ29Rfh3b4q2hpyJPAQ",
                   "creatorOwnerAddress": null,
                   "ownerAddress": null,
                   "ownerOfOwnerAddress": null,
-                  "creationTx": "2K5X6HT9QZ8dcApbWL6mzYw6WBDvL5vWndTpGrFkQuMfuStGTP5LxPNQnnn5v5KR2T6UD1zEXnfCdajzUfuCPZgS",
-                  "creationTime": 1670531612,
-                  "creationSlot": 165714665,
-                  "mintTx": "44Jfxh3VFp6N2h3CLMGeHHxeexdtUnHRsvQ2QXF9h9JqHiBvjt2xCbJg7G443hPVvG4y5VP95iaiSRKuLVVcadCe",
-                  "mintTime": 1683780182,
-                  "mintSlot": 193273646,
-                  "creatorBalance": 48343.76164,
+                  "creationTx": "oGn3sHY5FVJuGs5C8mmZZwfNytGWoUPHFgu5WXQFgRS2XV1eFkqmrBrdHpcdJSc5Ecf9iEAYHLub5g6KmVEJ2gM",
+                  "creationTime": 1793925357,
+                  "creationSlot": 465909523,
+                  "mintTx": "oGn3sHY5FVJuGs5C8mmZZwfNytGWoUPHFgu5WXQFgRS2XV1eFkqmrBrdHpcdJSc5Ecf9iEAYHLub5g6KmVEJ2gM",
+                  "mintTime": 1793925357,
+                  "mintSlot": 465909523,
+                  "creatorBalance": 0,
                   "ownerBalance": null,
                   "ownerPercentage": null,
-                  "creatorPercentage": 5.44198858929173e-10,
-                  "metaplexUpdateAuthority": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw",
+                  "creatorPercentage": 0,
+                  "metaplexUpdateAuthority": null,
                   "metaplexOwnerUpdateAuthority": null,
-                  "metaplexUpdateAuthorityBalance": 48343.76164,
-                  "metaplexUpdateAuthorityPercent": 5.44198858929173e-10,
-                  "mutableMetadata": true,
-                  "top10HolderBalance": 27020571907755.746,
-                  "top10HolderPercent": 0.3041667404641445,
-                  "top10UserBalance": 27020571907755.746,
-                  "top10UserPercent": 0.3041667404641445,
+                  "metaplexUpdateAuthorityBalance": null,
+                  "metaplexUpdateAuthorityPercent": null,
+                  "mutableMetadata": null,
+                  "top10HolderBalance": 579835844.6357961,
+                  "top10HolderPercent": 0.5798358446357973,
+                  "top10UserBalance": 279116788.444701,
+                  "top10UserPercent": 0.27911678844470156,
                   "isTrueToken": null,
                   "fakeToken": null,
-                  "totalSupply": 88834735403757.8,
+                  "totalSupply": 999999999.999998,
                   "preMarketHolder": [],
                   "lockInfo": null,
                   "freezeable": null,
                   "freezeAuthority": null,
                   "transferFeeEnable": null,
                   "transferFeeData": null,
-                  "isToken2022": false,
+                  "isToken2022": true,
                   "nonTransferable": null,
-                  "jupStrictList": true
+                  "jupStrictList": false,
+                  "risk_score": 0.5133848899,
+                  "token_rating": "E",
+                  "liquidity": {
+                    "exit_liquidity": 100,
+                    "current": 30,
+                    "min_24h": 5,
+                    "max_24h": 200,
+                    "max_drawdown_24h_percent": 30
+                  },
+                  "top_holder_list": {
+                    "holders": [
+                      {
+                        "owner": "GV4uxHTXt2vZ5ZcyG7vNkxbehs9GDtMznnLE8ayBJwEw",
+                        "balance": "184306964482516",
+                        "tags": [
+                          "pool"
+                        ]
+                      },
+                      {
+                        "owner": "J9TYAsWWidbrcZybmLSfrLzryANf4CgJBLdvwdGuC8MB",
+                        "balance": "25994890682889",
+                        "tags": []
+                      },
+                      {
+                        "owner": "74xVT9FWhn5fGNgHAGmipmUU4W5nUvskEotcDhEuwJqC",
+                        "balance": "22556155448222",
+                        "tags": []
+                      },
+                      {
+                        "owner": "6W7XRVdo8LC6r5p3GyrHCsvTS5fwxqdNj2sytNuLuTgQ",
+                        "balance": "22270162735556",
+                        "tags": []
+                      },
+                      {
+                        "owner": "3gHrfi6t4xG2KEH4gga9HxLRYqws9iTKdkLG55NwaTZJ",
+                        "balance": "21301863105398",
+                        "tags": []
+                      },
+                      {
+                        "owner": "7NPLMWgrFWEADvHu4BwzgpAKcyD42TWdgJAHWW2iYTJS",
+                        "balance": "20597924344097",
+                        "tags": []
+                      },
+                      {
+                        "owner": "BXGo9i9bWJPBNyjpfhjGF8NdYaJLeZvmhNsCLZLxZLxD",
+                        "balance": "20411200836042",
+                        "tags": []
+                      },
+                      {
+                        "owner": "E31pmJ1eoymDHbCBogCdy7dhWCxKZMZMJu7HsGZqf8WL",
+                        "balance": "19144342913914",
+                        "tags": []
+                      },
+                      {
+                        "owner": "DAEdBmTPEKM6xkwfzC3d411QUe6coKpkND6UURa4CvHC",
+                        "balance": "17165680287950",
+                        "tags": []
+                      },
+                      {
+                        "owner": "99qdx885wDC6afSh7LmU1MXCcAGbFVmJd24BSCTGt1YM",
+                        "balance": "15798922726118",
+                        "tags": []
+                      },
+                      {
+                        "owner": "AySEWGvxwJn7mJLTjGeGG4G1NfFbKfgXQezWtt4aPN1x",
+                        "balance": "13134024688740",
+                        "tags": []
+                      },
+                      {
+                        "owner": "9fRqMeWsAUXniGPjK1tETaP8LNzS4hkaQCEn9L9XvZ54",
+                        "balance": "11855475293037",
+                        "tags": []
+                      },
+                      {
+                        "owner": "7y75CqEhYc8Dw6xz2CpTxrsTG7oMKFkR4ezG78myjHLE",
+                        "balance": "11162744594783",
+                        "tags": []
+                      },
+                      {
+                        "owner": "Hm7mS6Q414drzvhMPrm5oG8xvMTvLjFmqNp4Tc2RMYEB",
+                        "balance": "10286110235070",
+                        "tags": []
+                      },
+                      {
+                        "owner": "Dfrs5rFb2UL9eC8za9MadA44bom4NK6gPnyfqMo1P7SE",
+                        "balance": "10033704669595",
+                        "tags": []
+                      },
+                      {
+                        "owner": "ANWHfy5FVbM5Tx8PxbWTaUShqrStAn5qbSvGZT3PFL1c",
+                        "balance": "9809356053639",
+                        "tags": []
+                      },
+                      {
+                        "owner": "6UexzomAbwFN2PpBM9BZv9biYiNhvKMohAdVBXybNTDY",
+                        "balance": "9673630492947",
+                        "tags": []
+                      },
+                      {
+                        "owner": "9dr7jzENWa6sZUdJMWz4EKpMJytuN2GhX88afxAGu6mP",
+                        "balance": "9331468628711",
+                        "tags": []
+                      },
+                      {
+                        "owner": "AJ3pjAESdpE9KubiQZemPYWdC3Q12VwiWdhhFojvKJ8X",
+                        "balance": "9180640349980",
+                        "tags": []
+                      },
+                      {
+                        "owner": "2i5Dwe9n26jYi8mYay1JsMvvVFCXCaJkofpQ7EqzuHVv",
+                        "balance": "8364157623590",
+                        "tags": []
+                      }
+                    ]
+                  }
                 },
                 "success": true
               }

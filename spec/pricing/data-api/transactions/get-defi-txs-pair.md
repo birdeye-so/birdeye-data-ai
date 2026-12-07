@@ -1,21 +1,26 @@
 ---
 title: "Trades - Pair"
-description: "Retrieve a list of trades of a specified pair."
+description: "List the trades on one pair, including swaps, with price, amount, and wallet. Use it to study activity in a specific pool."
 hidden: false
 metadata:
-  title: Birdeye Data API | Trades - Pair
-  description: Retrieve a list of trades of a specified pair.
+  title: "Birdeye Data API | Trades - Pair"
+  description: "Retrieve a list of trades of a specified pair."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/txs/pair"
+keywords:
+  - "pair trades"
+  - "pool swaps"
+  - "trade history by pair"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Legacy trade list for one pair or pool.</strong></p>
@@ -77,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/pair"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -235,6 +241,14 @@ GET /defi/txs/pair
                         "txHash": {
                           "type": "string",
                           "description": "Transaction signature or hash."
+                        },
+                        "txIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
                         },
                         "source": {
                           "type": "string",
@@ -463,6 +477,7 @@ GET /defi/txs/pair
                   "items": [
                     {
                       "txHash": "2s27V8t3HANqUA572KLqBNXFvGyqvYobFX2Cn3c5puoWbHSNCebjT6PDX7gixe5HjdNhuG7SuHpDroJXFrBpAFn1",
+                      "txIndex": 32,
                       "source": "phoenix",
                       "blockUnixTime": 1754882843,
                       "txType": "swap",
@@ -511,6 +526,7 @@ GET /defi/txs/pair
                   "items": [
                     {
                       "txHash": "37U8R16dfZHbe56J8ZhxwrJduUJHwQnJpuocCej6st7r6CAYDzvv7TFTj9yrz6jkYSdMSCkhdAhkaciU4PQWfJis",
+                      "txIndex": 32,
                       "source": "phoenix",
                       "blockUnixTime": 1745402802,
                       "address": "4DoNfFBfF7UokCC2FQzriy7yHK6DY6NVdYpuekQ5pRgg",
@@ -545,6 +561,7 @@ GET /defi/txs/pair
                     },
                     {
                       "txHash": "2w3kTsgkgBJNk7iJmmo4P4k8UZ8zKXChLL33R1DSod7T3KyfqSH8m63f731yhBsdXULao6f7gUZamkKnVjsCcf4W",
+                      "txIndex": 32,
                       "source": "phoenix",
                       "blockUnixTime": 1745402801,
                       "address": "4DoNfFBfF7UokCC2FQzriy7yHK6DY6NVdYpuekQ5pRgg",

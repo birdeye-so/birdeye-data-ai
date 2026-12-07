@@ -1,23 +1,26 @@
 ---
 title: "Wallet - Net Worth Details"
-description: "Retrieve a wallet's total asset value and detailed asset breakdown at a specific point in the past"
+description: "Retrieve a wallet's total asset value and detailed asset breakdown at a specific point in the past."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Net Worth Details
-  description: >-
-    Retrieve a wallet's total asset value and detailed asset breakdown at a
-    specific point in the past
+  title: "Birdeye Data API | Wallet - Net Worth Details"
+  description: "Retrieve a wallet's total asset value and detailed asset breakdown at a specific point in the past"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/net-worth-details"
+keywords:
+  - "net worth details"
+  - "wallet asset breakdown"
+  - "holdings detail"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Historical Solana net worth breakdown at one checkpoint.</strong></p>
@@ -88,6 +91,7 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/net-worth-details"
 
 <br />
 
+
 ## Resolved API contract
 
 GET /wallet/v2/net-worth-details
@@ -142,15 +146,40 @@ GET /wallet/v2/net-worth-details
       "example": "2025-07-30 02:00:00"
     },
     {
+      "name": "includes",
+      "description": "Optional Solana enrichment groups. Accepts comma-separated or repeated values. EVM rows are unchanged.",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "enum": [
+            "include_low_liquidity"
+          ]
+        }
+      },
+      "style": "form",
+      "explode": false,
+      "example": [
+        "include_low_liquidity"
+      ]
+    },
+    {
       "name": "type",
       "in": "query",
       "required": false,
-      "description": "Time granularity used to group the returned net worth data. Use `1d` for daily data with full historical coverage, or `1h` for hourly data limited to the last 7 days.",
+      "description": "Time granularity used to group the returned net worth data. Use `1d` for full historical coverage, `1h` or `4h` for the last 365 days, `5m` for the last 30 days, or `15m` for the last 90 days.",
       "schema": {
         "type": "string",
         "enum": [
+          "1d",
           "1h",
-          "1d"
+          "4h",
+          "5m",
+          "15m"
         ],
         "default": "1d"
       }

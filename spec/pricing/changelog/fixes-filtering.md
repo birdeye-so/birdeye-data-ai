@@ -1,9 +1,11 @@
 ---
-title: Fixes & Filtering
-description: Fixed release note.
+title: "Fixes & Filtering"
+description: "Fixes a chain-specific address search issue and improves filtering."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "fixes & filtering"
 ---
-
-# Fixes & Filtering
 
 * Fixed chain-specific address search issue 🐞 **`Fixed`**
 * Added `last_trade_unix_time` filter 🔧 **`Updated`**

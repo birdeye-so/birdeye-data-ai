@@ -1,21 +1,26 @@
 ---
 title: "Wallet Supported Networks"
-description: "Retrieve a list of all wallet supported networks."
+description: "List the chains supported by the Wallet APIs. Check it before calling wallet endpoints so you pass a valid x-chain value."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet Supported Networks
-  description: Retrieve a list of all wallet supported networks.
+  title: "Birdeye Data API | Wallet Supported Networks"
+  description: "Retrieve a list of all wallet supported networks."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /v1/wallet/list_supported_chain"
+keywords:
+  - "wallet supported chains"
+  - "supported networks"
+  - "wallet API chains"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>List of wallet API supported networks.</strong></p>
@@ -70,6 +75,7 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/list_supported_chain"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

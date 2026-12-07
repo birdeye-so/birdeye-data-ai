@@ -18,6 +18,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/ohlcv"
+keywords:
+  - "OHLCV V3"
+  - "candlestick data"
+  - "token candles"
+  - "price chart data"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -27,7 +32,8 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/ohlcv"
     <li>Empty candles are not returned unless <code>padding=true</code>.</li>
     <li>When <code>mode=count</code>, provide either <code>time_from</code> or <code>time_to</code>, but not both; <code>count_limit</code> can go up to <code>5000</code>.</li>
     <li>Data retention for the newest intervals is shorter: <code>1s</code> up to 2 weeks, <code>15s</code> and <code>30s</code> up to 3 months.</li>
-    <li>Use <code>outlier=false</code> when you want raw candles without Birdeye outlier filtering.</li>
+    <li>Each candle timestamp is the candle-open time, not the time of the last trade in that candle. Verify the requested and returned boundaries before describing the range as complete; returned row count alone does not prove full coverage.</li>
+    <li><code>outlier=true</code> applies Birdeye outlier filtering. Use <code>outlier=false</code> to return raw candles without outlier filtering.</li>
   </ul>
 </Tab>
 
@@ -49,7 +55,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/ohlcv"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>CU is dynamic: <code>12 CU</code> for up to <code>100</code> items, <code>25 CU</code> for up to <code>300</code> items, <code>40 CU</code> for up to <code>1000</code> items, <code>75 CU</code> for up to <code>2000</code> items, <code>100 CU</code> for up to <code>5000</code> items, and <code>40 CU</code> by default.</li>
+    <li>CU is dynamic: <code>0-100</code> items cost <code>25 CU</code>, <code>101-300</code> cost <code>30 CU</code>, <code>301-1000</code> cost <code>40 CU</code>, <code>1001-2000</code> cost <code>75 CU</code>, and <code>2001-5000</code> cost <code>100 CU</code>.</li>
   </ul>
 </Accordion>
 
@@ -179,7 +185,7 @@ GET /defi/v3/ohlcv
     },
     {
       "name": "currency",
-      "description": "Currency in which OHLCV data is presented. Choose between usd or native token.",
+      "description": "Solana only. Currency in which OHLCV data is presented. Choose between usd or native token. This parameter is not supported on other chains.",
       "in": "query",
       "required": false,
       "schema": {

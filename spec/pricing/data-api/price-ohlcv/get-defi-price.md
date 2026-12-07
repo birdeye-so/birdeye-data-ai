@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/price"
+keywords:
+  - "token price API"
+  - "current price"
+  - "real-time price"
+  - "price by address"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -77,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/price"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

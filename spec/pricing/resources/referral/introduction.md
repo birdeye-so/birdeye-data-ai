@@ -3,6 +3,12 @@ title: "Referral Program Introduction"
 excerpt: "Birdeye Data Referral Program"
 metadata:
   robots: "index"
+description: "Earn rewards by referring developers to Birdeye Data. See how the referral program works and who can join."
+sidebarTitle: "Program Introduction"
+keywords:
+  - "referral program"
+  - "referral rewards"
+  - "invite developers"
 ---
 
 Welcome to the Birdeye Data Referral Program! Invite your friends, community, or audience to Birdeye Data and earn commissions when they subscribe to eligible paid plans.

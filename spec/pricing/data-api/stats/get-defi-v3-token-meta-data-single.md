@@ -1,21 +1,28 @@
 ---
 title: "Token - Metadata (Single)"
-description: "Retrieve metadata of a specified token."
+description: "Get a token's metadata, including name, symbol, decimals, logo, and social links. Use it to display a token correctly in your app."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Metadata (Single)
-  description: Retrieve metadata of a specified token.
+  title: "Birdeye Data API | Token - Metadata (Single)"
+  description: "Retrieve metadata of a specified token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/meta-data/single"
+keywords:
+  - "token metadata"
+  - "token name"
+  - "symbol"
+  - "decimals"
+  - "logo"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Lightweight token identity lookup.</strong></p>
@@ -75,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/meta-data/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

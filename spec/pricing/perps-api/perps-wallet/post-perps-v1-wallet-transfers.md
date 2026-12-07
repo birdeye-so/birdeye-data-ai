@@ -13,6 +13,12 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json POST /perps/v1/wallet/transfers"
+description: "List a perp wallet's deposits and withdrawals. Use it to track how funds move in and out of a trading account."
+keywords:
+  - "perp wallet transfers"
+  - "deposits"
+  - "withdrawals"
+  - "fund flows"
 ---
 
 <Tabs>

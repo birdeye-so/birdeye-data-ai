@@ -1,26 +1,27 @@
 ---
 title: "Blockchain Market Metrics"
-description: "Retrieves market metrics for the specified blockchain, aggregated by the specified time frame. The response includes trading metrics (trading volume, trade count, and active trading tokens) aggregated over each time frame, and snapshot metric (stablecoin market capitalization) representing values at the end of each time frame."
+description: "Get chain-level market metrics by time frame: trading volume, trade count, active tokens, and stablecoin market cap."
 hidden: false
 metadata:
-  title: Birdeye Data API | Blockchain Market Metrics
-  description: >-
-    Retrieves market metrics for the specified blockchain, aggregated by the
-    specified time frame. The response includes trading metrics (trading volume,
-    trade count, and active trading tokens) aggregated over each time frame, and
-    snapshot metric (stablecoin market capitalization) representing values at
-    the end of each time frame.
+  title: "Birdeye Data API | Blockchain Market Metrics"
+  description: "Retrieves market metrics for the specified blockchain, aggregated by the specified time frame. The response includes trading metrics (trading volume, trade count, and active trading tokens) aggregated over each time frame, and snapshot metric (stablecoin market capitalization) representing values at the end of each time frame."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /market/v1/blockchain-metrics"
+keywords:
+  - "blockchain market metrics"
+  - "chain volume"
+  - "active tokens"
+  - "stablecoin market cap"
 ---
+
 <Tabs>
   <Tab title="Usage Notes">
   <p><strong>Data Availability</strong></p>
@@ -83,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /market/v1/blockchain-metrics"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

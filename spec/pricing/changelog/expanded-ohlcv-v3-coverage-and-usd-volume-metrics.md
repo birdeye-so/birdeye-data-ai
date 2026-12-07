@@ -1,9 +1,11 @@
 ---
-title: Expanded OHLCV V3 Coverage and USD Volume Metrics
-description: Improved release note.
+title: "OHLCV V3 Coverage and USD Volume"
+description: "OHLCV V3 now supports Ethereum, BNB Smart Chain, and Base, with USD volume metrics."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "expanded ohlcv v3 coverage and usd volume metrics"
 ---
-
-# Expanded OHLCV V3 Coverage and USD Volume Metrics
 
 ### 🟢 Updates
 

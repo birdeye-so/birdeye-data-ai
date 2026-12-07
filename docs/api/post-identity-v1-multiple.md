@@ -11,7 +11,7 @@ Resolve up to 100 addresses to their identities in one request. Returns a map ke
 | API | Data API |
 | Lowest plan | Premium |
 | Chains | Solana |
-| Compute units | ceil(30 * count^0.8) (batch) |
+| Compute units | ceil(30 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-identity/post-identity-v1-multiple](https://data.birdeye.so/docs/data-api/wallet-identity/post-identity-v1-multiple) |

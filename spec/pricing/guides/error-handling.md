@@ -1,10 +1,18 @@
 ---
-title: "Error Handling"
-description: "Common HTTP error codes returned by Birdeye APIs, their causes, and example responses"
+title: "API Error Codes and Troubleshooting"
 metadata:
   robots: "noindex"
-next:
-
+description: "Common Birdeye Data HTTP error codes, what causes each one, example responses, and how to fix them."
+sidebarTitle: "Error Handling"
+keywords:
+  - "error codes"
+  - "HTTP errors"
+  - "401"
+  - "403"
+  - "429"
+  - "400"
+  - "troubleshooting"
+  - "API errors"
 ---
 
 Learn how to effectively handle errors when using Birdeye APIs. Understand the different types of errors that may be encountered, along with detailed explanations of their potential causes. This session provides insights into error response structures and practical tips for troubleshooting and resolving issues seamlessly.
@@ -24,8 +32,10 @@ Learn how to effectively handle errors when using Birdeye APIs. Understand the d
 
 ## **401 Unauthorized:**
 
+An HTTP 401 indicates that authentication is missing or invalid. If authentication succeeds but the account or key is not entitled to the route, the API may return 403 instead. Do not classify either response as a rate-limit error; check the account, key permissions, package access, chain, and endpoint entitlement before rotating the key or recommending a plan change.
+
 - Message: "Unauthorized. Authentication required."
-- Possible Causes: This error arises when the user lacks proper authentication credentials or the provided credentials are incorrect. Ensure that you include valid authentication tokens or credentials in your request headers.
+- Possible Causes: Missing, malformed, expired, or invalid authentication credentials. Ensure that you include valid authentication tokens or credentials in your request headers.
 - Example Response:
 
 ```json

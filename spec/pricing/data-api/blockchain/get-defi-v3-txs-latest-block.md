@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/txs/latest-block"
+keywords:
+  - "latest block"
+  - "block number"
+  - "latest trades block"
+  - "chain tip"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -76,6 +81,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/txs/latest-block"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

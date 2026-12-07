@@ -1,6 +1,12 @@
 ---
 title: DEX & AMM Coverage
 description: Decentralized exchanges and AMMs Birdeye indexes, by chain
+keywords:
+  - "DEX coverage"
+  - "AMM coverage"
+  - "supported DEXs"
+  - "indexed exchanges"
+sidebarTitle: "DEX & AMM Coverage"
 ---
 
 With data from 300+ decentralized exchanges, we empower you with the trade data you need from influential exchanges across major blockchains.

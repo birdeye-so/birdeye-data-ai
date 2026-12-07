@@ -8,9 +8,9 @@ Get the price stats (current price, high/low, percentage change) by time frame f
 | --- | --- |
 | Route | `POST /defi/v3/price/stats/multiple` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(5 * count^0.8) (batch) |
+| Compute units | ceil(8 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/post-defi-v3-price-stats-multiple](https://data.birdeye.so/docs/data-api/stats/post-defi-v3-price-stats-multiple) |

@@ -17,12 +17,20 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/token_trending"
+keywords:
+  - "trending tokens"
+  - "trending list"
+  - "hot tokens"
+  - "token momentum"
 ---
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Dynamic token discovery ranked by recent trend signals.</strong></p>
   <ul>
     <li>Use sorting and interval parameters to define what “trending” means for your screen or workflow.</li>
+    <li>The optional <code>mode</code> parameter defaults to <code>classic</code>.</li>
+    <li><code>selective</code> applies the newer algorithm and focuses on tokens showing true trending activity.</li>
+    <li><code>classic</code> returns the deeper trending list as before. It supports <code>1h</code>, <code>4h</code>, and <code>24h</code>; use <code>selective</code> for <code>5m</code> or <code>30m</code>.</li>
     <li>This is a discovery endpoint, not a full token fundamentals endpoint.</li>
     <li>Results are paginated for leaderboard-style browsing.</li>
   </ul>
@@ -46,7 +54,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_trending"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -75,6 +83,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_trending"
 
 <br />
 
+
 ## Resolved API contract
 
 GET /defi/token_trending
@@ -89,7 +98,7 @@ GET /defi/token_trending
   "parameters": [
     {
       "name": "x-chain",
-      "description": "A chain name listed in supported networks.",
+      "description": "Select one network or multi_chain for a combined trending list.",
       "in": "header",
       "required": false,
       "schema": {
@@ -112,7 +121,8 @@ GET /defi/token_trending
           "monad",
           "aptos",
           "fogo",
-          "megaeth"
+          "megaeth",
+          "multi_chain"
         ],
         "default": "solana"
       }
@@ -121,7 +131,7 @@ GET /defi/token_trending
       "name": "sort_by",
       "description": "Specify the sort field.",
       "in": "query",
-      "required": true,
+      "required": false,
       "schema": {
         "type": "string",
         "enum": [
@@ -133,13 +143,29 @@ GET /defi/token_trending
       }
     },
     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "description": "Trending list mode. Classic is the default and supports 1h, 4h, and 24h; use selective for all intervals, including 5m and 30m.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "selective",
+          "classic"
+        ],
+        "default": "classic"
+      }
+    },
+    {
       "name": "interval",
-      "description": "Specify the interval of trending.",
+      "description": "Trending interval. The 5m and 30m intervals are available only in selective mode.",
       "in": "query",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
+          "5m",
+          "30m",
           "1h",
           "4h",
           "24h"
@@ -148,10 +174,61 @@ GET /defi/token_trending
       }
     },
     {
+      "name": "includes",
+      "description": "Optional Solana enrichment groups. Accepts comma-separated or repeated values. EVM rows are unchanged.",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "enum": [
+            "holder_stats",
+            "trade_data"
+          ]
+        }
+      },
+      "style": "form",
+      "explode": false,
+      "example": [
+        "holder_stats",
+        "trade_data"
+      ]
+    },
+    {
+      "name": "frames",
+      "description": "Additional trade-data intervals. Requires includes=trade_data. The primary interval is always included and duplicate intervals are removed.",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "enum": [
+            "5m",
+            "30m",
+            "1h",
+            "4h",
+            "24h"
+          ]
+        }
+      },
+      "style": "form",
+      "explode": false,
+      "example": [
+        "5m",
+        "1h"
+      ]
+    },
+    {
       "name": "sort_type",
       "description": "Specify the sort order.",
       "in": "query",
-      "required": true,
+      "required": false,
       "schema": {
         "type": "string",
         "enum": [
@@ -235,7 +312,7 @@ GET /defi/token_trending
                     "description": "Trending token rows returned for the current page.",
                     "items": {
                       "type": "object",
-                      "description": "One token row from the trending list.",
+                      "description": "One token row from the trending list. Volume and price change fields use the requested interval; only the corresponding interval fields are returned.",
                       "properties": {
                         "address": {
                           "type": "string",
@@ -261,12 +338,74 @@ GET /defi/token_trending
                           "type": "string",
                           "description": "Ticker symbol for the token."
                         },
+                        "volume5mUSD": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Total traded USD volume during the latest 5m window."
+                        },
+                        "volume5mChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in 5m USD volume versus the previous 5m window."
+                        },
+                        "price5mChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in price over the latest 5m window."
+                        },
+                        "volume30mUSD": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Total traded USD volume during the latest 30m window."
+                        },
+                        "volume30mChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in 30m USD volume versus the previous 30m window."
+                        },
+                        "price30mChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in price over the latest 30m window."
+                        },
+                        "volume1hUSD": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Total traded USD volume during the latest 1h window."
+                        },
+                        "volume1hChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in 1h USD volume versus the previous 1h window."
+                        },
+                        "price1hChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in price over the latest 1h window."
+                        },
+                        "volume4hUSD": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Total traded USD volume during the latest 4h window."
+                        },
+                        "volume4hChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in 4h USD volume versus the previous 4h window."
+                        },
+                        "price4hChangePercent": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Percentage change in price over the latest 4h window."
+                        },
                         "volume24hUSD": {
                           "type": "number",
+                          "nullable": true,
                           "description": "Total traded USD volume during the latest 24-hour window."
                         },
                         "volume24hChangePercent": {
                           "type": "number",
+                          "nullable": true,
                           "description": "Percentage change in 24-hour USD volume versus the previous 24-hour window."
                         },
                         "rank": {
@@ -279,6 +418,7 @@ GET /defi/token_trending
                         },
                         "price24hChangePercent": {
                           "type": "number",
+                          "nullable": true,
                           "description": "Percentage change in price over the latest 24-hour window."
                         },
                         "fdv": {
@@ -288,6 +428,55 @@ GET /defi/token_trending
                         "marketcap": {
                           "type": "number",
                           "description": "Current market capitalization."
+                        },
+                        "holderStats": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "Optional Solana holder enrichment. Null when the requested data is unavailable within the enrichment deadline.",
+                          "properties": {
+                            "holderCount": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Current number of token holders."
+                            },
+                            "top10HolderPercent": {
+                              "type": "number",
+                              "nullable": true,
+                              "description": "Percentage of total holdings owned by the top 10 holders that are on curve."
+                            }
+                          }
+                        },
+                        "tradeData": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "Optional Solana trade enrichment keyed by interval. An interval is null when its data is unavailable within the enrichment deadline.",
+                          "additionalProperties": {
+                            "type": "object",
+                            "nullable": true,
+                            "properties": {
+                              "buy": {
+                                "type": "integer",
+                                "description": "Buy transaction count during the interval."
+                              },
+                              "sell": {
+                                "type": "integer",
+                                "description": "Sell transaction count during the interval."
+                              },
+                              "volumeBuyUSD": {
+                                "type": "number",
+                                "description": "Buy volume in USD during the interval."
+                              },
+                              "volumeSellUSD": {
+                                "type": "number",
+                                "description": "Sell volume in USD during the interval."
+                              },
+                              "priceChangePercent": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Price change percentage during the interval."
+                              }
+                            }
+                          }
                         }
                       }
                     }
@@ -317,7 +506,20 @@ GET /defi/token_trending
                       "price": 0.00010551649518689046,
                       "price24hChangePercent": 210,
                       "fdv": 17028232129,
-                      "marketcap": 28232129
+                      "marketcap": 28232129,
+                      "holderStats": {
+                        "holderCount": 2994,
+                        "top10HolderPercent": 0.4995666236
+                      },
+                      "tradeData": {
+                        "24h": {
+                          "buy": 812,
+                          "sell": 744,
+                          "volumeBuyUSD": 651231.42,
+                          "volumeSellUSD": 551640.89,
+                          "priceChangePercent": 210
+                        }
+                      }
                     },
                     {
                       "address": "HYFDwieKWth1kzKbtLFMtgMVwukyvyWNYFxyQDcWpump",

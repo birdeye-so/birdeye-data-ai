@@ -5,6 +5,11 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Stream token transfers over WebSocket in real time. Use it to monitor token movements as they happen."
+keywords:
+  - "websocket transfers"
+  - "real-time token transfers"
+  - "transfer alerts"
 ---
 ## Overview
 

@@ -10,7 +10,7 @@ Retrieve the earliest transaction in which the wallet's post-transaction balance
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | ceil(40 * wallet_count^0.8) (batch) |
+| Compute units | ceil(40 * wallet_count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli portfolio first-funded` |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded) |

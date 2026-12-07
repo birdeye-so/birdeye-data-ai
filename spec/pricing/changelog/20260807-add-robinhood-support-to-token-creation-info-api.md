@@ -1,9 +1,11 @@
 ---
-title: 2026.08.07 - Add Robinhood Support to Token Creation Info API
-description: Added release note.
+title: "2026.08.07 - Robinhood Creation Info API"
+description: "The Token Creation Info API now supports Robinhood through the x-chain header."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "robinhood support to token creation info api"
 ---
-
-# 2026.08.07 - Add Robinhood Support to Token Creation Info API
 
 Expand the Token Creation Info API to support the Robinhood network
 

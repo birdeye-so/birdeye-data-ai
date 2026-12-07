@@ -10,7 +10,7 @@ Retrieve all-time PnL and trading metrics for each specified wallet for a given 
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | SVM, EVM |
-| Compute units | ceil(10 * count^0.8) (batch) |
+| Compute units | ceil(30 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple) |

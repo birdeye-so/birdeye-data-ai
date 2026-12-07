@@ -1,21 +1,26 @@
 ---
 title: "Token - Holder (Batch)"
-description: "Retrieve the token balance held by a list of wallet owners."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Holder (Batch)
-  description: Retrieve the token balance held by a list of wallet owners.
+  title: "Birdeye Data API | Token - Holder (Batch)"
+  description: "Retrieve the token balance held by a list of wallet owners."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /token/v1/holder/batch"
+keywords:
+  - "holder batch"
+  - "check holders"
+  - "multiple wallets"
+  - "token holding check"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Check one token across many wallet owners.</strong></p>
@@ -43,7 +48,7 @@ openapi: "openapi/data/openapi_docs.json POST /token/v1/holder/batch"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(30 * wallet_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(30 * wallet_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json POST /token/v1/holder/batch"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

@@ -1,25 +1,27 @@
 ---
 title: "Token - First Buyers"
-description: "Identify the earliest buyers of a token and see whether they are still holding, added more, or have sold — useful for spotting early conviction, smart money, and potential insiders. Returns up to the top 1000 first buyers, paginated via offset and limit (offset + limit <= 1000)."
+description: "Find a token's earliest buyers, up to 1,000, and see whether each still holds, added more, or sold. Spot early conviction and insiders."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - First Buyers
-  description: >-
-    Identify the earliest buyers of a token and see whether they are still
-    holding, added more, or have sold — useful for spotting early conviction,
-    smart money, and potential insiders. Returns up to the top 1000 first
-    buyers, paginated via offset and limit (offset + limit <= 1000).
+  title: "Birdeye Data API | Token - First Buyers"
+  description: "Identify the earliest buyers of a token and see whether they are still holding, added more, or have sold — useful for spotting early conviction, smart money, and potential insiders. Returns up to the top 1000 first buyers, paginated via offset and limit (offset + limit <= 1000)."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /token/v1/first-buyers"
+keywords:
+  - "first buyers"
+  - "early buyers"
+  - "early holders"
+  - "insiders"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Earliest buyer timeline for a token.</strong></p>
@@ -56,6 +58,7 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/first-buyers"
 <Accordion title="Wallet Tag Definitions 🏷️" icon="fa-tags">
   <ul>
     <li><strong>dev</strong> — The wallet that created the token: the mint creator from the initialize-mint transaction.</li>
+    <li><strong>Chef</strong> — The dev wallet that sends its own token out via direct token transfer (not via swap).</li>
   </ul>
   <ul>
     <li><strong>sniper</strong> — A wallet that bought within the first <code>n</code> blocks of the token, counted from the token's first swap. On Solana, <code>n = 5</code>; a buy qualifies when its slot is within <code>first_trade_slot + 5</code>.</li>
@@ -129,17 +132,18 @@ GET /token/v1/first-buyers
     "Holder"
   ],
   "summary": "Token - First Buyers",
-  "description": "Identify the earliest buyers of a token and see whether they are still holding, added more, or have sold — useful for spotting early conviction, smart money, and potential insiders. Returns up to the top 1000 first buyers, paginated via offset and limit (offset + limit <= 1000).",
+  "description": "Identify the earliest buyers of a token and see whether they are still holding, added more, or have sold — useful for spotting early conviction, smart money, and potential insiders. Returns up to the top 1000 first buyers, paginated via offset and limit (offset + limit <= 1000). Supported chains: Solana and Robinhood. On Robinhood, token and wallet addresses are returned EIP-55 checksummed, and only the bundler, sniper, smart_trader and kol tags are computed (insider, dev and whales are never returned).",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. On Robinhood, token_address is an EVM contract address, token and wallet addresses are returned EIP-55 checksummed, and only the bundler, sniper, smart_trader and kol tags are computed.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -148,7 +152,7 @@ GET /token/v1/first-buyers
       "name": "token_address",
       "in": "query",
       "required": true,
-      "description": "Token mint address",
+      "description": "Token address: the mint address on Solana, the EVM contract address on Robinhood",
       "schema": {
         "type": "string",
         "example": "So11111111111111111111111111111111111111112"
@@ -200,7 +204,7 @@ GET /token/v1/first-buyers
                 "properties": {
                   "token_address": {
                     "type": "string",
-                    "description": "Token mint address"
+                    "description": "Token address: the mint address on Solana, the EIP-55 checksummed contract address on Robinhood"
                   },
                   "flow": {
                     "type": "string",
@@ -243,7 +247,7 @@ GET /token/v1/first-buyers
                       "properties": {
                         "wallet_address": {
                           "type": "string",
-                          "description": "Wallet address of the buyer"
+                          "description": "Wallet address of the buyer. EIP-55 checksummed on Robinhood."
                         },
                         "block_number": {
                           "type": "integer",
@@ -289,7 +293,7 @@ GET /token/v1/first-buyers
                         },
                         "tags": {
                           "type": "array",
-                          "description": "Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. Empty when the wallet carries no tag.",
+                          "description": "Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`, `whales`. On Robinhood, only `bundler`, `sniper`, `smart_trader` and `kol` are computed. Empty when the wallet carries no tag.",
                           "items": {
                             "type": "string",
                             "enum": [
@@ -298,7 +302,8 @@ GET /token/v1/first-buyers
                               "insider",
                               "dev",
                               "smart_trader",
-                              "kol"
+                              "kol",
+                              "whales"
                             ]
                           }
                         }
@@ -310,16 +315,16 @@ GET /token/v1/first-buyers
             }
           },
           "examples": {
-            "Sample": {
+            "Solana": {
               "value": {
                 "success": true,
                 "data": {
                   "token_address": "39i5b9Q3UWpsxaEVqmtyXLzYBFijBN9f6GsRGyY8pump",
                   "flow": "buy",
                   "page_summary": {
-                    "total_wallets": 2,
+                    "total_wallets": 3,
                     "buy_more": 1,
-                    "hold": 0,
+                    "hold": 1,
                     "sell_partial": 0,
                     "sell_all": 1
                   },
@@ -353,6 +358,86 @@ GET /token/v1/first-buyers
                       "position_status": "buy_more",
                       "tags": [
                         "smart_trader"
+                      ]
+                    },
+                    {
+                      "wallet_address": "87siHrsiz6mrjmrU8EY5ChgZv7Lb6ESwDmGtuuAnbQAC",
+                      "block_number": 422919062,
+                      "block_unix_time": 1780050061,
+                      "first_buy_volume": 85213467.821904,
+                      "first_buy_volume_usd": 178.9482824259984,
+                      "total_buy_volume": 85213467.821904,
+                      "total_buy_volume_usd": 178.9482824259984,
+                      "initial_holding": 85213467.821904,
+                      "current_holding": 85213467.821904,
+                      "position_status": "hold",
+                      "tags": [
+                        "whales"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "Robinhood": {
+              "summary": "Illustrative fixture: EIP-55 checksummed addresses, only EVM-computed tags",
+              "value": {
+                "success": true,
+                "data": {
+                  "token_address": "0x08E91b659a545Bfb52F1a5e588Bf6Dc2FA85DE7A",
+                  "flow": "buy",
+                  "page_summary": {
+                    "total_wallets": 3,
+                    "buy_more": 1,
+                    "hold": 0,
+                    "sell_partial": 1,
+                    "sell_all": 1
+                  },
+                  "buyers": [
+                    {
+                      "wallet_address": "0x157529CD7C20eaC5e6ff3809Bd96169857fD66B4",
+                      "block_number": 18234511,
+                      "block_unix_time": 1782963001,
+                      "first_buy_volume": 1.5,
+                      "first_buy_volume_usd": 394.5,
+                      "total_buy_volume": 1.5,
+                      "total_buy_volume_usd": 394.5,
+                      "initial_holding": 1.5,
+                      "current_holding": 0,
+                      "position_status": "sell_all",
+                      "tags": [
+                        "bundler",
+                        "sniper"
+                      ]
+                    },
+                    {
+                      "wallet_address": "0x289De44C43B51228Df7C3eB7A95C05028379805b",
+                      "block_number": 18234512,
+                      "block_unix_time": 1782963002,
+                      "first_buy_volume": 0.8,
+                      "first_buy_volume_usd": 210.4,
+                      "total_buy_volume": 2.3,
+                      "total_buy_volume_usd": 606.2,
+                      "initial_holding": 0.8,
+                      "current_holding": 2.3,
+                      "position_status": "buy_more",
+                      "tags": [
+                        "smart_trader"
+                      ]
+                    },
+                    {
+                      "wallet_address": "0x63C12667638f2Ae6fC6ae09B43D98Ec84a8586eA",
+                      "block_number": 18234515,
+                      "block_unix_time": 1782963004,
+                      "first_buy_volume": 4.25,
+                      "first_buy_volume_usd": 1117.75,
+                      "total_buy_volume": 4.25,
+                      "total_buy_volume_usd": 1117.75,
+                      "initial_holding": 4.25,
+                      "current_holding": 1.7,
+                      "position_status": "sell_partial",
+                      "tags": [
+                        "kol"
                       ]
                     }
                   ]

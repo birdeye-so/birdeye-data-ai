@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data/multiple"
+keywords:
+  - "batch market data"
+  - "multiple tokens"
+  - "bulk market cap"
+  - "FDV"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -29,6 +34,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data/multiple
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -41,7 +47,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data/multiple
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(8 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(10 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -73,6 +79,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data/multiple
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

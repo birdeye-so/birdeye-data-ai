@@ -1,21 +1,27 @@
 ---
 title: "Price - Historical by unix time"
-description: "Retrieve historical price by unix timestamp."
+description: "Get a token's historical price at a specific Unix timestamp. Use it to price past trades, backfill records, or check a price at a known time."
 hidden: false
 metadata:
-  title: Birdeye Data API | Price - Historical by unix time
-  description: Retrieve historical price by unix timestamp.
+  title: "Birdeye Data API | Price - Historical by unix time"
+  description: "Retrieve historical price by unix timestamp."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/historical_price_unix"
+keywords:
+  - "historical price"
+  - "unix timestamp"
+  - "price at time"
+  - "backfill prices"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Exact historical price checkpoint.</strong></p>
@@ -84,6 +90,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/historical_price_unix"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

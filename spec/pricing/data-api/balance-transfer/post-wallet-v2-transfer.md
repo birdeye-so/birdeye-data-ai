@@ -1,21 +1,26 @@
 ---
 title: "Wallet - Transfer"
-description: "Retrieve list transfer of the wallet."
+description: "List a wallet's token transfers in and out, with amounts, counterparties, and timestamps. Use it to audit wallet activity."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Transfer
-  description: Retrieve list transfer of the wallet.
+  title: "Birdeye Data API | Wallet - Transfer"
+  description: "Retrieve list transfer of the wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /wallet/v2/transfer"
+keywords:
+  - "wallet transfers"
+  - "token transfers"
+  - "transfers in and out"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Cursor-paginated transfer history for one Solana wallet.</strong></p>
@@ -46,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/transfer"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>8 CU</code> per request.</li>
+    <li>This endpoint consumes <code>10 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -84,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/transfer"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

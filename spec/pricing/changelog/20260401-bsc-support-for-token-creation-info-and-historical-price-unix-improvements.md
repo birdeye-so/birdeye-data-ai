@@ -1,9 +1,11 @@
 ---
-title: 2026.04.01 - Release BSC support for Token Creation Info and Historical Price Unix improvements
-description: Improved release note.
+title: "2026.04.01 - BSC Creation Info & Price Unix"
+description: "Token Creation Info now covers BSC, and the historical price unix endpoint is more reliable."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "bsc support for token creation info and historical price unix improvements"
 ---
-
-# 2026.04.01 - Release BSC support for Token Creation Info and Historical Price Unix improvements
 
 Expanded token creation info to BSC and improved reliability of the historical price unix endpoint.
 

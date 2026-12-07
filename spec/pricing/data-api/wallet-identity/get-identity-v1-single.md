@@ -1,26 +1,28 @@
 ---
 title: "Wallet Identity - Single"
-description: "Resolve one address to a compact identity: its type, named entity, display label, category, tags, and — for wallets — the .sol domains it owns (a preview capped at 20, with `domains_total` for the true count). A .sol domain passed as `address` resolves to its owner. Non-wallet identities do not return domains.\n"
+description: "Resolve one address to its identity: type, entity, label, category, tags, and owned .sol domains. A .sol domain resolves to its owner.\n"
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet Identity - Single
-  description: >
-    Resolve one address to a compact identity: its type, named entity, display
-    label, category, tags, and — for wallets — the .sol domains it owns (a
-    preview capped at 20, with `domains_total` for the true count). A .sol
-    domain passed as `address` resolves to its owner. Non-wallet identities do
-    not return domains.
+  title: "Birdeye Data API | Wallet Identity - Single"
+  description: "Resolve one address to a compact identity: its type, named entity, display label, category, tags, and — for wallets — the .sol domains it owns (a preview capped at 20, with `domains_total` for the true count). A .sol domain passed as `address` resolves to its owner. Non-wallet identities do not return domains.\n"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /identity/v1/single"
+keywords:
+  - "wallet identity"
+  - "address labels"
+  - ".sol domains"
+  - "entity lookup"
+sidebarTitle: "Identity (Single)"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Resolve one address to a single compact identity — who an address is, not what it did.</strong></p>
@@ -87,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json GET /identity/v1/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

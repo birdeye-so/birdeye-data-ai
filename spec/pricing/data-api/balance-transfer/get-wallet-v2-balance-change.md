@@ -1,30 +1,37 @@
 ---
 title: "Wallet - Balance Change"
-description: "Retrieve the balance change history of a wallet."
+description: "Get a wallet's balance change history, showing how each token balance moved over time. Use it to audit inflows and outflows."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Balance Change
-  description: Retrieve the balance change history of a wallet.
+  title: "Birdeye Data API | Wallet - Balance Change"
+  description: "Retrieve the balance change history of a wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/balance-change"
+keywords:
+  - "balance change"
+  - "wallet balance history"
+  - "inflows"
+  - "outflows"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
-  <p><strong>Balance-delta history for one Solana wallet.</strong></p>
+  <p><strong>Balance-delta history for one Solana or Robinhood wallet.</strong></p>
   <ul>
     <li>Filter by <code>token_address</code> when you want one token only, or omit it for broader wallet activity.</li>
     <li><code>token_type</code> and <code>change_type</code> narrow the result to the asset class and change direction you care about.</li>
     <li><code>time_from</code> and <code>time_to</code> let you constrain the review window.</li>
     <li>Pagination uses <code>offset</code> up to <code>10,000</code> and <code>limit</code> up to <code>100</code>.</li>
     <li><code>ui_amount_mode=scaled</code> applies Solana Token-2022 scaled UI amount when the token supports the scaled UI extension.</li>
+    <li>For <code>x-chain=robinhood</code>, rows summarize block-level balance movements. A <code>tx_hash</code> may be empty or representative of a fee account, and <code>unverified_balance</code> marks rows that are not RPC-certified.</li>
   </ul>
   <p><strong>Reading the numbers.</strong> Balance-change rows explain how a wallet's token balance moved over time, which token changed, and by how much after decimal or scaled UI normalization.</p>
 </Tab>
@@ -41,13 +48,13 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/balance-change"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood</strong></p>
 </Tab>
 </Tabs>
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>8 CU</code> per request.</li>
+    <li>This endpoint consumes <code>10 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -61,7 +68,7 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/balance-change"
 
 <Accordion title="How to Use 🛠️" icon="fa-book-open">
   <ul>
-    <li>Set <code>x-chain=solana</code>.</li>
+    <li>Set <code>x-chain=solana</code> or <code>x-chain=robinhood</code>.</li>
     <li>Pass the wallet address in <code>wallet</code>.</li>
     <li>Add <code>token_address</code>, <code>token_type</code>, or <code>change_type</code> when you need a narrower slice.</li>
     <li>Use <code>time_from</code> and <code>time_to</code> for bounded investigations.</li>
@@ -73,18 +80,19 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/balance-change"
   <ul>
     <li>Start broad, then add token and change filters once you see the wallet's activity pattern.</li>
     <li>Use this endpoint to find the interesting timestamps, then pair it with transfer endpoints for exact movement details.</li>
-    <li>Keep <code>ui_amount_mode</code> aligned with other Solana Token-2022 analysis for consistent quantities.</li>
+    <li>Keep <code>ui_amount_mode</code> aligned with other Solana Token-2022 analysis for consistent quantities; scaled UI amounts apply only to Solana.</li>
   </ul>
 </Accordion>
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>Robinhood balance changes are block-level summaries rather than a complete transfer-by-transfer history.</li>
     <li>Offset pagination tops out at <code>10,000</code>.</li>
   </ul>
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -100,17 +108,18 @@ GET /wallet/v2/balance-change
     "Balance & Transfer"
   ],
   "summary": "Wallet - Balance Change",
-  "description": "Retrieve the balance change history of a wallet.",
+  "description": "Retrieve wallet balance-change history on Solana or Robinhood (10 CU). Supply time_from and time_to together or omit both. On Robinhood, rows summarize block-level balance movements, not individual transfers: tx_hash can be empty for reconciliation/accrual and fee-account hashes are representative, not necessarily the cause of the change. Rows marked unverified_balance are not RPC-certified. Adjacent rows need not connect when filtered or when token balances change without Transfer events. Scaled UI applies only to Solana.",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. Robinhood supports balance-change, current-net-worth, V1/V2 token balance and /defi/v3/token/holder. Other wallet history and transfer endpoints have separate chain support.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -178,11 +187,14 @@ GET /wallet/v2/balance-change
     {
       "name": "type",
       "in": "query",
+      "description": "Solana: SOL or SPL. Robinhood: NATIVE or TOKEN. Omit to include all supported token types.",
       "schema": {
         "type": "string",
         "enum": [
           "SOL",
-          "SPL"
+          "SPL",
+          "NATIVE",
+          "TOKEN"
         ]
       }
     },
@@ -286,7 +298,11 @@ GET /wallet/v2/balance-change
                         },
                         "tx_hash": {
                           "type": "string",
-                          "description": "Transaction signature or hash."
+                          "description": "Transaction signature or hash. May be empty for Robinhood reconciliation/accrual; native fee credits can carry a representative block transaction hash."
+                        },
+                        "unverified_balance": {
+                          "type": "boolean",
+                          "description": "When true, the balance values are not certified by RPC verification. May be omitted on Solana."
                         },
                         "pre_balance": {
                           "type": [
@@ -315,7 +331,10 @@ GET /wallet/v2/balance-change
                           "description": "Metadata for the token whose balance changed."
                         },
                         "type": {
-                          "type": "string",
+                          "type": [
+                            "integer",
+                            "string"
+                          ],
                           "description": "Machine-readable event type."
                         },
                         "type_text": {
@@ -323,7 +342,10 @@ GET /wallet/v2/balance-change
                           "description": "Human-readable event type."
                         },
                         "change_type": {
-                          "type": "string",
+                          "type": [
+                            "integer",
+                            "string"
+                          ],
                           "description": "Machine-readable change-direction classification."
                         },
                         "change_type_text": {
@@ -338,6 +360,39 @@ GET /wallet/v2/balance-change
             }
           },
           "examples": {
+            "Robinhood": {
+              "summary": "Illustrative block-level native balance change",
+              "value": {
+                "success": true,
+                "data": {
+                  "items": [
+                    {
+                      "time": "2026-10-13T00:00:00Z",
+                      "block_number": 86000000,
+                      "block_unix_time": 1791849600,
+                      "address": "0x1111111111111111111111111111111111111111",
+                      "token_account": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                      "tx_hash": "",
+                      "pre_balance": "1000000000000000000",
+                      "post_balance": "1000000000000000001",
+                      "amount": "1",
+                      "unverified_balance": false,
+                      "token_info": {
+                        "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                        "decimals": 18,
+                        "symbol": "ETH",
+                        "name": "Ether",
+                        "logo_uri": ""
+                      },
+                      "type": 1,
+                      "type_text": "NATIVE",
+                      "change_type": 1,
+                      "change_type_text": "INCR"
+                    }
+                  ]
+                }
+              }
+            },
             "Solana": {
               "value": {
                 "success": true,

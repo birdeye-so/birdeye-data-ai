@@ -10,7 +10,7 @@ Retrieve a wallet's overall PnL and trading statistics, including trade counts, 
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | SVM, EVM |
-| Compute units | 20 CU (fixed) |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli portfolio pnl-summary` |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary) |

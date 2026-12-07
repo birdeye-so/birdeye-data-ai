@@ -1,21 +1,28 @@
 ---
 title: "Token - Market Data (Single)"
-description: "Retrieve market data of a specified token."
+description: "Get a token's market data: price, liquidity, market cap, FDV, and supply. Use it to rank tokens or show market stats on a token page."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Market Data (Single)
-  description: Retrieve market data of a specified token.
+  title: "Birdeye Data API | Token - Market Data (Single)"
+  description: "Retrieve market data of a specified token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data"
+keywords:
+  - "token market data"
+  - "market cap"
+  - "FDV"
+  - "supply"
+  - "liquidity"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Focused market fundamentals for one token.</strong></p>
@@ -44,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>8 CU</code> per request.</li>
+    <li>This endpoint consumes <code>10 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -75,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/market-data"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

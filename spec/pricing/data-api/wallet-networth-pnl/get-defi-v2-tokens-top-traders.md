@@ -1,25 +1,27 @@
 ---
 title: "Token - Top traders"
-description: "Rank the top trader trading a token by volume, trade count, PnL, USD volume, or Solana holder position metrics. On Solana, the response can include wallet tags, current holding stats, average buy/sell prices, first and last trade time, and optional holder net worth and funding details.\n"
+description: "Rank a token's top traders by volume, trade count, or PnL. On Solana, add wallet tags, holding stats, average prices, and net worth.\n"
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Top traders
-  description: >
-    Rank the top trader trading a token by volume, trade count, PnL, USD volume,
-    or Solana holder position metrics. On Solana, the response can include
-    wallet tags, current holding stats, average buy/sell prices, first and last
-    trade time, and optional holder net worth and funding details.
+  title: "Birdeye Data API | Token - Top traders"
+  description: "Rank the top trader trading a token by volume, trade count, PnL, USD volume, or Solana holder position metrics. On Solana, the response can include wallet tags, current holding stats, average buy/sell prices, first and last trade time, and optional holder net worth and funding details.\n"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v2/tokens/top_traders"
+keywords:
+  - "top traders"
+  - "token top traders"
+  - "best traders"
+  - "trader ranking"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Top traders ranks wallets by token trading impact and, on Solana, adds holder stats context.</strong></p>
@@ -65,7 +67,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v2/tokens/top_traders"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 

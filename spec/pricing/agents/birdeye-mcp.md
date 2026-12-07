@@ -1,6 +1,12 @@
 ---
 title: "Birdeye MCP"
 description: "Connect Claude, Cursor, and other AI tools to Birdeye Data through the Model Context Protocol"
+keywords:
+  - "Birdeye MCP"
+  - "Model Context Protocol"
+  - "Claude"
+  - "Cursor"
+  - "MCP server"
 ---
 
 <Note>

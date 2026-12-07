@@ -8,9 +8,9 @@ Get all time trades or follow duration transactions for multiple tokens. Max to 
 | --- | --- |
 | Route | `POST /defi/v3/all-time/trades/multiple` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(10 * count^0.8) (batch) |
+| Compute units | ceil(10 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple](https://data.birdeye.so/docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple) |

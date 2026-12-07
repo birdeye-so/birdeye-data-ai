@@ -9,8 +9,8 @@ Retrieve a paginated list of wallet positions for a specified token, filtered by
 | Route | `GET /token/v1/holder-positions` |
 | API | Data API |
 | Lowest plan | Standard |
-| Chains | Solana |
-| Compute units | 25 CU (fixed) |
+| Chains | Solana, Robinhood |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token holder-positions` |
 | Official reference | [data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions](https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions) |
@@ -40,11 +40,11 @@ curl -s "https://public-api.birdeye.so/token/v1/holder-positions?token_address=J
 
 ## How to use
 
-- Provide a Solana `token_address`.
-- Use `labels=bundler,sniper,insider,dev,smart_trader,kol` to choose the wallet cohorts you want to inspect.
+- Provide a Solana mint address or a Robinhood EVM contract address in `token_address`.
+- Use `labels` to choose the wallet cohorts you want to inspect; on Robinhood, use `bundler`, `sniper`, `smart_trader`, or `kol`.
 - Set `sort_by=amount&amp;order_type=desc` to see the largest labeled holders first.
 - Use `offset` and `limit` to page through the result set.
-- Set `ui_amount_mode=raw` for raw token amounts or `ui_amount_mode=scaled` for Solana Token-2022 scaled UI amounts when the token supports scaled UI amount extension.
+- Set `ui_amount_mode=raw` for raw token amounts or `ui_amount_mode=scaled` for supported Solana Token-2022 tokens. Robinhood amounts are always raw.
 
 ## Example response
 
@@ -114,7 +114,9 @@ Arrays are cut to two items.
 
 ## Limitations
 
-- Solana only.
+- Supported chains are Solana and Robinhood.
+- On Robinhood, `insider`, `dev`, and `whales` do not match wallets.
+- Robinhood wallet addresses are EIP-55 checksummed and token amounts are always raw.
 - `sort_by` currently supports `amount`.
 - Supported `order_type` values are `asc` and `desc`.
 - Results are paginated with offset up to 10,000 and limit up to 50.

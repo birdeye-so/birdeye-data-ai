@@ -10,7 +10,7 @@ Retrieve candlestick data in OHLCV format of a specified token. Maximum 5000 rec
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | <=100: 12 CU; <=300: 25 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU; default: 40 CU (dynamic) |
+| Compute units | <=100: 25 CU; <=300: 30 CU; <=1000: 40 CU; <=2000: 75 CU; <=5000: 100 CU (dynamic) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli market ohlcv` |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv) |

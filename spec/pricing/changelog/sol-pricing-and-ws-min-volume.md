@@ -1,9 +1,11 @@
 ---
-title: SOL Pricing And WS Min Volume
-description: Improved release note.
+title: "SOL Pricing And WS Min Volume"
+description: "price_in_sol is now returned, with a minimum volume option for the WebSocket."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "sol pricing and ws min volume"
 ---
-
-# SOL Pricing And WS Min Volume
 
 `price_in_sol` now returned 🔧 **`Updated`**
 
@@ -14,4 +16,4 @@ description: Improved release note.
 
 WebSocket large trade min volume reduced to **0** 🔧 **`Updated`**
 
-[👉 Checkout the doc](https://docs.birdeye.so/docs/websocket#/)
+[👉 Checkout the doc](/websockets/subscribe-price-ohlcv)

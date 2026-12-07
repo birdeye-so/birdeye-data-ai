@@ -1,13 +1,18 @@
 ---
 title: "Terms Of Services"
-description: ""
 excerpt: "Version: 2025-04-11"
 metadata:
   robots: "index"
 icon: "file-signature"
+sidebarTitle: "Terms of Services"
+keywords:
+  - "terms of service"
+  - "legal"
+  - "usage terms"
+description: "The terms that govern your use of Birdeye Data services and APIs."
 ---
 
-# TERMS OF SERVICE
+## TERMS OF SERVICE
 
 **(Last updated: 11-April-2025)**
 

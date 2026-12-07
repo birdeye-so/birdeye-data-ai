@@ -1,24 +1,27 @@
 ---
 title: "Wallet - Funded by"
-description: "Retrieve the earliest native SOL funders of a wallet via supported instructions: transfer, balance-changing createAccount, createAccountWithRedeem, UnwrapLamports, and WithdrawExcessLamports."
+description: "Find which wallets first funded a Solana wallet with native SOL, based on transfers and account-creation instructions. Use it to trace funding sources."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Funded by
-  description: >-
-    Retrieve the earliest native SOL funders of a wallet via supported
-    instructions: transfer, balance-changing createAccount,
-    createAccountWithRedeem, UnwrapLamports, and WithdrawExcessLamports.
+  title: "Birdeye Data API | Wallet - Funded by"
+  description: "Retrieve the earliest native SOL funders of a wallet via supported instructions: transfer, balance-changing createAccount, createAccountWithRedeem, UnwrapLamports, and WithdrawExcessLamports."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/funded-by"
+keywords:
+  - "funded by"
+  - "wallet funding source"
+  - "SOL funders"
+  - "trace funding"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Wallet provenance and source-of-funds lookup.</strong></p>
@@ -81,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/funded-by"
     <li>Solana only.</li>
   </ul>
 </Accordion>
+
 
 ## Resolved API contract
 

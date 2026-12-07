@@ -1,9 +1,11 @@
 ---
-title: 2026.08.30 - Add Market Cap Chart Mode to WebSocket OHLCV Subscriptions
-description: Added release note.
+title: "2026.08.30 - Market Cap Mode in WS OHLCV"
+description: "OHLCV WebSocket subscriptions accept chartBy with price or mcap values, so candles can chart market cap."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "market cap chart mode to websocket ohlcv subscriptions"
 ---
-
-# 2026.08.30 - Add Market Cap Chart Mode to WebSocket OHLCV Subscriptions
 
 Expand WebSocket OHLCV subscriptions with a new `chartBy` selector so clients can receive OHLCV candles by token price or by market cap.
 
@@ -31,4 +33,3 @@ Expand WebSocket OHLCV subscriptions with a new `chartBy` selector so clients ca
 - Existing clients continue receiving price-based OHLCV data without any request changes
 - `chartBy=mcap` is only applicable to token OHLCV on Solana
 - Unsupported `chartBy` values are rejected
-

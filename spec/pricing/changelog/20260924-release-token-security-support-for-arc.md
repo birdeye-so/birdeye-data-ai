@@ -1,9 +1,11 @@
 ---
-title: 2026.09.24 - Token Security Support for Arc
-description: Added Arc network support to the Token Security API.
+title: "2026.09.24 - Token Security Support for Arc"
+description: "The Token Security API now supports the Arc network."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token security support for arc"
 ---
-
-# 2026.09.24 - Token Security Support for Arc
 
 The **Token Security** API now supports tokens on the `arc` network.
 
@@ -22,4 +24,3 @@ The **Token Security** API now supports tokens on the `arc` network.
 ```text
 GET /defi/token_security
 ```
-

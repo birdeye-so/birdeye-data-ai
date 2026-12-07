@@ -1,9 +1,11 @@
 ---
-title: 2025.10.13 - Release Credits Usage
-description: Added release note.
+title: "2025.10.13 - Release Credits Usage"
+description: "Adds visibility into account credit usage and more flexible trade queries."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "credits usage"
 ---
-
-# 2025.10.13 - Release Credits Usage
 
 Enhance visibility into account usage and improve trade query flexibility. This release introduces a new utility endpoint for tracking credit consumption and adds a tx_type filter to refine trader trade lookups.
 

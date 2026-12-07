@@ -1,6 +1,12 @@
 ---
 title: "Manage Your Dashboard"
 description: "A central hub for managing your Birdeye Data account, usage, and subscription"
+sidebarTitle: "Manage Dashboard"
+keywords:
+  - "dashboard"
+  - "account management"
+  - "usage"
+  - "subscription"
 ---
 
 The Birdeye Data dashboard is your central hub for managing your account, usage, and subscription. Whether you are tracking API consumption, reviewing your billing history, updating your subscription package, or managing security settings, the dashboard gives you full control in one place.

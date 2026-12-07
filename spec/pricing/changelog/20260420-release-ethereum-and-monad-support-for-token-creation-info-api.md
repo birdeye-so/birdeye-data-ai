@@ -1,9 +1,11 @@
 ---
-title: 2026.04.20 - Release Ethereum and Monad support for Token Creation Info API
-description: Added release note.
+title: "2026.04.20 - ETH & Monad Creation Info"
+description: "The Token Creation Info API now supports Ethereum and Monad."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "ethereum and monad support for token creation info api"
 ---
-
-# 2026.04.20 - Release Ethereum and Monad support for Token Creation Info API
 
 Now support Token Creation Info on Ethereum and Monad.
 

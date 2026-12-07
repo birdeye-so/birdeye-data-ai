@@ -11,7 +11,7 @@ Rank the top trader trading a token by volume, trade count, PnL, USD volume, or 
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 25 CU (fixed) |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token top-traders` |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders) |

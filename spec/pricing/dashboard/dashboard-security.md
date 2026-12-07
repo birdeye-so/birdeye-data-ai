@@ -1,15 +1,20 @@
 ---
-title: Security
-description: Full control over your API access, helping ensure secure and compliant usage
+title: "Dashboard Security"
+description: "Manage API keys, access limits, and IP rules from your Birdeye Data dashboard so usage stays secure and compliant."
+sidebarTitle: "Security"
+keywords:
+  - "API keys"
+  - "security settings"
+  - "whitelist"
+  - "blacklist"
+  - "access control"
 ---
 
 The Security Dashboard in Birdeye Data gives you full control over your API access, helping ensure secure and compliant usage. Here, you can generate and manage your authentication keys, define trusted IP addresses via whitelisting, and restrict unwanted access through blacklisting.
 
 Whether you're a solo developer or part of a security-focused enterprise, this section is essential for protecting your data pipeline and managing usage policies effectively.
 
-<Frame>
-  <img src="https://files.readme.io/b8935037948cd3e55dac46161826e4da495fce2e6bc082a87bb47a436081c844-Security.png" alt="Dashboard - Security" />
-</Frame>
+![Birdeye Data Security Screen](/images/birdeye-data-security-screen.png "Birdeye Data Security Screen")
 
 ## Authentication Key Management
 

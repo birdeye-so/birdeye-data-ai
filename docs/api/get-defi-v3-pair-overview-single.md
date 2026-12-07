@@ -10,7 +10,7 @@ Retrieve stats of a specified pair.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | Solana, Fogo |
-| Compute units | 15 CU (fixed) |
+| Compute units | 18 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli market pair-overview` |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-single](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-single) |

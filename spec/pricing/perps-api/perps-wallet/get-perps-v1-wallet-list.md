@@ -15,6 +15,11 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/wallet/list"
+description: "List wallets trading perpetual futures, with performance stats. Use it to find and rank active perp traders."
+keywords:
+  - "perps wallet list"
+  - "perp traders"
+  - "top perp traders"
 ---
 
 <Tabs>

@@ -1,9 +1,11 @@
 ---
-title: 2026.06.19 - New updates for the Top Traders API
-description: Added release note.
+title: "2026.06.19 - Top Traders API Updates"
+description: "Advanced Top Traders capabilities now extend to all EVM chains, including longer timeframes such as 2d, 3d, and 7d."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "updates for the top traders api"
 ---
-
-# 2026.06.19 - New updates for the Top Traders API
 
 Expanding advanced ranking support beyond Solana to all EVM chains
 

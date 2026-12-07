@@ -1,9 +1,11 @@
 ---
-title: 2025.09.10 - Release Wallet PnL (Per Wallet)
-description: Added release note.
+title: "2025.09.10 - Release Wallet PnL (Per Wallet)"
+description: "Returns the PnL of a specific token across multiple wallets."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet pnl (per wallet)"
 ---
-
-# 2025.09.10 - Release Wallet PnL (Per Wallet)
 
 ## New Features
 

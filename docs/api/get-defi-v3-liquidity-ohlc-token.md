@@ -10,7 +10,7 @@ A historical liquidity time-series API for Solana tokens, returning OHLC data fo
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | 1m base 20 CU, 4h base 50 CU, 1D base 200 CU; depth multiplier: <=100 x1, <=300 x2, <=500 x3; lookback multiplier: <1 day x1, 1-100 days x1.5, >100 days x3; formula: ceil(base * depth * lookback) (dynamic-by-resolution) |
+| Compute units | dynamic-by-resolution (dynamic-by-resolution) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token liquidity-ohlc` |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token) |
@@ -39,7 +39,7 @@ curl -s "https://public-api.birdeye.so/defi/v3/liquidity/ohlc/token?address=So11
 
 - Set `x-chain=solana`.
 - Pass the token mint in `address`.
-- Choose `resolution` based on the horizon you care about: `1m` for event analysis, `4h` or `1D` for broader trends.
+- Choose `resolution` based on the horizon you care about: `1m`, `5m`, `15m`, or `30m` for event analysis; `1h`, `4h`, or `1D` for broader trends.
 - Use `time`, `direction`, and `count` to page through the history window you want.
 
 ## Example response

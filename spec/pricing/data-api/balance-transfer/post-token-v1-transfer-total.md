@@ -15,6 +15,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /token/v1/transfer/total"
+keywords:
+  - "token transfer total"
+  - "total transferred"
+  - "transfer volume"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -80,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json POST /token/v1/transfer/total"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

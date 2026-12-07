@@ -15,6 +15,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/history/pair"
+keywords:
+  - "pair liquidity history"
+  - "pool liquidity snapshots"
+  - "TVL history"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -23,6 +27,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/liquidity/history/pair"
     <li>Returns point-in-time liquidity snapshots for a trading pair.</li>
     <li>Use either <code>unix_time</code> or <code>block_number</code> as the cursor; they are mutually exclusive.</li>
     <li>Use <code>step</code> for sampled points and <code>skip_empty</code> to control repeated snapshots.</li>
+    <li>This endpoint does not use a <code>resolution</code> parameter; sampling is controlled by <code>step</code> and the selected cursor.</li>
     <li>The endpoint returns up to <code>100</code> records per request.</li>
   </ul>
 </Tab>

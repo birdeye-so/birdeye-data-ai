@@ -1,6 +1,15 @@
 ---
-title: Supported Networks
-description: Blockchain networks currently supported on Birdeye, with chain IDs and API parameters
+title: "Supported Networks and Chain Parameters"
+description: "Blockchain networks supported by Birdeye Data, with chain IDs and the x-chain values to use in your API requests."
+sidebarTitle: "Supported Networks"
+keywords:
+  - "supported chains"
+  - "chain ID"
+  - "x-chain"
+  - "networks"
+  - "Solana"
+  - "Ethereum"
+  - "Base"
 ---
 
 Our coverage spans major blockchain networks. As we continuously work to expand our data offerings, we are actively incorporating additional networks into our repertoire, ensuring you have access to evolving insights across the crypto space.

@@ -1,9 +1,12 @@
 ---
-title: 2025.07.23 - Meme Token APIs, OHLCV Enhancements & CJK Search Fix
-description: Added release note.
+title: "2025.07.23 - Meme APIs, OHLCV & CJK Search"
+description: "Adds Meme Token APIs and new OHLCV v3 parameters such as mode and outlier, plus a CJK search fix."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "meme token apis"
+  - "ohlcv enhancements & cjk search fix"
 ---
-
-# 2025.07.23 - Meme Token APIs, OHLCV Enhancements & CJK Search Fix
 
 ## New Features
 

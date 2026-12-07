@@ -1,25 +1,26 @@
 ---
 title: "Token - Wallet Tags Tracker Details"
-description: "Drill into the Wallet Tags Tracker: for each time bucket, list the individual tagged wallets that traded, with their per-wallet buy/sell volume and transaction counts. Use it to see exactly which developers, snipers, or smart-money wallets were active in a given candle."
+description: "Drill into the Wallet Tags Tracker: list the individual tagged wallets active in each time bucket, with their buy and sell volumes."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Wallet Tags Tracker Details
-  description: >-
-    Drill into the Wallet Tags Tracker: for each time bucket, list the
-    individual tagged wallets that traded, with their per-wallet buy/sell volume
-    and transaction counts. Use it to see exactly which developers, snipers, or
-    smart-money wallets were active in a given candle.
+  title: "Birdeye Data API | Token - Wallet Tags Tracker Details"
+  description: "Drill into the Wallet Tags Tracker: for each time bucket, list the individual tagged wallets that traded, with their per-wallet buy/sell volume and transaction counts. Use it to see exactly which developers, snipers, or smart-money wallets were active in a given candle."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /token/v1/wallet-tags-tracker/details"
+keywords:
+  - "wallet tags details"
+  - "tagged wallets"
+  - "per-candle wallets"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>One row per wallet, per bucket.</strong> The response is a list of time buckets (<code>items</code>); each bucket has a <code>unix_time</code> (bucket open time) and a <code>wallets</code> array of the tagged wallets that traded in it.</p>

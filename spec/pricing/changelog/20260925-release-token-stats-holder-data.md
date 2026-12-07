@@ -1,9 +1,11 @@
 ---
-title: 2026.09.25 - Token Stats WebSocket Holder Data
-description: Added optional Solana holder metrics to SUBSCRIBE_TOKEN_STATS.
+title: "2026.09.25 - Token Stats Holder Data"
+description: "The Token Stats WebSocket adds holder fields, including top 10 holder percentage and sniper count."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token stats websocket holder data"
 ---
-
-# 2026.09.25 - Token Stats WebSocket Holder Data
 
 The **SUBSCRIBE_TOKEN_STATS** WebSocket now supports optional holder-distribution and tagged-holder metrics for Solana tokens.
 

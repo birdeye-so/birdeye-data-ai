@@ -9,8 +9,8 @@ Retrieve requested token balances on Solana or Robinhood using wallet and token_
 | Route | `POST /wallet/v2/token-balance` |
 | API | Data API |
 | Lowest plan | Lite |
-| Chains | Solana |
-| Compute units | ceil(10 * token_count^0.8) (batch) |
+| Chains | Solana, Robinhood |
+| Compute units | ceil(10 * token_count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-token-balance](https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-token-balance) |
@@ -67,7 +67,7 @@ Arrays are cut to two items.
 
 ## Limitations
 
-- Solana only.
+- Robinhood returns raw balances as decimal strings; missing holdings may be returned as `null` entries.
 - Maximum `50` tokens per request.
 
 ## Errors

@@ -1,10 +1,10 @@
 ---
 title: "Price - Historical"
-description: "Retrieve historical price line chart of a specified token."
+description: "Retrieve historical price line chart data for a specified token or pair."
 hidden: false
 metadata:
   title: Birdeye Data API | Price - Historical
-  description: Retrieve historical price line chart of a specified token.
+  description: Retrieve historical price line chart data for a specified token or pair.
   keywords:
     - blockchain
     - data
@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/history_price"
+keywords:
+  - "historical price"
+  - "price history"
+  - "price line chart"
+  - "token price over time"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -45,13 +50,13 @@ openapi: "openapi/data/openapi_docs.json GET /defi/history_price"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>CU is dynamic: <code>12 CU</code> for up to <code>100</code> items, <code>25 CU</code> for up to <code>300</code> items, and <code>35 CU</code> by default.</li>
+    <li>CU is dynamic: <code>0-100</code> items cost <code>25 CU</code>, <code>101-300</code> cost <code>30 CU</code>, and <code>301-1000</code> cost <code>40 CU</code>.</li>
   </ul>
 </Accordion>
 
 <Accordion title="Use Cases 💡" icon="fa-lightbulb">
   <ul>
-    <li>Retrieves historical USD price series for a token or pair across a selected time window.</li>
+    <li>Retrieves historical token prices in USD or pair price series across a selected time window.</li>
     <li>Great for charting, research, and reconstructing token or pair price behavior across a past period.</li>
     <li>Can be used to track performance before and after events such as listings, unlocks, liquidity changes, or major announcements.</li>
     <li>Helpful for portfolio reconstruction, ROI calculators, trade-performance tools, and benchmark studies.</li>
@@ -87,7 +92,7 @@ GET /defi/history_price
     "Price & OHLCV"
   ],
   "summary": "Price - Historical",
-  "description": "Retrieve historical price line chart of a specified token.",
+  "description": "Retrieve historical price line chart data for a specified token or pair.",
   "parameters": [
     {
       "name": "x-chain",
@@ -121,7 +126,7 @@ GET /defi/history_price
     },
     {
       "name": "address",
-      "description": "The address of the token contract.",
+      "description": "The address of the token or pair contract.",
       "in": "query",
       "required": true,
       "schema": {
@@ -131,8 +136,8 @@ GET /defi/history_price
         "wsol": {
           "value": "So11111111111111111111111111111111111111112"
         },
-        "solana": {
-          "value": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        "pair_address": {
+          "value": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
         },
         "ethereum": {
           "value": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce"

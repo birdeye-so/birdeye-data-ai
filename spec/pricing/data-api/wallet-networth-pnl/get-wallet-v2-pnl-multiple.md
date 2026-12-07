@@ -1,23 +1,26 @@
 ---
 title: "Wallet - PnL (Per Wallet)"
-description: "Retrieve all-time PnL and trading metrics for each specified wallet for a given token."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - PnL (Per Wallet)
-  description: >-
-    Retrieve all-time PnL and trading metrics for each specified wallet for a
-    given token.
+  title: "Birdeye Data API | Wallet - PnL (Per Wallet)"
+  description: "Retrieve all-time PnL and trading metrics for each specified wallet for a given token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/pnl/multiple"
+keywords:
+  - "PnL per wallet"
+  - "multiple wallets"
+  - "batch PnL"
+  - "wallet performance"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Per-wallet PnL for one token.</strong></p>
@@ -47,7 +50,7 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/pnl/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(10 * wallet_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(30 * wallet_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -158,7 +161,7 @@ GET /wallet/v2/pnl/multiple
     },
     {
       "name": "pnl_method",
-      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `netcash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
+      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `net_cash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
       "in": "query",
       "required": false,
       "schema": {

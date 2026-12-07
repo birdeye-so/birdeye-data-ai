@@ -10,7 +10,7 @@ Retrieve point-in-time historical liquidity snapshots for a Solana trading pair.
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | 5 CU; with count: ceil(5 * count^0.5) (fixed/batch) |
+| Compute units | ceil(5 * count^0.5) (fixed/batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair) |

@@ -1,9 +1,11 @@
 ---
-title: 2026.06.29 - Release PnL Chart API
-description: Added release note.
+title: "2026.06.29 - Release PnL Chart API"
+description: "A new API returns time-series wallet PnL chart data for a custom time range."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "pnl chart api"
 ---
-
-# 2026.06.29 - Release PnL Chart API
 
 New API to retrieve wallet PnL chart data over time, with support for configurable time ranges and PnL calculation scope.
 

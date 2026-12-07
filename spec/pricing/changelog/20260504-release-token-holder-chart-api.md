@@ -1,9 +1,11 @@
 ---
-title: 2026.05.04 - Release Token Holder Chart API
-description: Added release note.
+title: "2026.05.04 - Release Token Holder Chart API"
+description: "A new API returns historical holder counts for any Solana token at multiple time granularities."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token holder chart api"
 ---
-
-# 2026.05.04 - Release Token Holder Chart API
 
 New API to retrieve historical holder count chart data for tokens on Solana.
 

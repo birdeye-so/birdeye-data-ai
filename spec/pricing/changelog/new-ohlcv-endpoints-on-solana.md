@@ -1,9 +1,11 @@
 ---
-title: New OHLCV Endpoints on Solana
-description: Added release note.
+title: "New OHLCV Endpoints on Solana"
+description: "New Solana OHLCV endpoints support 1s, 15s, and 30s intervals."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "ohlcv endpoints on solana"
 ---
-
-# New OHLCV Endpoints on Solana
 
 **New OHLCV endpoints on Solana, support`1s`, `15s` and `30s` intervals**  🟢 **`New`**
 

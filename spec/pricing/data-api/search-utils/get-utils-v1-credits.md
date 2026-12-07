@@ -1,21 +1,28 @@
 ---
-title: "Utils - Credits Usage of current account"
-description: "Retrieve credit usage of current account."
+title: "Utils - Credits Usage of Current Account"
+description: "Check your account's credit usage, including compute units consumed. Use it to monitor spend from code and avoid overage."
 hidden: false
 metadata:
-  title: Birdeye Data API | Utils - Credits Usage of current account
-  description: Retrieve credit usage of current account.
+  title: "Birdeye Data API | Utils - Credits Usage of current account"
+  description: "Retrieve credit usage of current account."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /utils/v1/credits"
+keywords:
+  - "credits usage"
+  - "CU usage"
+  - "compute units"
+  - "usage API"
+sidebarTitle: "Utils - Credits Usage"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Current-cycle or bounded credit-usage report for the authenticated account.</strong></p>
@@ -71,6 +78,7 @@ openapi: "openapi/data/openapi_docs.json GET /utils/v1/credits"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

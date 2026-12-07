@@ -1,9 +1,11 @@
 ---
-title: 2026.07.13 - Release Blockchain Data APIs and  Support Chain Robinhood for Token List V3
-description: Added release note.
+title: "2026.07.13 - Blockchain Data & Robinhood List"
+description: "Adds blockchain account detail APIs and Robinhood chain support for Token List V3."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "blockchain data apis and support chain robinhood for token list v3"
 ---
-
-# 2026.07.13 - Release Blockchain Data APIs and  Support Chain Robinhood for Token List V3
 
 New Blockchain Data API endpoints for Solana accounts, tokens, and transactions, plus Robinhood chain support for Token List V3 APIs.
 

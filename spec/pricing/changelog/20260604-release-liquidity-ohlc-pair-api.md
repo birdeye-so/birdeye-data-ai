@@ -1,9 +1,11 @@
 ---
-title: 2026.06.04 - Release Liquidity OHLC Pair API
-description: Added release note.
+title: "2026.06.04 - Release Liquidity OHLC Pair API"
+description: "A new endpoint returns minute-level OHLC liquidity candles for a Solana pair's pool."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "liquidity ohlc pair api"
 ---
-
-# 2026.06.04 - Release Liquidity OHLC Pair API
 
 Introducing a historical liquidity time-series API for Solana pools, converting raw on-chain pool states into OHLC data for TVL, token balances, and USD-denominated liquidity. It enables TradingView-style liquidity charting, deep liquidity analytics, pool-level liquidity provider tracking, abnormal liquidity event detection, manipulation and rug-risk surveillance, and quantitative backtesting of liquidity-driven strategies. Unlike traditional APIs limited to current snapshots or price/volume data, this dataset reveals the full historical evolution of pool liquidity structure over time, unlocking a new analytical layer for DeFi market intelligence and risk modeling.
 

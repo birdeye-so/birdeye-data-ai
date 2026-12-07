@@ -9,8 +9,8 @@ Retrieve the current portfolio on Solana or Robinhood. For Robinhood, unavailabl
 | Route | `GET /wallet/v2/current-net-worth` |
 | API | Data API |
 | Lowest plan | Standard |
-| Chains | Solana |
-| Compute units | 20 CU (fixed) |
+| Chains | Solana, Robinhood |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli portfolio holdings` |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth) |
@@ -125,7 +125,7 @@ Arrays are cut to two items.
 
 ## Limitations
 
-- Solana only.
+- Robinhood portfolio values use an effective valuation price and do not include historical balance-change data.
 
 ## Errors
 

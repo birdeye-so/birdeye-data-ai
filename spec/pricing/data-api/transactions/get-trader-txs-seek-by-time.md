@@ -15,6 +15,12 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /trader/txs/seek_by_time"
+keywords:
+  - "trader trades"
+  - "wallet trades"
+  - "seek by time"
+  - "trade history"
+sidebarTitle: "Trader Trades by Time"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -49,7 +55,7 @@ openapi: "openapi/data/openapi_docs.json GET /trader/txs/seek_by_time"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>10 CU</code> per request.</li>
+    <li>This endpoint consumes <code>12 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -83,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json GET /trader/txs/seek_by_time"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -567,6 +574,14 @@ GET /trader/txs/seek_by_time
                           "type": "string",
                           "description": "Transaction signature or hash."
                         },
+                        "tx_index": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
+                        },
                         "ins_index": {
                           "type": [
                             "integer",
@@ -721,6 +736,7 @@ GET /trader/txs/seek_by_time
                       "base_price": 195.07266605796318,
                       "quote_price": 182.32478738013168,
                       "tx_hash": "3tiVFmNkAzesSgJ8RJfRMFSMSTGMbvVd8Qm23uroSCPQFSi6rqhr9tqCCRCu4nZD8u3jLVMcuh3qxmEzFnbS61rF",
+                      "tx_index": 32,
                       "source": "stake_pool",
                       "block_unix_time": 1754870741,
                       "tx_type": "swap",
@@ -777,6 +793,7 @@ GET /trader/txs/seek_by_time
                       "base_price": 155.4548663026571,
                       "quote_price": 147.08334361834326,
                       "tx_hash": "3fXZUQds8F1vCPwCvB8hSNumrzHjTmCgLdmNdqAWTBvrWuJE71XqdLmnK9wkZPahJQdJidadCMjKbXKF7rAAvByt",
+                      "tx_index": 32,
                       "source": "stake_pool",
                       "block_unix_time": 1750377939,
                       "tx_type": "swap",
@@ -833,6 +850,7 @@ GET /trader/txs/seek_by_time
                       "base_price": 0.9995337576267879,
                       "quote_price": 1.000610301093257,
                       "tx_hash": "0x87a45becbdfae806c25dd75d5aec6fe40e5d646e63fdb24e2a5697aae02b2663",
+                      "tx_index": 32,
                       "source": "0x2D9Bf9C1beFd77C094461df615bdbE905895f7C6",
                       "block_unix_time": 1744125659,
                       "tx_type": "swap",

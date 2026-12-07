@@ -1,13 +1,17 @@
 ---
 title: Billing History
 description: A detailed log of all financial transactions related to your subscription
+keywords:
+  - "billing history"
+  - "invoices"
+  - "transactions"
+  - "payments"
+sidebarTitle: "Billing History"
 ---
 
 The Billing History section provides a detailed log of all financial transactions related to your Birdeye Data subscription. It helps users track payments, verify completed transactions, and download invoices when needed.
 
-<Frame>
-  <img src="https://files.readme.io/f61548df3a391a61638c9f4872c47ce88983164ad53c046cc2bd1b4148fd0019-Billing_History.png" alt="Dashboard - Billing History" />
-</Frame>
+![Birdeye Data Billing History Invoice](/images/birdeye-data-billing-history-invoice.png "Birdeye Data Billing History Invoice")
 
 ## Transaction Table Overview
 

@@ -1,6 +1,12 @@
 ---
-title: "Overview"
-description: "Connect AI agents and coding assistants to Birdeye Data"
+title: "Birdeye Data for AI Agents"
+description: "Connect AI agents and coding assistants to Birdeye Data through MCP, a tool catalog, and agent-friendly payments."
+keywords:
+  - "AI agents"
+  - "coding assistants"
+  - "MCP"
+  - "agent integration"
+sidebarTitle: "Agents Overview"
 ---
 
 Birdeye Data is built to be read and used by AI agents, not just humans. This section covers every way an agent can connect: MCP, the endpoint catalog, and pay-per-request access through x402.

@@ -1,9 +1,11 @@
 ---
-title: Token Listing And Supply Fields
-description: Improved release note.
+title: "Token Listing And Supply Fields"
+description: "The minimum liquidity for token listing is now 0, and supply fields are updated."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token listing and supply fields"
 ---
-
-# Token Listing And Supply Fields
 
 Min `liquidity` for token listing set to **0** 🔧 **`Updated`**
 

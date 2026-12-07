@@ -1,9 +1,11 @@
 ---
-title: 2026.09.24 - Token List V3 Platform Filter
-description: Added creation-platform filtering to Token List V3 and Token List V3 Scroll.
+title: "2026.09.24 - Token List V3 Platform Filter"
+description: "Token List V3 can now be filtered by launch platform, including pump.fun and mayhem."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token list v3 platform filter"
 ---
-
-# 2026.09.24 - Token List V3 Platform Filter
 
 The **Token List V3** and **Token List V3 Scroll** APIs now support filtering tokens by their creation platform.
 

@@ -1,9 +1,11 @@
 ---
-title: 2026.07.09 - Release Robinhood Chain Support
-description: Added release note.
+title: "2026.07.09 - Release Robinhood Chain Support"
+description: "Robinhood is now a supported chain across Birdeye Data APIs."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "robinhood chain support"
 ---
-
-# 2026.07.09 - Release Robinhood Chain Support
 
 New chain support for `robinhood` across Birdeye APIs and WebSocket services.
 

@@ -3,6 +3,11 @@ title: "Blockchain - Multiple Account Details"
 description: "Returns account details for up to 100 Solana addresses.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json POST /blockchain/v1/account/detail/multiple"
+sidebarTitle: "Account Details (Multiple)"
+keywords:
+  - "batch account details"
+  - "multiple accounts"
+  - "Solana accounts"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -61,6 +66,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json POST /blockchain/v1/ac
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

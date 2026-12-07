@@ -1,9 +1,11 @@
 ---
-title: 2026.10.02 - Token Stats and Meme Stats WebSocket Intervals
-description: Added 15-minute and 6-hour intervals to Token Stats and Meme Stats WebSocket subscriptions.
+title: "2026.10.02 - Token & Meme Stats Intervals"
+description: "SUBSCRIBE_TOKEN_STATS and SUBSCRIBE_MEME now support 15-minute and 6-hour intervals."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token stats and meme stats websocket intervals"
 ---
-
-# 2026.10.02 - Token Stats and Meme Stats WebSocket Intervals
 
 The **Token Stats** and **Meme Stats** WebSocket subscriptions now support additional aggregation intervals for real-time trading activity.
 

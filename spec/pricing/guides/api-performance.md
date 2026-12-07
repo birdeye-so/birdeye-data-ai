@@ -2,6 +2,15 @@
 title: "API Performance"
 metadata:
   robots: "index"
+description: "Practical ways to get faster responses from the Birdeye Data API, from choosing the right endpoint to batching requests and caching."
+sidebarTitle: "API Performance"
+keywords:
+  - "API performance"
+  - "latency"
+  - "response time"
+  - "batching"
+  - "caching"
+  - "optimization"
 ---
 
 | **API Group** | **API Name** | **API Endpoint** | **Rate Limit (rps)** | **Supported Chain** |

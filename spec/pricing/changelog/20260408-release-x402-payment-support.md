@@ -1,9 +1,11 @@
 ---
-title: 2026.04.16 - Release x402 Payment Support
-description: Added release note.
+title: "2026.04.16 - Release x402 Payment Support"
+description: "Birdeye Data now supports x402, an open payment protocol built on the HTTP 402 status code."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "x402 payment support"
 ---
-
-# 2026.04.16 - Release x402 Payment Support
 
 Birdeye Data now supports [x402](../resources/x402), an open payment protocol built on the HTTP 402 standard. AI agents and applications can access Birdeye Data APIs by paying per request on-chain using USDC on Solana — no API key or subscription required.
 

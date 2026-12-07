@@ -30,6 +30,8 @@ Replace `solana` in the URL with the chain you need. Send pings or reconnect wit
 
 ## Reference (from the official docs)
 
+## Subscribing to Real-Time token new listing (SUBSCRIBE_TOKEN_NEW_LISTING)
+
 The "SUBSCRIBE_TOKEN_NEW_LISTING" event allows you to receive real-time updates about new token listings. This subscription is useful for tracking new tokens being added on a requested blockchain.
 
 The instructions for each type of objects are described below.

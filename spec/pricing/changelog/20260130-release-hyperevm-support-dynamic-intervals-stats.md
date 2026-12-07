@@ -1,9 +1,11 @@
 ---
-title: 2026.01.30 - Release HyperEVM support & dynamic intervals stats
-description: Added release note.
+title: "2026.01.30 - HyperEVM & Dynamic Intervals"
+description: "HyperEVM APIs and WebSocket are now supported, plus dynamic interval selection for stats."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "hyperevm support & dynamic intervals stats"
 ---
-
-# 2026.01.30 - Release HyperEVM support & dynamic intervals stats
 
 Now support HyperEVM APIs and Websocket as well as added dynamic intervals selection to token stats
 

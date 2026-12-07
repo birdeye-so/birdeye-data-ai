@@ -30,6 +30,8 @@ Replace `solana` in the URL with the chain you need. Send pings or reconnect wit
 
 ## Reference (from the official docs)
 
+## Subscribing to Real-Time Token Transaction Updates (SUBSCRIBE_TXS)
+
 The "SUBSCRIBE_TXS" event allows you to receive real-time updates about token transactions. You can subscribe to transactions for individual tokens, token pairs, or a combination of both. This subscription is useful for tracking trading activities and other relevant transactions on the Birdeye platform.
 
 You can use this Websocket to get real time transaction updates of following objects:
@@ -82,6 +84,7 @@ If `txsType` is not provided, the result will default to returning all transacti
     "owner": "Dc9jiLSNN8qwEciwd55HmZhroswZ4XvcvKeRXHWCnwbP",
     "source": "zerofi",
     "txHash": "3L4BWQxgpF7SyH13bbEH53ZXYFNdRcK5dtMXreeGviaWFKes3fod5cQWsQ3oRHXcdUaemoiEXLaUit1Syw5FdCP1",
+    "txIndex": 2,
     "side": "sell",
     "tokenAddress": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
     "alias": null,
@@ -153,6 +156,7 @@ If `txsType` is not provided, the result will default to returning all transacti
     owner: 'TyrZ6SDVQGdMpnYtAgKGocvi1w1mdffhZENf1knyeqy',
     source: 'raydium',
     txHash: '3XtCydTzZPJNGr9qQ83rvkKyGQHMQcUa3QpgBZoz97i3VkRGL3e8UBhM7JUnprwbcgWXeHXST74NeaEE4vjWeEME',
+    txIndex: 2,
     alias: null,
     isTradeOnBe: false,
     platform: 'YmirFH6wUrtUMUmfRPZE7TcnszDw689YNWYrMgyB55N',
@@ -246,6 +250,7 @@ If `txsType` is not provided, the result will default to returning all transacti
         "owner": "EkZStqj9BSwLS19uLDEsErCW6N1HHzvoGg92Ei3YYBNt",
         "source": "marinade",
         "txHash": "3GqVQTaimS2QsprgjTvpV4ArdZGUjoiacDE5Hy3baLapvAXekya7EsNjhWvMVbqdMRaJanwwAd4Bi9h8ag58vK3",
+        "txIndex": 2,
         ...
     }
 }
@@ -313,6 +318,7 @@ The two WebSocket messages differ in their subscription type (complex vs simple)
         "owner": "0x22e4668AB0c1eE4A249F3A8A975f2aD780b08444",
         "source": "0xd845f7D4f4DeB9Ff5bCf09D140Ef13718F6f6C71",
         "txHash": "0x5ce5c84cfd3ae78ac6bf7f89b539a9f9aa4210e9ea56a8d495509bdd4dd6dea9",
+        "txIndex": 2,
         "side": "swap",
         "alias": null,
         "isTradeOnBe": false,
@@ -363,6 +369,7 @@ The two WebSocket messages differ in their subscription type (complex vs simple)
         "owner": "0xcFbFeA9aE5EF502BB1Cb188993542638b4d26900",
         "source": "0xB7E50106A5bd3Cf21AF210A755F9C8740890A8c9",
         "txHash": "0x6dc1bfd71156e32ef8d8c03b9e9697e7a6446cc5c143c7915c7c6e8e3ccf3f63",
+        "txIndex": 2,
         "side": "sell",
         "tokenAddress": "0x539bdE0d7Dbd336b79148AA742883198BBF60342",
         "alias": null,

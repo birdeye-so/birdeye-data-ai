@@ -1,9 +1,11 @@
 ---
-title: 2026.09.24 - Perps Wallet Trade Fills and Transfers APIs
-description: Added APIs for Hyperliquid wallet trade fills and transfer history.
+title: "2026.09.24 - Perps Trade Fills & Transfers"
+description: "New Perps APIs return Hyperliquid wallet trade fills and transfer history."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "perps wallet trade fills and transfers apis"
 ---
-
-# 2026.09.24 - Perps Wallet Trade Fills and Transfers APIs
 
 Two new **Perps Wallet** APIs provide historical execution and transfer activity for Hyperliquid wallets.
 
@@ -24,4 +26,3 @@ Two new **Perps Wallet** APIs provide historical execution and transfer activity
 * Retrieve historical transfers associated with one wallet
 * Inspect sender, recipient, token, amount, fees, and source or destination DEX context
 * Paginate with a cursor and sort results in ascending or descending time order
-

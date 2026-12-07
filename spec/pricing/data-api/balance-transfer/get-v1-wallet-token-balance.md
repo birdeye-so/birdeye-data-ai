@@ -1,27 +1,34 @@
 ---
 title: "Wallet - Token Balance (Beta)"
-description: "Retrieve the balance of a token in a wallet."
+description: "Get a wallet's balance of one specific token, with its USD value. Use it to check a holding without loading the full portfolio. Beta."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Token Balance (Beta)
-  description: Retrieve the balance of a token in a wallet.
+  title: "Birdeye Data API | Wallet - Token Balance (Beta)"
+  description: "Retrieve the balance of a token in a wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_balance"
+keywords:
+  - "wallet token balance"
+  - "single token balance"
+  - "holding"
+  - "beta"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Current balance of one token in one wallet.</strong></p>
   <ul>
     <li>Provide one wallet address and one token mint address.</li>
     <li>Response is a current balance snapshot, not a historical balance series.</li>
+    <li>V1 supports Solana, Robinhood, Ethereum, Base, and BSC through <code>x-chain</code>.</li>
     <li><code>ui_amount_mode=scaled</code> applies Solana Token-2022 scaled UI amount when the token supports the scaled UI extension.</li>
   </ul>
   <p><strong>Reading the numbers.</strong> <code>balance</code> is the raw token balance in base units. <code>amount</code> is the decimal-adjusted balance, or the scaled UI amount when requested and supported. <code>price</code> is the latest token price in USD, and <code>value</code> is the wallet position value in USD.</p>
@@ -38,7 +45,7 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_balance"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood, Ethereum, Base, BSC</strong></p>
 </Tab>
 </Tabs>
 
@@ -58,7 +65,7 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_balance"
 
 <Accordion title="How to Use 🛠️" icon="fa-book-open">
   <ul>
-    <li>Set <code>x-chain=solana</code>.</li>
+    <li>Set <code>x-chain</code> to <code>solana</code>, <code>robinhood</code>, <code>ethereum</code>, <code>base</code>, or <code>bsc</code>.</li>
     <li>Pass the wallet in <code>wallet</code> and the mint in <code>token_address</code>.</li>
     <li>Use <code>ui_amount_mode=raw</code> for raw-decimal output or <code>ui_amount_mode=scaled</code> for Token-2022 scaled UI amounts when supported.</li>
   </ul>
@@ -74,13 +81,14 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_balance"
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>EVM and Robinhood raw balances are returned as decimal strings; price and valuation fields may be <code>null</code> when enrichment is unavailable.</li>
     <li>Beta endpoint.</li>
     <li>Returns the current balance only, not balance history.</li>
   </ul>
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -92,17 +100,21 @@ GET /v1/wallet/token_balance
     "Balance & Transfer"
   ],
   "summary": "Wallet - Token Balance (Beta)",
-  "description": "Retrieve the balance of a token in a wallet.",
+  "description": "Retrieve one token balance on Solana, Robinhood, Ethereum, Base and BSC. Solana is unchanged. EVM native/ERC20 raw balances come from pinned RPC; a confirmed zero returns data:null and RPC failures remain errors. EVM uses minimum Realizable Value (RV): RV=V*L/(V+L), with positive exit liquidity preferred over liquidity/2 and RV<=1500 or V/RV>1000 gates, subject to native exemptions. Ethereum, Base and BSC retain their existing cache inputs and calculator. Robinhood uses the same private calculator as V2, including its concentration thresholds. priceUsd is spot; valuation_price and valueUsd are adjusted. Unknown valuation remains null; known zero remains 0. Robinhood ERC165-confirmed ERC721/ERC1155 collections use the V2 indexed balance reader without token_id; this is a collection count, not a pinned RPC quantity. Native zero/eeee aliases are supported. ui_amount_mode applies only to Solana.",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "A chain name listed in supported networks.",
+      "description": "V1 token balance supports Solana, Robinhood, Ethereum, Base and BSC. This does not expand chain support for other wallet endpoints.",
       "in": "header",
-      "required": true,
+      "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood",
+          "ethereum",
+          "base",
+          "bsc"
         ],
         "default": "solana"
       }
@@ -179,95 +191,183 @@ GET /v1/wallet/token_balance
                 "description": "Whether the request succeeded."
               },
               "data": {
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                  "address": {
-                    "type": "string",
-                    "description": "Token mint or contract address."
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "description": "Token mint or contract address."
+                      },
+                      "decimals": {
+                        "type": "integer",
+                        "description": "Number of token decimals."
+                      },
+                      "balance": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "description": "Raw token balance before decimal scaling. Robinhood returns a decimal string to preserve UInt256 precision."
+                      },
+                      "uiAmount": {
+                        "type": "number",
+                        "description": "Human-readable token amount after decimals are applied."
+                      },
+                      "chainId": {
+                        "type": "string",
+                        "description": "Network identifier for the token balance."
+                      },
+                      "network": {
+                        "type": "string",
+                        "description": "Network name when the response uses `network` instead of `chainId`."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Token display name."
+                      },
+                      "symbol": {
+                        "type": "string",
+                        "description": "Token symbol."
+                      },
+                      "icon": {
+                        "type": "string",
+                        "description": "Icon URL for the token when returned."
+                      },
+                      "logoURI": {
+                        "type": "string",
+                        "description": "Logo URL for the token when using camelCase fields."
+                      },
+                      "logo_uri": {
+                        "type": "string",
+                        "description": "Logo URL for the token when using snake_case fields."
+                      },
+                      "priceUsd": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Market price in USD. Robinhood V1 may return null when price enrichment is unavailable; an actual zero remains 0."
+                      },
+                      "price": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Latest spot price in USD. Robinhood returns null when the quote is unavailable; known zero remains 0."
+                      },
+                      "valuation_price": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Robinhood effective per-unit price used for portfolio valuation. value = amount × valuation_price (V1: valueUsd = uiAmount × valuation_price). It equals the market price when unadjusted and may be lower under a liquidity guard. It is position-dependent, not a market/sell quote. V1 may return null without price enrichment; actual zero price returns 0."
+                      },
+                      "valueUsd": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Current USD portfolio value. On Robinhood V1, uiAmount × valuation_price; may be null when price enrichment is unavailable."
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "string",
+                          "null"
+                        ],
+                        "description": "Current USD portfolio value when using `value`. Robinhood known values retain string encoding; unavailable valuation is null and contributes 0 to the numeric total."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Human-readable token amount when the response uses `amount`."
+                      },
+                      "isScaledUiToken": {
+                        "type": "boolean",
+                        "description": "Whether the token uses Solana Token-2022 scaled UI amounts."
+                      },
+                      "multiplier": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Scaled UI multiplier for Token-2022 assets when available."
+                      }
+                    }
                   },
-                  "decimals": {
-                    "type": "integer",
-                    "description": "Number of token decimals."
-                  },
-                  "balance": {
-                    "type": [
-                      "number",
-                      "string"
-                    ],
-                    "description": "Raw token balance before decimal scaling."
-                  },
-                  "uiAmount": {
-                    "type": "number",
-                    "description": "Human-readable token amount after decimals are applied."
-                  },
-                  "chainId": {
-                    "type": "string",
-                    "description": "Network identifier for the token balance."
-                  },
-                  "network": {
-                    "type": "string",
-                    "description": "Network name when the response uses `network` instead of `chainId`."
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "Token display name."
-                  },
-                  "symbol": {
-                    "type": "string",
-                    "description": "Token symbol."
-                  },
-                  "icon": {
-                    "type": "string",
-                    "description": "Icon URL for the token when returned."
-                  },
-                  "logoURI": {
-                    "type": "string",
-                    "description": "Logo URL for the token when using camelCase fields."
-                  },
-                  "logo_uri": {
-                    "type": "string",
-                    "description": "Logo URL for the token when using snake_case fields."
-                  },
-                  "priceUsd": {
-                    "type": "number",
-                    "description": "Latest token price in USD."
-                  },
-                  "price": {
-                    "type": "number",
-                    "description": "Latest token price in USD when the response uses `price`."
-                  },
-                  "valueUsd": {
-                    "type": "number",
-                    "description": "Current USD value of the token balance."
-                  },
-                  "value": {
-                    "type": [
-                      "number",
-                      "string"
-                    ],
-                    "description": "Current USD value of the token balance when the response uses `value`."
-                  },
-                  "amount": {
-                    "type": "number",
-                    "description": "Human-readable token amount when the response uses `amount`."
-                  },
-                  "isScaledUiToken": {
-                    "type": "boolean",
-                    "description": "Whether the token uses Solana Token-2022 scaled UI amounts."
-                  },
-                  "multiplier": {
-                    "type": [
-                      "number",
-                      "null"
-                    ],
-                    "description": "Scaled UI multiplier for Token-2022 assets when available."
+                  {
+                    "type": "null"
                   }
-                }
+                ],
+                "description": "Token holding, or null for a confirmed non-holder."
               }
             }
           },
           "examples": {
+            "RobinhoodAdjusted": {
+              "summary": "Illustrative liquidity-adjusted holding: 10 × 200 = 2000, while market price stays 500",
+              "value": {
+                "success": true,
+                "data": {
+                  "address": "0xb773ec2c326b7f98a5a83fc098825492f020a4c7",
+                  "decimals": 9,
+                  "balance": "10000000000",
+                  "uiAmount": 10,
+                  "chainId": "robinhood",
+                  "name": "Staked NET",
+                  "symbol": "SNET",
+                  "logoURI": "",
+                  "priceUsd": 500,
+                  "valuation_price": 200,
+                  "valueUsd": 2000
+                }
+              }
+            },
+            "RobinhoodNonHolder": {
+              "value": {
+                "success": true,
+                "data": null
+              }
+            },
+            "RobinhoodUnknownPrice": {
+              "summary": "Balance exists but price enrichment is unavailable",
+              "value": {
+                "success": true,
+                "data": {
+                  "address": "0xb773ec2c326b7f98a5a83fc098825492f020a4c7",
+                  "decimals": 9,
+                  "balance": "10000000000",
+                  "uiAmount": 10,
+                  "chainId": "robinhood",
+                  "name": "Staked NET",
+                  "symbol": "SNET",
+                  "logoURI": "",
+                  "priceUsd": null,
+                  "valuation_price": null,
+                  "valueUsd": null
+                }
+              }
+            },
+            "RobinhoodZeroPrice": {
+              "summary": "Actual zero price is 0, not null",
+              "value": {
+                "success": true,
+                "data": {
+                  "address": "0xb773ec2c326b7f98a5a83fc098825492f020a4c7",
+                  "decimals": 9,
+                  "balance": "10000000000",
+                  "uiAmount": 10,
+                  "chainId": "robinhood",
+                  "name": "Staked NET",
+                  "symbol": "SNET",
+                  "logoURI": "",
+                  "priceUsd": 0,
+                  "valuation_price": 0,
+                  "valueUsd": 0
+                }
+              }
+            },
             "SolanaScaledUIAmount": {
               "value": {
                 "success": true,

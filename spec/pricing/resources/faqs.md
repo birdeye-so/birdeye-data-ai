@@ -1,6 +1,14 @@
 ---
-title: "FAQs - Frequently asked questions"
+title: "FAQs: Plans, Billing, and API Usage"
 icon: "messages-question"
+description: "Answers to common questions about Birdeye Data plans, compute units, billing, rate limits, and API access."
+sidebarTitle: "FAQs"
+keywords:
+  - "FAQ"
+  - "frequently asked questions"
+  - "plans"
+  - "billing"
+  - "API usage"
 ---
 
 ## How far back do you have price/charts for SOL?
@@ -17,7 +25,7 @@ You can access the API by signing up for an account and generating an API key fr
 
 **Getting Your API Key**
 
-1. Log in at [https://bds.birdeye.so/auth/sign-in](https://bds.birdeye.so/auth/sign-in)
+1. Log in at [https://data.birdeye.so/user/auth/sign-in](https://data.birdeye.so/user/auth/sign-in) 
 2. Access the Security tab: In your Dashboard, look for a section labeled “Security”.
 3. Generate API key: Within the Security section, generate an API key.
 4. Configure key settings (optional): Add a name/description or adjust permissions (if available).

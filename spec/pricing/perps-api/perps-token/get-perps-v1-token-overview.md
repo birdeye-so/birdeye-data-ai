@@ -15,6 +15,12 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/token/overview"
+description: "Get a perp token's overview: price, volume, open interest, and funding data. Use it to profile a single perp market."
+keywords:
+  - "perps token overview"
+  - "open interest"
+  - "funding rate"
+  - "perp market stats"
 ---
 
 <Tabs>

@@ -1,6 +1,10 @@
 ---
 title: "Token Screener"
 description: "Discover trending tokens, bulk scan thousands per call with 40 plus filters, and refresh watchlists without one request per token"
+keywords:
+  - "Discover trending tokens"
+  - "bulk scan thousands per call with 40 plus filters"
+  - "and refresh watchlists without one request per token"
 ---
 
 Most token screeners fail at scale not because of the UI, but because of how they fetch data. They poll everything, enrich everything, and hit rate limits before they even reach 50 concurrent users.

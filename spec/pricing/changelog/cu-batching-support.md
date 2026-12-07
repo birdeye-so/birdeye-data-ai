@@ -1,8 +1,10 @@
 ---
-title: CU Batching Support
-description: Added release note.
+title: "CU Batching Support"
+description: "Batch requests now use dynamic compute units."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "cu batching support"
 ---
-
-# CU Batching Support
 
 Batch dynamic compute units introduced **🟢`New`**

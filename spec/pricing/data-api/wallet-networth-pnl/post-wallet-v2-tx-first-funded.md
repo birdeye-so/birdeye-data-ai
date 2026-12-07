@@ -1,23 +1,26 @@
 ---
 title: "Wallet - First Tx Funded"
-description: "Retrieve the earliest transaction in which the wallet's post-transaction balance differs from its pre-transaction balance."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - First Tx Funded
-  description: >-
-    Retrieve the earliest transaction in which the wallet's post-transaction
-    balance differs from its pre-transaction balance.
+  title: "Birdeye Data API | Wallet - First Tx Funded"
+  description: "Retrieve the earliest transaction in which the wallet's post-transaction balance differs from its pre-transaction balance."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /wallet/v2/tx/first-funded"
+keywords:
+  - "first transaction funded"
+  - "wallet funding"
+  - "wallet age"
+  - "first funded"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Earliest funding transaction for wallets.</strong></p>
@@ -45,7 +48,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/tx/first-funded"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(40 * wallet_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(40 * wallet_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -79,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/tx/first-funded"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

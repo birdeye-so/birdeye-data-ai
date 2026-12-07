@@ -1,21 +1,28 @@
 ---
 title: "Token - All Market List"
-description: "Retrieve a list of markets for a specified token."
+description: "List all markets (pools) where a token trades, with liquidity and volume for each. Use it to find the deepest pool or compare prices across DEXs."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - All Market List
-  description: Retrieve a list of markets for a specified token.
+  title: "Birdeye Data API | Token - All Market List"
+  description: "Retrieve a list of markets for a specified token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v2/markets"
+keywords:
+  - "token markets"
+  - "all pools"
+  - "liquidity pools"
+  - "DEX markets"
+  - "deepest pool"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Market list for a single token.</strong></p>
@@ -45,7 +52,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v2/markets"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>20 CU</code> per request.</li>
+    <li>This endpoint consumes <code>25 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -76,6 +83,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v2/markets"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

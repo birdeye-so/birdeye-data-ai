@@ -1,24 +1,27 @@
 ---
 title: "Token - Holder"
-description: "Retrieve top holders of a Solana token. By default, results are returned per token account. Set mode=wallet to group token accounts by owner wallet and include wallet-level holder stats."
+description: "List a token's top holders per token account, or group them by owner wallet with mode=wallet to see wallet-level holder stats."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Holder
-  description: >-
-    Retrieve top holders of a Solana token. By default, results are returned per
-    token account. Set mode=wallet to group token accounts by owner wallet and
-    include wallet-level holder stats.
+  title: "Birdeye Data API | Token - Holder"
+  description: "Retrieve top holders of a Solana token. By default, results are returned per token account. Set mode=wallet to group token accounts by owner wallet and include wallet-level holder stats."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/holder"
+keywords:
+  - "token holders"
+  - "top holders"
+  - "holder list"
+  - "holder wallets"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Top holders for one token, with token-account mode and wallet mode.</strong></p>
@@ -46,7 +49,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/holder"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood</strong></p>
 </Tab>
 </Tabs>
 
@@ -91,7 +94,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/holder"
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>Robinhood returns wallet-owner holdings without Solana token-account or scaled-UI enrichment.</li>
     <li>Pagination supports offset up to 10,000 and limit up to 100.</li>
     <li>This endpoint returns holder balances, not trade history, PnL, or wallet labels.</li>
     <li><code>get_holder_infos</code> is only available when <code>mode=wallet</code>.</li>
@@ -100,6 +103,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/holder"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -111,17 +115,18 @@ GET /defi/v3/token/holder
     "Holder"
   ],
   "summary": "Token - Holder",
-  "description": "Retrieve top holders of a Solana token. By default, results are returned per token account. Set mode=wallet to group token accounts by owner wallet and include wallet-level holder stats.",
+  "description": "Retrieve top holders on Solana or Robinhood. Solana defaults to one result per token account; mode=wallet groups accounts by owner and enables wallet-level stats. Robinhood returns wallet-owner holdings with raw amount as a decimal string and top10_hold_percent in snake_case, without Solana token_account/scaled-UI enrichment. get_holder_infos=true is not supported on Robinhood. Use token_id only when identifying a Robinhood multi-token holding. This release does not classify staking or LP positions.",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. Robinhood supports balance-change, current-net-worth, V1/V2 token balance and /defi/v3/token/holder. Other wallet history and transfer endpoints have separate chain support.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -148,6 +153,18 @@ GET /defi/v3/token/holder
           "value": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
         }
       }
+    },
+    {
+      "name": "token_id",
+      "description": "Robinhood only: token identity for a multi-token contract. Omit for ordinary fungible tokens. Use an unsigned UInt256 decimal string, not a JavaScript number.",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "pattern": "^[0-9]+$",
+        "maxLength": 78
+      },
+      "example": "123"
     },
     {
       "name": "offset",
@@ -218,7 +235,7 @@ GET /defi/v3/token/holder
         "application/json": {
           "schema": {
             "type": "object",
-            "description": "Response containing a paginated list of token holders for a Solana token.",
+            "description": "Paginated token holders on Solana or Robinhood. Solana enrichment fields are not returned for Robinhood.",
             "required": [
               "success",
               "data"
@@ -240,12 +257,16 @@ GET /defi/v3/token/holder
                     "type": "number",
                     "description": "Percentage of token supply held by the top 10 holders. In wallet mode this is calculated by wallet-level holder distribution."
                   },
+                  "top10_hold_percent": {
+                    "type": "number",
+                    "description": "Robinhood: percentage of token supply held by the top 10 wallet owners. Solana retains top10HoldPercent."
+                  },
                   "items": {
                     "type": "array",
                     "description": "List of token holders sorted by balance.",
                     "items": {
                       "type": "object",
-                      "description": "A token account and owner wallet holding the token.",
+                      "description": "A Solana token account/owner or a Robinhood wallet-owner holding.",
                       "properties": {
                         "amount": {
                           "oneOf": [
@@ -270,6 +291,10 @@ GET /defi/v3/token/holder
                           "type": "string",
                           "description": "Token mint address."
                         },
+                        "token_id": {
+                          "type": "string",
+                          "description": "Robinhood multi-token identity as a UInt256 decimal string, when applicable."
+                        },
                         "owner": {
                           "type": "string",
                           "description": "Wallet address that owns the token account."
@@ -282,14 +307,16 @@ GET /defi/v3/token/holder
                           "type": "number",
                           "description": "Token balance after applying decimals or Solana Token-2022 scaled UI amount when requested and supported."
                         },
-                        "isScaledUiToken": {
+                        "is_scaled_ui_token": {
                           "type": "boolean",
-                          "description": "Whether the token uses Solana Token-2022 scaled UI amount. Returned in token_account and wallet modes."
+                          "description": "Solana only: whether the token uses Token-2022 scaled UI amount. Returned in token_account and wallet modes; omitted on Robinhood."
                         },
                         "multiplier": {
-                          "type": "number",
-                          "nullable": true,
-                          "description": "Scaled UI multiplier when the token uses scaled UI amount; otherwise null."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Solana only: scaled UI display multiplier when supported; otherwise null. Omitted on Robinhood; not a liquidity valuation multiplier."
                         },
                         "holdAvgPrice": {
                           "type": "number",
@@ -349,6 +376,25 @@ GET /defi/v3/token/holder
             }
           },
           "examples": {
+            "Robinhood": {
+              "summary": "Illustrative wallet-owner holding; no Solana token-account enrichment",
+              "value": {
+                "success": true,
+                "data": {
+                  "holder": 1,
+                  "top10_hold_percent": 100,
+                  "items": [
+                    {
+                      "mint": "0xb773ec2c326b7f98a5a83fc098825492f020a4c7",
+                      "owner": "0x63C12667638f2Ae6fC6ae09B43D98Ec84a8586eA",
+                      "amount": "10000000000",
+                      "decimals": 9,
+                      "ui_amount": 10
+                    }
+                  ]
+                }
+              }
+            },
             "SolanaScaledUIAmount": {
               "value": {
                 "success": true,

@@ -1,9 +1,11 @@
 ---
-title: 2026.04.20 - Release EVM Chain Support for Wallet PnL APIs
-description: Added release note.
+title: "2026.04.20 - EVM Support for Wallet PnL"
+description: "Wallet PnL APIs now support Ethereum, BSC, Arbitrum, Avalanche, Optimism, Polygon, and other EVM chains."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "evm chain support for wallet pnl apis"
 ---
-
-# 2026.04.20 - Release EVM Chain Support for Wallet PnL APIs
 
 Expanded Wallet PnL APIs to support all major EVM chains, in addition to the previously supported Solana and Base.
 

@@ -18,6 +18,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/ohlcv/pair"
+keywords:
+  - "OHLCV V3 pair"
+  - "pair candles"
+  - "pool candlestick"
+  - "price chart data"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -49,7 +54,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/ohlcv/pair"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>CU is dynamic: <code>12 CU</code> for up to <code>100</code> items, <code>25 CU</code> for up to <code>300</code> items, <code>40 CU</code> for up to <code>1000</code> items, <code>75 CU</code> for up to <code>2000</code> items, <code>100 CU</code> for up to <code>5000</code> items, and <code>40 CU</code> by default.</li>
+    <li>CU is dynamic: <code>0-100</code> items cost <code>25 CU</code>, <code>101-300</code> cost <code>30 CU</code>, <code>301-1000</code> cost <code>40 CU</code>, <code>1001-2000</code> cost <code>75 CU</code>, and <code>2001-5000</code> cost <code>100 CU</code>.</li>
   </ul>
 </Accordion>
 
@@ -286,7 +291,6 @@ GET /defi/v3/ohlcv/pair
                         "address",
                         "type",
                         "unix_time",
-                        "currency",
                         "v_usd"
                       ],
                       "properties": {
@@ -325,10 +329,6 @@ GET /defi/v3/ohlcv/pair
                         "unix_time": {
                           "type": "integer",
                           "description": "Unix timestamp in seconds for the candle open time."
-                        },
-                        "currency": {
-                          "type": "string",
-                          "description": "Quote currency used for price fields in this candle."
                         }
                       }
                     }

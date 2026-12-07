@@ -1,13 +1,16 @@
 ---
 title: Packages
 description: View and manage your current Birdeye Data subscription plan
+keywords:
+  - "packages"
+  - "subscription plan"
+  - "upgrade plan"
+  - "manage plan"
 ---
 
 The Packages section allows users to view and manage their current Birdeye Data subscription plan. It includes details on API limits, current billing cycle, payment status, and upcoming invoices. This ensures users can track usage, upgrade plans, and avoid service interruptions.
 
-<Frame>
-  <img src="https://files.readme.io/ebb6be814f2ede724e4274f81db5de8ec03ae720140ec39b3618e620855dc598-Package.png" alt="Dashboard - Packages" />
-</Frame>
+![Birdeye Data Package Screen](/images/birdeye-data-package-screen.png "Birdeye Data Package Screen")
 
 ## Current Package Panel
 

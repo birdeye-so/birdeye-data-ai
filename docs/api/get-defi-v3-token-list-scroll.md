@@ -8,7 +8,7 @@ Retrieve up to 5,000 tokens per batch. For the first request, apply any filter p
 | --- | --- |
 | Route | `GET /defi/v3/token/list/scroll` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | All chains |
 | Compute units | 300 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |

@@ -1,21 +1,27 @@
 ---
 title: "Wallet - Transaction History (Beta)"
-description: "Retrieve the transaction history of a wallet."
+description: "Get a wallet's transaction history, including swaps and transfers, with token amounts and timestamps. Currently in beta."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Transaction History (Beta)
-  description: Retrieve the transaction history of a wallet.
+  title: "Birdeye Data API | Wallet - Transaction History (Beta)"
+  description: "Retrieve the transaction history of a wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /v1/wallet/tx_list"
+keywords:
+  - "wallet transactions"
+  - "transaction history"
+  - "wallet activity"
+  - "beta"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Beta wallet transaction history.</strong></p>
@@ -78,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/tx_list"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

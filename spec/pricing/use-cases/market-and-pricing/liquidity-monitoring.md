@@ -1,6 +1,11 @@
 ---
 title: "Solana Liquidity Monitoring"
 description: "Resolve a token to its deepest pool, track liquidity as OHLC candles, align it against price, and explain a collapse with security and supply data"
+keywords:
+  - "liquidity monitoring"
+  - "Solana liquidity"
+  - "TVL tracking"
+  - "liquidity candles"
 ---
 
 Liquidity is what lets a holder actually sell. When it leaves a pool, everyone behind it is trapped, and the first warning is the liquidity curve, not the price. This guide resolves a token to its deepest pool, streams that pool's liquidity as OHLC candles, aligns the series against price, and ties any collapse to security and supply data.

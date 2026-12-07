@@ -5,8 +5,14 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Get notified over WebSocket when a new trading pair is created. Use it to catch new pools the moment they appear."
+keywords:
+  - "websocket new pair"
+  - "new pool alerts"
+  - "new liquidity pool"
 ---
-# Subscribing to Real-Time New Pairs (SUBSCRIBE_NEW_PAIR)
+
+## Subscribing to Real-Time New Pairs (SUBSCRIBE_NEW_PAIR)
 
 The "SUBSCRIBE_NEW_PAIR" event allows you to receive real-time updates about new pairs. This subscription is useful for tracking new tokens being added on a requested blockchain. However, please note that the DEX Openbook pairs are not supported. Currently, this feature supports the Solana and EVM chains.
 

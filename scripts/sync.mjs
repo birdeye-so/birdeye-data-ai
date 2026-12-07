@@ -98,7 +98,7 @@ export function parseWebsocket(md, rel, docsBase) {
   const fm = frontmatter(md);
   // WS pages state chain support in free text; these are the phrasings the docs use today.
   const supported =
-    md.match(/supported only on the (.+?) networks?\./i)?.[1] ??
+    md.match(/supported only on (?:the )?(.+?)(?: networks?)?\./i)?.[1] ??
     md.match(/Chain support\*\*:\s*([^<\n]+)/i)?.[1] ??
     md.match(/Only support on \*\*([^*]+)\*\*/i)?.[1] ??
     md.match(/Supported blockchains:\s*([^\n]+?)(?:,\s*etc)?\.?$/im)?.[1];
@@ -106,7 +106,7 @@ export function parseWebsocket(md, rel, docsBase) {
     id: basename(rel, ".md"),
     title: fm.title,
     event: fm.excerpt || md.match(/\bSUBSCRIBE_[A-Z_]+/)?.[0] || "",
-    chains: supported ? chainCase(supported.trim().replace(/,?\s+and\s+/, ", ")) : "",
+    chains: supported ? chainCase(supported.trim().replace(/\.$/, "").replace(/,?\s+and\s+/, ", ")) : "",
     docs: `${docsBase}/${rel.replace(/\.md$/, "")}`,
   };
 }
@@ -184,6 +184,7 @@ async function build() {
   const blob = (p) => `${repo}/blob/main/${p}`;
   const cuGuide = await read(`${DOCS}/guides/what-is-compute-unit-cost.md`);
   const cuTable = parseCuTable(cuGuide);
+  const manifest = JSON.parse(await read(`${DOCS}/manifest.json`));
   const cupb = parseCupb(cuGuide);
   const openapi = {};
   for (const api of Object.keys(APIS)) openapi[api] = JSON.parse(await read(`spec/openapi/${api}.json`));
@@ -198,7 +199,7 @@ async function build() {
   }
   const endpoints = [];
   const pages = []; // { ep, md, api }
-  const groupTitles = {};
+  const groupTitles = { ...manifest.groups }; // site navigation titles; a group index page, when present, overrides
   for (const api of Object.keys(APIS)) {
     for (const file of await walk(`${DOCS}/${api}`)) {
       const rel = file.slice(DOCS.length + 1);

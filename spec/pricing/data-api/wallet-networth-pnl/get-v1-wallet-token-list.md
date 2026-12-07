@@ -1,21 +1,27 @@
 ---
 title: "Wallet Portfolio (Beta)"
-description: "Retrieve the portfolio of a wallet."
+description: "Get a wallet's portfolio: the tokens it holds, with balances and USD values. Use it to show holdings. Currently in beta."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet Portfolio (Beta)
-  description: Retrieve the portfolio of a wallet.
+  title: "Birdeye Data API | Wallet Portfolio (Beta)"
+  description: "Retrieve the portfolio of a wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_list"
+keywords:
+  - "wallet portfolio beta"
+  - "wallet token list"
+  - "holdings"
+  - "beta"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Beta wallet holdings inventory.</strong></p>
@@ -78,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /v1/wallet/token_list"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -185,7 +192,7 @@ GET /v1/wallet/token_list
                             "number",
                             "string"
                           ],
-                          "description": "Raw token balance before decimal scaling."
+                          "description": "Raw token balance before decimal scaling. Robinhood returns a decimal string to preserve UInt256 precision."
                         },
                         "uiAmount": {
                           "type": "number",
@@ -220,23 +227,40 @@ GET /v1/wallet/token_list
                           "description": "Logo URL for the token when using snake_case fields."
                         },
                         "priceUsd": {
-                          "type": "number",
-                          "description": "Latest token price in USD."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Market price in USD. Robinhood V1 may return null when price enrichment is unavailable; an actual zero remains 0."
                         },
                         "price": {
-                          "type": "number",
-                          "description": "Latest token price in USD when the response uses `price`."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Latest spot price in USD. Robinhood returns null when the quote is unavailable; known zero remains 0."
+                        },
+                        "valuation_price": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Robinhood effective per-unit price used for portfolio valuation. value = amount × valuation_price (V1: valueUsd = uiAmount × valuation_price). It equals the market price when unadjusted and may be lower under a liquidity guard. It is position-dependent, not a market/sell quote. V1 may return null without price enrichment; actual zero price returns 0."
                         },
                         "valueUsd": {
-                          "type": "number",
-                          "description": "Current USD value of the token balance."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Current USD portfolio value. On Robinhood V1, uiAmount × valuation_price; may be null when price enrichment is unavailable."
                         },
                         "value": {
                           "type": [
                             "number",
-                            "string"
+                            "string",
+                            "null"
                           ],
-                          "description": "Current USD value of the token balance when the response uses `value`."
+                          "description": "Current USD portfolio value when using `value`. Robinhood known values retain string encoding; unavailable valuation is null and contributes 0 to the numeric total."
                         },
                         "amount": {
                           "type": "number",

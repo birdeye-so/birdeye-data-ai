@@ -8,9 +8,9 @@ Retrieve market data of multiple tokens. Maximum 20 addresses.
 | --- | --- |
 | Route | `GET /defi/v3/token/market-data/multiple` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(8 * count^0.8) (batch) |
+| Compute units | ceil(10 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple) |

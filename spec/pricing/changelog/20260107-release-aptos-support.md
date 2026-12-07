@@ -1,9 +1,11 @@
 ---
-title: 2026.01.07 - Release Aptos support
-description: Added release note.
+title: "2026.01.07 - Release Aptos support"
+description: "Aptos APIs and WebSocket are now supported."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "aptos support"
 ---
-
-# 2026.01.07 - Release Aptos support
 
 Now support Aptos APIs and Websocket
 

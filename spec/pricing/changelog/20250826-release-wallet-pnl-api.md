@@ -1,9 +1,11 @@
 ---
-title: 2025.08.26 - Release Wallet PnL API
-description: Added release note.
+title: "2025.08.26 - Release Wallet PnL API"
+description: "A new endpoint returns profit and loss per wallet and per token."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet pnl api"
 ---
-
-# 2025.08.26 - Release Wallet PnL API
 
 ## New Features
 

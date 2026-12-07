@@ -1,6 +1,12 @@
 ---
-title: Overview
-description: Birdeye data coverage across supported networks and decentralized exchanges
+title: "Data Coverage Overview"
+description: "What Birdeye Data covers across chains, DEXs, and data types, with links to supported networks and DEX coverage."
+sidebarTitle: "Coverage Overview"
+keywords:
+  - "data coverage"
+  - "supported chains"
+  - "DEX coverage"
+  - "onchain data"
 ---
 
 Birdeye is your trusted source for comprehensive crypto data, catering to your diverse informational needs across the cryptocurrency landscape.

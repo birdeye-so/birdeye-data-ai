@@ -1,21 +1,27 @@
 ---
 title: "Token - List (V3)"
-description: "Retrieve a list of tokens on a specified chain."
+description: "List tokens on a chain with sorting and filters such as liquidity, volume, and market cap. Use it to build screeners and discovery pages."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - List (V3)
-  description: Retrieve a list of tokens on a specified chain.
+  title: "Birdeye Data API | Token - List (V3)"
+  description: "Retrieve a list of tokens on a specified chain."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list"
+keywords:
+  - "token list V3"
+  - "token screener"
+  - "filter tokens"
+  - "token discovery"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Token screener and ranked list endpoint.</strong></p>
@@ -24,6 +30,8 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list"
     <li><code>limit</code> supports <code>1</code> to <code>100</code> items per request and <code>offset</code> supports up to <code>10,000</code>.</li>
     <li>Default ranking is <code>sort_by=liquidity</code> with descending order.</li>
     <li>Use <code>ui_amount_mode</code> when downstream token-amount fields need chain-aware scaled values.</li>
+    <li>On Solana, the response includes 24-hour unique buyer and seller counts and their change percentages when available.</li>
+    <li>On non-Solana chains, <code>platform_name</code> is populated from the indexed token source when available.</li>
     <li>This endpoint is designed for interactive screening; use the scroll variant when you need deeper crawling beyond normal pagination.</li>
   </ul>
 </Tab>
@@ -77,6 +85,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

@@ -1,9 +1,11 @@
 ---
-title: 2026.01.23 - Release Mantle support
-description: Added release note.
+title: "2026.01.23 - Release Mantle support"
+description: "Mantle APIs and WebSocket are now supported."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "mantle support"
 ---
-
-# 2026.01.23 - Release Mantle support
 
 Now support Mantle APIs and Websocket
 

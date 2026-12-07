@@ -7,7 +7,7 @@
 | Subscribe message type | `SUBSCRIBE_BASE_QUOTE_PRICE` |
 | Chains | see official reference |
 | Lowest plan | Premium ([access by plan](https://data.birdeye.so/docs/guides/data-accessibility-by-packages)) |
-| Cost | 0.0015 CU per byte received (CUPB) |
+| Cost | 0.0018 CU per byte received (CUPB) |
 | x402 | not supported for WebSockets |
 | Official reference | [data.birdeye.so/docs/websockets/base-quote-ohlcv](https://data.birdeye.so/docs/websockets/base-quote-ohlcv) |
 

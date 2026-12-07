@@ -10,7 +10,7 @@ Retrieve historical price line chart data for a specified token or pair.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | <=100: 12 CU; <=300: 25 CU; default: 35 CU (dynamic) |
+| Compute units | <=100: 25 CU; <=300: 30 CU; <=1000: 40 CU (dynamic) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price) |

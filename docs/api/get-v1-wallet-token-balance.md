@@ -9,7 +9,7 @@ Retrieve one token balance on Solana, Robinhood, Ethereum, Base and BSC. Solana 
 | Route | `GET /v1/wallet/token_balance` |
 | API | Data API |
 | Lowest plan | Lite |
-| Chains | Solana |
+| Chains | Solana, Robinhood, Ethereum, Base, BSC |
 | Compute units | 20 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
@@ -35,7 +35,7 @@ curl -s "https://public-api.birdeye.so/v1/wallet/token_balance?wallet=Gt4RRcMg2m
 
 ## How to use
 
-- Set `x-chain=solana`.
+- Set `x-chain` to `solana`, `robinhood`, `ethereum`, `base`, or `bsc`.
 - Pass the wallet in `wallet` and the mint in `token_address`.
 - Use `ui_amount_mode=raw` for raw-decimal output or `ui_amount_mode=scaled` for Token-2022 scaled UI amounts when supported.
 
@@ -88,7 +88,7 @@ Arrays are cut to two items.
 
 ## Limitations
 
-- Solana only.
+- EVM and Robinhood raw balances are returned as decimal strings; price and valuation fields may be `null` when enrichment is unavailable.
 - Beta endpoint.
 - Returns the current balance only, not balance history.
 

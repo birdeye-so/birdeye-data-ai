@@ -15,6 +15,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/multiple"
+keywords:
+  - "batch pair overview"
+  - "multiple pairs"
+  - "pool stats"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -29,6 +33,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/multiple"
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -41,7 +46,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(15 * pair_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(15 * pair_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -71,6 +76,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

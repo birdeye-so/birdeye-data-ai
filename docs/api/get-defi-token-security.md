@@ -10,7 +10,7 @@ Retrieve security information of a specified token. On Solana, risk_score and to
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | All supported chains except Sui |
-| Compute units | 25 CU (fixed) |
+| Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token security` |
 | Official reference | [data.birdeye.so/docs/data-api/security/get-defi-token-security](https://data.birdeye.so/docs/data-api/security/get-defi-token-security) |
@@ -36,6 +36,7 @@ curl -s "https://public-api.birdeye.so/defi/token_security?address=So11111111111
 
 - Set `x-chain` for a supported non-Sui network.
 - Pass the token `address`.
+- On Solana, pass `include=holder,market,liquidity` or any supported subset when you need additional security components.
 - Combine the result with price, liquidity, and holder data for a fuller decision picture.
 
 ## Example response

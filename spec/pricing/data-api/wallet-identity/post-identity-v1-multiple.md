@@ -1,24 +1,27 @@
 ---
 title: "Wallet Identity - Multiple"
-description: "Resolve up to 100 addresses to their identities in one request. Returns a map keyed by address; each value has the same shape as the single endpoint. Addresses with no identity are omitted.\n"
+description: "Resolve up to 100 addresses to identities in one request. Returns a map by address; addresses with no identity are left out.\n"
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet Identity - Multiple
-  description: >
-    Resolve up to 100 addresses to their identities in one request. Returns a
-    map keyed by address; each value has the same shape as the single endpoint.
-    Addresses with no identity are omitted.
+  title: "Birdeye Data API | Wallet Identity - Multiple"
+  description: "Resolve up to 100 addresses to their identities in one request. Returns a map keyed by address; each value has the same shape as the single endpoint. Addresses with no identity are omitted.\n"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /identity/v1/multiple"
+keywords:
+  - "batch identity"
+  - "multiple addresses"
+  - "address labels"
+sidebarTitle: "Identity (Multiple)"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Resolve up to 100 addresses to their identities in one request.</strong></p>
@@ -84,6 +87,7 @@ openapi: "openapi/data/openapi_docs.json POST /identity/v1/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

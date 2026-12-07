@@ -1,9 +1,11 @@
 ---
-title: 2025.07.02 - Support for Scaled UI Amounts in Solana Token-2022
-description: None release note.
+title: "2025.07.02 - Scaled UI Amounts, Token-2022"
+description: "Birdeye Data now fully supports scaled UI amounts for Solana Token-2022 tokens."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "support for scaled ui amounts in solana token-2022"
 ---
-
-# 2025.07.02 - Support for Scaled UI Amounts in Solana Token-2022
 
 Birdeye now fully supports scaled UI amounts for Solana Token-2022, enhancing accuracy in token data representation. This update introduces a new API parameter and impacts several API endpoints.
 

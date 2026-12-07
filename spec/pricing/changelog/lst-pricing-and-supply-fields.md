@@ -1,9 +1,11 @@
 ---
-title: LST Pricing and Supply Fields
-description: Added release note.
+title: "LST Pricing and Supply Fields"
+description: "Adds Sanctum LST pricing in SOL and new supply fields."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "lst pricing and supply fields"
 ---
-
-# LST Pricing and Supply Fields
 
 Added support for **LST sanctum price in SOL** **🟢`New`**
 

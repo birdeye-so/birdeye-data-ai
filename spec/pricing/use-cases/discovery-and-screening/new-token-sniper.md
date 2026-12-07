@@ -1,6 +1,11 @@
 ---
 title: "Solana New Token Sniper"
 description: "Detect new token launches, gate every hit for rug risk, rank momentum, and watch positions over REST or WebSocket"
+keywords:
+  - "new token sniper"
+  - "Solana sniper"
+  - "token launches"
+  - "rug risk"
 ---
 
 New pools appear faster than a naive loop can poll, half of them are scams, and the feed that tells you a token exists says nothing about whether you can safely buy it. This guide builds the detection and gating layer for a Solana new token sniper, and works whether you have a WebSocket or not: streaming lowers latency, but every stage also runs on REST.

@@ -15,6 +15,11 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/token/open_positions"
+description: "List open perp positions on a token, with size, side, and entry data. Use it to see how traders are positioned."
+keywords:
+  - "perp open positions"
+  - "long short positions"
+  - "trader positioning"
 ---
 
 <Tabs>

@@ -8,9 +8,9 @@ Retrieve the current total asset value of multiple wallets. Maximum 100 wallets 
 | --- | --- |
 | Route | `POST /wallet/v2/net-worth-summary/multiple` |
 | API | Data API |
-| Lowest plan | Business |
+| Lowest plan | Premium |
 | Chains | Solana |
-| Compute units | ceil(20 * count^0.8) (batch) |
+| Compute units | ceil(25 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple](https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple) |

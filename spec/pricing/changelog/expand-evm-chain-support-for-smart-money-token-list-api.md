@@ -1,9 +1,11 @@
 ---
-title: 2026.07.15 - Expand EVM Chains Support for Smart Money Token List API
-description: Added release note.
+title: "2026.07.15 - EVM Smart Money Token List"
+description: "Smart Money Token List expands from Solana to EVM chains through the x-chain header."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "expand evm chains support for smart money token list api"
 ---
-
-# 2026.07.15 - Expand EVM Chains Support for Smart Money Token List API
 
 New update for the Smart Money Token List API, expanding support from Solana to EVM chains supported.
 

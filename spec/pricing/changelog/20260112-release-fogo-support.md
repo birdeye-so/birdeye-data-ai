@@ -1,9 +1,11 @@
 ---
-title: 2026.01.12 - Release Fogo APIs support
-description: Added release note.
+title: "2026.01.12 - Release Fogo APIs support"
+description: "Fogo APIs are now supported."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "fogo apis support"
 ---
-
-# 2026.01.12 - Release Fogo APIs support
 
 Now support Fogo APIs
 

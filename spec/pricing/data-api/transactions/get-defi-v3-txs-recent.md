@@ -1,21 +1,26 @@
 ---
 title: "Trades - Recent (V3)"
-description: "Retrieve a list of recent trades."
+description: "List the most recent trades across the chain, newest first. Use it for live activity feeds without writing filters."
 hidden: false
 metadata:
-  title: Birdeye Data API | Trades - Recent (V3)
-  description: Retrieve a list of recent trades.
+  title: "Birdeye Data API | Trades - Recent (V3)"
+  description: "Retrieve a list of recent trades."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/txs/recent"
+keywords:
+  - "recent trades"
+  - "latest trades"
+  - "live trade feed"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Latest V3 trade feed on one chain.</strong></p>
@@ -590,6 +595,14 @@ GET /defi/v3/txs/recent
                           "type": "string",
                           "description": "Transaction signature or hash."
                         },
+                        "tx_index": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
+                        },
                         "ins_index": {
                           "type": [
                             "integer",
@@ -737,6 +750,7 @@ GET /defi/v3/txs/recent
                       },
                       "tx_type": "swap",
                       "tx_hash": "4z62PXFvbo52qY66XAMhsaKSfNH9MoBinFQtsjoZcjRTc2gCGP2o86yTUdaHpnYozHxNkiATX3KRGPfFb7CyjoPW",
+                      "tx_index": 32,
                       "ins_index": 0,
                       "inner_ins_index": 3,
                       "block_unix_time": 1754885184,
@@ -783,6 +797,7 @@ GET /defi/v3/txs/recent
                       },
                       "tx_type": "swap",
                       "tx_hash": "393SUr4ZiPnGDCqzR5hrMpxkHur5JMvz1omGeqDVZq6DKvtHe8vnZET9adFygvaHFsYKYo4v91MP22yk9x7Jggkj",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": null,
                       "block_unix_time": 1747745377,
@@ -820,6 +835,7 @@ GET /defi/v3/txs/recent
                       },
                       "tx_type": "swap",
                       "tx_hash": "3ud5wbaFMELDrJmNoC4uFXgE5WTKirKajnBcwaNfiRqycmJH4zzB2Cwr2nf9DKZN4Qrwg7zG9auQXgqH9gAfEXPJ",
+                      "tx_index": 32,
                       "ins_index": 2,
                       "inner_ins_index": null,
                       "block_unix_time": 1747745377,

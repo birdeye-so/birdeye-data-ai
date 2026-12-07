@@ -1,9 +1,11 @@
 ---
-title: Scroll Support And Wallet Balance Update
-description: Added release note.
+title: "Scroll Support And Wallet Balance Update"
+description: "Adds Token List V3 Scroll for Solana, plus a wallet balance update."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "scroll support and wallet balance update"
 ---
-
-# Scroll Support And Wallet Balance Update
 
 Added **Token List V3 Scroll** (**Solana**) 🟢 **`New`**
 

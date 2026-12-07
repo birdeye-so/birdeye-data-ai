@@ -1,9 +1,11 @@
 ---
-title: 2026.09.10 - Wallet Leaderboard Filters and Sorting
-description: Added filtering, sorting, interval, and PnL method options to the Wallet Leaderboard API.
+title: "2026.09.10 - Wallet Leaderboard Filters"
+description: "The Wallet Leaderboard API adds filtering, sorting, interval, and PnL method options."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet leaderboard filters and sorting"
 ---
-
-# 2026.09.10 - Wallet Leaderboard Filters and Sorting
 
 The **Wallet Leaderboard** API now supports more ways to filter and rank wallets for leaderboard and wallet analytics workflows.
 

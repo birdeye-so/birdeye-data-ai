@@ -1,13 +1,20 @@
 ---
-title: "Earning Rewards "
+title: "How You Earn Referral Rewards"
 excerpt: "Version: 2026-07-23"
 metadata:
   robots: "index"
+description: "How referral rewards are calculated, when they are credited, and what counts as a qualifying referral on Birdeye Data."
+sidebarTitle: "Earning Rewards"
+keywords:
+  - "referral rewards"
+  - "earn"
+  - "commission"
+  - "qualifying referral"
 ---
 
 ## Apply to Become a Referrer
 
-1. Sign in to your Birdeye Data account: [https://bds.birdeye.so/auth/sign-in](https://bds.birdeye.so/auth/sign-in)
+1. Sign in to your Birdeye Data account: [https://data.birdeye.so/user/auth/sign-in](https://data.birdeye.so/user/auth/sign-in) 
 2. Navigate to the [**Referral**](https://birdeye.so/data-api/referral) page.
 3. Review the Referral Program details and click **"Become a Referrer"**.
 4. Complete and submit the referral application form.

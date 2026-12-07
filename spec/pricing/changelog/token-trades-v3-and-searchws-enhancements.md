@@ -1,9 +1,11 @@
 ---
-title: Token Trades V3 And Search/Ws Enhancements
-description: Added release note.
+title: "Token Trades V3 And Search/Ws Enhancements"
+description: "The /defi/v3/token/txs endpoint launches, with search and WebSocket enhancements."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token trades v3 and search/ws enhancements"
 ---
-
-# Token Trades V3 And Search/Ws Enhancements
 
 **[/defi/v3/token/txs](../data-api/transactions/get-defi-v3-token-txs#/)** launched with 🟢 **`New`**
 

@@ -1,9 +1,11 @@
 ---
-title: 2026.01.20 - Release token holder distribution on Solana
-description: Added release note.
+title: "2026.01.20 - Holder Distribution on Solana"
+description: "The Token Holder Distribution API is now available for Solana."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token holder distribution on solana"
 ---
-
-# 2026.01.20 - Release token holder distribution on Solana
 
 Token Holder Distribution API is now available for Solana
 

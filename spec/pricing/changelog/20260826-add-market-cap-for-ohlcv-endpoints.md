@@ -1,9 +1,11 @@
 ---
-title: 2026.08.26 - Add Market Cap For OHLCV endpoints
-description: Added release note.
+title: "2026.08.26 - Market Cap for OHLCV"
+description: "Token OHLCV endpoints add a chart_type parameter that supports price and mcap."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "market cap for ohlcv endpoints"
 ---
-
-# 2026.08.26 - Add Market Cap For OHLCV endpoints
 
 A new OHLCV chart type option is now available for token OHLCV endpoints, allowing callers to return market cap candles instead of price candles without changing the response schema.
 

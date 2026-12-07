@@ -10,7 +10,7 @@ Retrieve candlestick data in OHLCV format of a specified base-quote pair. Maximu
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | <=100: 12 CU; <=300: 25 CU; default: 35 CU (dynamic) |
+| Compute units | <=100: 25 CU; <=300: 30 CU; <=1000: 40 CU (dynamic) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-base-quote](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-base-quote) |

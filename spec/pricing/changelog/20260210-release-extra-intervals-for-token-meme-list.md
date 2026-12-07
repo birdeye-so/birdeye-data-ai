@@ -1,9 +1,11 @@
 ---
-title: 2026.02.10 - Release extra intervals for token & meme list
-description: Added release note.
+title: "2026.02.10 - Extra Token & Meme Intervals"
+description: "Token List and Meme List add more intervals, and Meme List gets more filters."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "extra intervals for token & meme list"
 ---
-
-# 2026.02.10 - Release extra intervals for token & meme list
 
 Add more intervals for token & meme list. Also add more filter to meme list API.
 

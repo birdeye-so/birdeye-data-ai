@@ -15,6 +15,12 @@ metadata:
     - hyperliquid
   robots: index
 openapi: "openapi/perps/openapi_perps_docs.json GET /perps/v1/token/liquidation_map"
+description: "Get a perp token's liquidation map, showing where leveraged positions would be liquidated by price level. Use it to spot risk zones."
+keywords:
+  - "liquidation map"
+  - "liquidation levels"
+  - "leveraged positions"
+  - "perps risk"
 ---
 
 <Tabs>

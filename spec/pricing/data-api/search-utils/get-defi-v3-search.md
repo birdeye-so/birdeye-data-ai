@@ -1,23 +1,26 @@
 ---
 title: "Search - Token, market Data"
-description: "Search for tokens and market data by providing a name, symbol, token address, or market address."
 hidden: false
 metadata:
-  title: Birdeye Data API | Search - Token, market Data
-  description: >-
-    Search for tokens and market data by providing a name, symbol, token
-    address, or market address.
+  title: "Birdeye Data API | Search - Token, market Data"
+  description: "Search for tokens and market data by providing a name, symbol, token address, or market address."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/search"
+keywords:
+  - "search tokens"
+  - "search markets"
+  - "token search"
+  - "find token by name"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Search entry point for tokens and markets.</strong></p>
@@ -46,7 +49,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/search"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>20 CU</code> per request.</li>
+    <li>This endpoint consumes <code>25 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -75,6 +78,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/search"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

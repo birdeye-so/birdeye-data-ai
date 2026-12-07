@@ -9,7 +9,7 @@ Get detail of given meme token
 | Route | `GET /defi/v3/token/meme/detail/single` |
 | API | Data API |
 | Lowest plan | Lite |
-| Chains | Solana, BSC, Monad |
+| Chains | Solana, BSC, Monad, Robinhood |
 | Compute units | 15 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token meme-detail` |
@@ -28,12 +28,12 @@ curl -s "https://public-api.birdeye.so/defi/v3/token/meme/detail/single?address=
 
 | Name | In | Required | Type | Description |
 | --- | --- | --- | --- | --- |
-| `x-chain` | header | no | string | Meme networks support. One of: `solana`, `bsc`, `monad`. Default `solana`. |
+| `x-chain` | header | no | string | Meme networks support. One of: `solana`, `bsc`, `monad`, `robinhood`. Default `solana`. |
 | `address` | query | yes | string | Address of a meme token Default `HHuLN58RAJoyNxwYte8NdEyV7dhQzDCLXDmTraHspump`. |
 
 ## How to use
 
-- Set `x-chain` to `solana`, `bsc`, or `monad`.
+- Set `x-chain` to `solana`, `bsc`, `monad`, or `robinhood`.
 - Pass the meme token address you want to inspect.
 - Combine the response with price, trades, holder, or security endpoints when you need a fuller view.
 

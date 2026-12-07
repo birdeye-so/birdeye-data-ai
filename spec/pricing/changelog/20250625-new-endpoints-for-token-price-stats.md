@@ -1,9 +1,11 @@
 ---
-title: 2025.06.25 - New Endpoints for Token Price Stats
-description: Added release note.
+title: "2025.06.25 - Token Price Stats Endpoints"
+description: "New endpoints return token price stats."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "endpoints for token price stats"
 ---
-
-# 2025.06.25 - New Endpoints for Token Price Stats
 
 **🟢 Token Price Stats**
 

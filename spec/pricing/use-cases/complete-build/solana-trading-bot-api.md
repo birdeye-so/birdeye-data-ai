@@ -1,6 +1,12 @@
 ---
 title: "Build the Data Layer for a Solana Trading Bot"
 description: "Build the full five stage data layer for a Solana trading bot, from discovery to holder profiling, with Birdeye Data"
+keywords:
+  - "Solana trading bot"
+  - "trading bot data layer"
+  - "bot API"
+  - "crypto bot"
+sidebarTitle: "Solana Trading Bot"
 ---
 
 A profitable strategy is useless if your bot discovers pools too late, enters rugs, or reacts seconds after the market has already moved. In practice, most failures happen in the data layer long before the trading logic runs.

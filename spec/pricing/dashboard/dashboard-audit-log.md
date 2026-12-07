@@ -1,15 +1,19 @@
 ---
 title: "Audit Log"
 description: "Review a detailed record of user and system activity on your account"
+keywords:
+  - "audit log"
+  - "account activity"
+  - "user activity"
+  - "compliance"
+sidebarTitle: "Audit Log"
 ---
 
 The Audit Log section in the Birdeye Data dashboard provides a detailed record of all user and system activities associated with your account. It is a vital tool for ensuring operational transparency, tracking user actions, and complying with security policies.
 
 This log is especially useful for system admins, compliance officers, and developers who want to monitor API key usage, configuration changes, login activity, and other sensitive events.
 
-<Frame>
-  ![Dashboard audit log view](https://files.readme.io/82eb294ef2c2868cf8543a436d416822a1ea2f00d00b8b8a7ff3bd4f64814e2d-Audit_Log.png)
-</Frame>
+![Birdeye Data Audit Logs](/images/birdeye-data-audit-logs.png "Birdeye Data Audit Logs")
 
 ## What you will see
 

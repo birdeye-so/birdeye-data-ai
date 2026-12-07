@@ -1,9 +1,11 @@
 ---
-title: 2026.09.29 - Liquidity History Pair and Token Money Flow APIs
-description: Added pair liquidity history and token money flow APIs.
+title: "2026.09.29 - Liquidity History & Money Flow"
+description: "New endpoints return point-in-time liquidity history for Solana pairs and buy and sell flow metrics for tokens."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "liquidity history pair and token money flow apis"
 ---
-
-# 2026.09.29 - Liquidity History Pair and Token Money Flow APIs
 
 Birdeye Data API now includes two new Solana endpoints for historical liquidity analysis and smart-money flow analysis.
 

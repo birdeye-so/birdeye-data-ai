@@ -1,6 +1,11 @@
 ---
 title: "Whale Transaction Tracker"
 description: "Size a threshold from a token's own baseline, detect large trades, split buy and sell pressure, and poll for new prints as they land"
+keywords:
+  - "whale tracker"
+  - "large transactions"
+  - "whale alerts"
+  - "buy sell split"
 ---
 
 A token can move ten percent in a minute, and the candle alone never tells you why. Most of the time the real cause is a handful of large trades clearing a thin order book. A whale transaction tracker watches the trades themselves, so a six figure buy or a sudden wave of selling shows up the moment it happens, not after the move.

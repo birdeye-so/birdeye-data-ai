@@ -6,6 +6,15 @@ metadata:
   description: "Create a BDS account, generate an API key from the Security tab, and make your first Birdeye API request."
   robots: "index"
 icon: "bullseye-arrow"
+mode: "default"
+description: "Birdeye Data gives you real-time and historical on-chain data across multiple blockchains through one API. See what's available and where to start."
+sidebarTitle: "Overview"
+keywords:
+  - "Birdeye Data"
+  - "API overview"
+  - "onchain data API"
+  - "crypto data API"
+  - "getting started"
 ---
 
 Birdeye Data is a full-spectrum blockchain and DEX data platform for teams that need production-grade crypto market intelligence across tokens, pairs, wallets, traders, protocols, and chains.

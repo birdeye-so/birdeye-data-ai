@@ -1,6 +1,11 @@
 ---
 title: "Token Investigation Dashboard"
 description: "Pull market stats, ownership, behavior tags, top traders, fee flow, and supply integrity for one token into a single screen"
+keywords:
+  - "token investigation"
+  - "token dashboard"
+  - "due diligence"
+  - "token analysis"
 ---
 
 A token investigation dashboard pulls everything you need to judge one Solana token into a single screen, so you stop opening six explorer tabs every time a new ticker lands in your feed. You paste one token address, and the dashboard answers the questions that matter: how big and liquid is it, who holds it, which behavior tags dominate the float, who trades it, how much fee flow it throws off, and whether its supply can still be tampered with.

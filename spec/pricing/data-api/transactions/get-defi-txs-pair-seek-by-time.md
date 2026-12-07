@@ -15,6 +15,12 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/txs/pair/seek_by_time"
+keywords:
+  - "seek by time"
+  - "pair trades"
+  - "historical trades"
+  - "time-based pagination"
+sidebarTitle: "Pair Trades by Time"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -48,7 +54,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/pair/seek_by_time"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>10 CU</code> per request.</li>
+    <li>This endpoint consumes <code>12 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -83,6 +89,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/pair/seek_by_time"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -251,6 +258,14 @@ GET /defi/txs/pair/seek_by_time
                         "txHash": {
                           "type": "string",
                           "description": "Transaction signature or hash."
+                        },
+                        "txIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
                         },
                         "source": {
                           "type": "string",
@@ -479,6 +494,7 @@ GET /defi/txs/pair/seek_by_time
                   "items": [
                     {
                       "txHash": "3zyGYe6NVJeFVPrsg2tvTdSxRoKGAiedcEqhuxhqUopdGoaAj69r4svfiePAstmogGoU8dkrfWnUj5PuMf4PCGie",
+                      "txIndex": 32,
                       "source": "phoenix",
                       "blockUnixTime": 1741078031,
                       "txType": "swap",
@@ -523,6 +539,7 @@ GET /defi/txs/pair/seek_by_time
                   "items": [
                     {
                       "txHash": "XYULkDnsuogzymf6fiM1v2zTmz9LSkiMPCvK9uuE7f58Kb2cJM2hixKzk7ZV2ZsVGZm17gdC3UpEqtxUiRfcBJj",
+                      "txIndex": 32,
                       "source": "raydium",
                       "blockUnixTime": 1731556689,
                       "address": "9uWW4C36HiCTGr6pZW9VFhr9vdXktZ8NA8jVnzQU35pJ",
@@ -558,6 +575,7 @@ GET /defi/txs/pair/seek_by_time
                     },
                     {
                       "txHash": "n9PZgEXAaQu9uCieRSbKNAV5XMjVebrUoTFgzvBCGqMZBE8MZVfpQsTPgsZe5WBPYKab8BK6ARoiYd7NSsZ8o35",
+                      "txIndex": 32,
                       "source": "raydium",
                       "blockUnixTime": 1731556685,
                       "address": "9uWW4C36HiCTGr6pZW9VFhr9vdXktZ8NA8jVnzQU35pJ",

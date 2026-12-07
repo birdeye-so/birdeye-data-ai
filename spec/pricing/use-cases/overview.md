@@ -1,6 +1,10 @@
 ---
 title: "Explore Use Cases"
 description: "Fourteen ways to build with Birdeye Data, from a full trading bot data layer down to a single focused pipeline"
+keywords:
+  - "use cases"
+  - "build with Birdeye Data"
+  - "crypto app examples"
 ---
 
 Every page here is a real, runnable pipeline built on Birdeye Data, not a list of endpoints. Pick the one closest to what you are building, copy the code, and adjust it from there. Each page also links out to the others it depends on, so you never read the same explanation twice.

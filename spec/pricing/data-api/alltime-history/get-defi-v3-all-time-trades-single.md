@@ -15,6 +15,11 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/all-time/trades/single"
+keywords:
+  - "all-time trades"
+  - "total trades"
+  - "token trade history"
+  - "volume since launch"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -74,6 +79,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/all-time/trades/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

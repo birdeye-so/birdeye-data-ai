@@ -5,8 +5,15 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Get notified over WebSocket when new tokens are listed. Use it to power launch alerts and snipers."
+keywords:
+  - "websocket new listing"
+  - "new token alerts"
+  - "launch alerts"
+  - "real-time listings"
 ---
-# Subscribing to Real-Time token new listing (SUBSCRIBE_TOKEN_NEW_LISTING)
+
+## Subscribing to Real-Time token new listing (SUBSCRIBE_TOKEN_NEW_LISTING)
 
 The "SUBSCRIBE_TOKEN_NEW_LISTING" event allows you to receive real-time updates about new token listings. This subscription is useful for tracking new tokens being added on a requested blockchain.
 

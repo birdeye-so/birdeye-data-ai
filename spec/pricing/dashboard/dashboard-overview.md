@@ -1,15 +1,20 @@
 ---
 title: Cost and Usage Overview
 description: Monitor your compute unit consumption, current charges, and credit balance in one place
+sidebarTitle: "Cost and Usage"
+keywords:
+  - "cost overview"
+  - "usage overview"
+  - "compute units"
+  - "credit balance"
+  - "charges"
 ---
 
 The Cost and Usage Overview section of the Birdeye Data Dashboard provides a centralized, real-time snapshot of your account's billing activity and data usage. This interface is designed to help you easily monitor your compute unit (CU) consumption, track current charges, and manage credit balances, ensuring full visibility into your subscription performance and cost efficiency.
 
 Whether you're on a Standard or Enterprise plan, this dashboard empowers you to stay informed and in control of your data usage and billing cycles at all times.
 
-<Frame>
-  <img src="https://files.readme.io/e718bdece0bc2c4b99a10d732142f684dc77f6432d832b929bfcfb63ca6a4324-Dashboard_-_Overview.png" alt="Dashboard - Overview" />
-</Frame>
+![Birdeye Data Overview Screen](/images/birdeye-data-overview-screen.png "Birdeye Data Overview Screen")
 
 ## Billing Overview
 

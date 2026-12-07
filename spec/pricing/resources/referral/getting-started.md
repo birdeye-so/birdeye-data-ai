@@ -1,8 +1,14 @@
 ---
-title: "Getting Started"
+title: "Get Started with the Referral Program"
 excerpt: "Learn who can join, how to apply, and what you'll receive once you're approved as a Referrer."
 metadata:
   robots: "index"
+description: "Join the Birdeye Data referral program, get your referral link, and start tracking sign-ups in a few steps."
+sidebarTitle: "Get Started"
+keywords:
+  - "referral link"
+  - "join referral program"
+  - "referral setup"
 ---
 
 ### What is the Birdeye Data Referral Program?
@@ -36,8 +42,8 @@ Applications are reviewed individually by the Birdeye Data team.
 
 ### How do I join the Birdeye Data Referral Program?
 
-1. <Anchor target="_blank" href="https://bds.birdeye.so/auth/sign-in">Create or sign in</Anchor> to your Birdeye Data account.
-2. Go to the <Anchor target="_blank" href="https://birdeye.so/data-api/referral">Referral page</Anchor>.
+1. [Create or sign in](https://data.birdeye.so/auth/sign-in) to your Birdeye Data account.
+2. Go to the [Referral page](https://birdeye.so/data-api/referral).
 3. Click "Become a Referrer".
 4. Complete and submit [your application](https://bds.birdeye.so/user/referral/submissions).
 5. Wait for your application to be reviewed.
@@ -58,7 +64,7 @@ Apply here: [https://birdeye.so/data-api/referral](https://birdeye.so/data-api/r
 
 ### How long does approval take?
 
-Applications are reviewed manually by the Birdeye Data team.nReview times may vary depending on application volume. We'll notify you once a decision has been made. Approval is granted solely at Birdeye Data's discretion.
+Applications are reviewed manually by the Birdeye Data team. Review times may vary depending on application volume. We'll notify you once a decision has been made. Approval is granted solely at Birdeye Data's discretion.
 
 <br />
 

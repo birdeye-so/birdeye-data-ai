@@ -1,6 +1,11 @@
 ---
 title: "Wash Trading Detector"
 description: "Stack five independent signals, volume ratios, wallet concentration, cadence, churn, and behavior tags, into one wash trading suspicion score"
+keywords:
+  - "wash trading"
+  - "wash trading detector"
+  - "fake volume"
+  - "trading signals"
 ---
 
 A token can show 10 million dollars of daily volume and still be hollow, because the same small cluster of wallets keeps passing supply back and forth to make the token look busy. No single signal proves wash trading on its own. Real tokens sometimes trade in tight clusters, and manipulated tokens sometimes look clean on one axis. This detector stacks five independent signals into one suspicion score, so a token that trips several at once is the one worth flagging.

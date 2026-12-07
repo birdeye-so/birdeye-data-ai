@@ -1,29 +1,32 @@
 ---
 title: "Token - Holder Positions"
-description: "Retrieve a paginated list of wallet positions for a specified token, filtered by holder tags. Returns per-wallet trading data including PnL, volumes, and associated labels."
+description: "List a token's wallet positions filtered by holder tag, with PnL, volumes, and labels for each wallet. Paginated."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Holder Positions
-  description: >-
-    Retrieve a paginated list of wallet positions for a specified token,
-    filtered by holder tags. Returns per-wallet trading data including PnL,
-    volumes, and associated labels.
+  title: "Birdeye Data API | Token - Holder Positions"
+  description: "Retrieve a paginated list of wallet positions for a specified token, filtered by holder tags. Returns per-wallet trading data including PnL, volumes, and associated labels."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-positions"
+keywords:
+  - "holder positions"
+  - "wallet positions"
+  - "holder PnL"
+  - "holder tags"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Wallet-level positions behind holder labels.</strong></p>
   <ul>
-    <li>Use <code>labels</code> to filter wallets by <code>bundler</code>, <code>sniper</code>, <code>insider</code>, <code>dev</code>, <code>smart_trader</code>, and <code>kol</code>.</li>
+    <li>Use <code>labels</code> to filter wallets by holder tag. Solana supports <code>bundler</code>, <code>sniper</code>, <code>insider</code>, <code>dev</code>, <code>smart_trader</code>, and <code>kol</code>; Robinhood computes only <code>bundler</code>, <code>sniper</code>, <code>smart_trader</code>, and <code>kol</code>.</li>
     <li>If <code>labels</code> is omitted, the default label is <code>bundler</code>.</li>
     <li>Each row includes wallet address, held amount, supply share, buy/sell volume, average buy price, PnL, trade counts, first trade time, and labels.</li>
     <li><code>include_zero_balance=true</code> includes wallets that traded the token but no longer hold it.</li>
@@ -43,19 +46,20 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-positions"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood</strong></p>
 </Tab>
 </Tabs>
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 
 <Accordion title="Wallet Tag Definitions 🏷️" icon="fa-tags">
   <ul>
     <li><strong>dev</strong> — The wallet that created the token: the mint creator from the initialize-mint transaction.</li>
+    <li><strong>Chef</strong> — The dev wallet that sends its own token out via direct token transfer (not via swap).</li>
   </ul>
   <ul>
     <li><strong>sniper</strong> — A wallet that bought within the first <code>n</code> blocks of the token, counted from the token's first swap. On Solana, <code>n = 5</code>; a buy qualifies when its slot is within <code>first_trade_slot + 5</code>.</li>
@@ -87,11 +91,11 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-positions"
 
 <Accordion title="How to Use 🛠️" icon="fa-book-open">
   <ul>
-    <li>Provide a Solana <code>token_address</code>.</li>
-    <li>Use <code>labels=bundler,sniper,insider,dev,smart_trader,kol</code> to choose the wallet cohorts you want to inspect.</li>
+    <li>Provide a Solana mint address or a Robinhood EVM contract address in <code>token_address</code>.</li>
+    <li>Use <code>labels</code> to choose the wallet cohorts you want to inspect; on Robinhood, use <code>bundler</code>, <code>sniper</code>, <code>smart_trader</code>, or <code>kol</code>.</li>
     <li>Set <code>sort_by=amount&amp;order_type=desc</code> to see the largest labeled holders first.</li>
     <li>Use <code>offset</code> and <code>limit</code> to page through the result set.</li>
-    <li>Set <code>ui_amount_mode=raw</code> for raw token amounts or <code>ui_amount_mode=scaled</code> for Solana Token-2022 scaled UI amounts when the token supports scaled UI amount extension.</li>
+    <li>Set <code>ui_amount_mode=raw</code> for raw token amounts or <code>ui_amount_mode=scaled</code> for supported Solana Token-2022 tokens. Robinhood amounts are always raw.</li>
   </ul>
 </Accordion>
 
@@ -106,7 +110,9 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder-positions"
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>Supported chains are Solana and Robinhood.</li>
+    <li>On Robinhood, <code>insider</code>, <code>dev</code>, and <code>whales</code> do not match wallets.</li>
+    <li>Robinhood wallet addresses are EIP-55 checksummed and token amounts are always raw.</li>
     <li><code>sort_by</code> currently supports <code>amount</code>.</li>
     <li>Supported <code>order_type</code> values are <code>asc</code> and <code>desc</code>.</li>
     <li>Results are paginated with offset up to 10,000 and limit up to 50.</li>
@@ -130,17 +136,18 @@ GET /token/v1/holder-positions
     "Holder"
   ],
   "summary": "Token - Holder Positions",
-  "description": "Retrieve a paginated list of wallet positions for a specified token, filtered by holder tags. Returns per-wallet trading data including PnL, volumes, and associated labels.",
+  "description": "Retrieve a paginated list of wallet positions for a specified token, filtered by holder tags. Returns per-wallet trading data including PnL, volumes, and associated labels. Supported chains: Solana and Robinhood. On Robinhood, only the bundler, sniper, smart_trader and kol labels are computed (insider, dev and whales match no wallet), wallet addresses are EIP-55 checksummed, and token amounts are always raw (no scaled UI).",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. On Robinhood, token_address is an EVM contract address and only the bundler, sniper, smart_trader and kol tags are computed.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -149,7 +156,7 @@ GET /token/v1/holder-positions
       "name": "token_address",
       "in": "query",
       "required": true,
-      "description": "Token mint address",
+      "description": "Token address: the mint address on Solana, the EVM contract address on Robinhood",
       "schema": {
         "type": "string",
         "example": "J3Dhvhga7QwgLWUGn43caDJtaoUTkDLmiMGqstS2Dw8A"
@@ -159,7 +166,7 @@ GET /token/v1/holder-positions
       "name": "labels",
       "in": "query",
       "required": false,
-      "description": "Comma-separated list of holder tags to filter by. Default: bundler",
+      "description": "Comma-separated list of holder tags to filter by. On Robinhood, only bundler, sniper, smart_trader and kol match wallets. Default: bundler",
       "style": "form",
       "explode": false,
       "schema": {
@@ -172,7 +179,8 @@ GET /token/v1/holder-positions
             "insider",
             "dev",
             "smart_trader",
-            "kol"
+            "kol",
+            "whales"
           ]
         },
         "default": [
@@ -215,7 +223,7 @@ GET /token/v1/holder-positions
       "name": "ui_amount_mode",
       "in": "query",
       "required": false,
-      "description": "Display mode for token amounts. Default: raw",
+      "description": "Display mode for token amounts. `scaled` applies only to Solana scaled UI tokens; Robinhood amounts are always raw. Default: raw",
       "schema": {
         "type": "string",
         "enum": [
@@ -332,7 +340,7 @@ GET /token/v1/holder-positions
                     },
                     "labels": {
                       "type": "array",
-                      "description": "Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`.",
+                      "description": "Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`, `whales`.",
                       "items": {
                         "type": "string",
                         "enum": [
@@ -341,7 +349,8 @@ GET /token/v1/holder-positions
                           "insider",
                           "dev",
                           "smart_trader",
-                          "kol"
+                          "kol",
+                          "whales"
                         ]
                       }
                     }
@@ -351,10 +360,28 @@ GET /token/v1/holder-positions
             }
           },
           "examples": {
-            "Sample": {
+            "Solana": {
               "value": {
                 "success": true,
                 "data": [
+                  {
+                    "wallet_address": "AxzrE5ZBeqqLmvHni1JynzizniMVmYRUYkvHfmxF6N9V",
+                    "hold_amount": "48210553.912004",
+                    "percent_of_supply": 4.82134,
+                    "buy_volume": "52310553.912004",
+                    "sell_volume": "4100000",
+                    "buy_volume_usd": "743.3329710895769",
+                    "sell_volume_usd": "67.65",
+                    "avg_buy_price": "0.00001421",
+                    "pnl": "-508.0246550848176",
+                    "buy_count": 5,
+                    "sell_count": 1,
+                    "first_trade_at": "2026-03-30T17:09:41Z",
+                    "labels": [
+                      "sniper",
+                      "whales"
+                    ]
+                  },
                   {
                     "wallet_address": "Ddh8bLNrt44uRttF7wTZcZQAy5LH4vBEJiPHinasW6Ee",
                     "hold_amount": "29071167.107303",
@@ -371,6 +398,48 @@ GET /token/v1/holder-positions
                     "labels": [
                       "bundler",
                       "sniper"
+                    ]
+                  }
+                ]
+              }
+            },
+            "Robinhood": {
+              "value": {
+                "success": true,
+                "data": [
+                  {
+                    "wallet_address": "0x157529CD7C20eaC5e6ff3809Bd96169857fD66B4",
+                    "hold_amount": "24310552.75",
+                    "percent_of_supply": 2.43106,
+                    "buy_volume": "30000000",
+                    "sell_volume": "5689447.25",
+                    "buy_volume_usd": "121500",
+                    "sell_volume_usd": "68375.77705",
+                    "avg_buy_price": "0.00405",
+                    "pnl": "239040",
+                    "buy_count": 4,
+                    "sell_count": 1,
+                    "first_trade_at": "2026-07-02T03:29:41Z",
+                    "labels": [
+                      "bundler",
+                      "sniper"
+                    ]
+                  },
+                  {
+                    "wallet_address": "0x289De44C43B51228Df7C3eB7A95C05028379805b",
+                    "hold_amount": "9802113.8",
+                    "percent_of_supply": 0.98021,
+                    "buy_volume": "14250000",
+                    "sell_volume": "4447886.2",
+                    "buy_volume_usd": "124117.5",
+                    "sell_volume_usd": "53454.696352",
+                    "avg_buy_price": "0.00871",
+                    "pnl": "47139",
+                    "buy_count": 6,
+                    "sell_count": 2,
+                    "first_trade_at": "2026-07-02T04:12:09Z",
+                    "labels": [
+                      "smart_trader"
                     ]
                   }
                 ]

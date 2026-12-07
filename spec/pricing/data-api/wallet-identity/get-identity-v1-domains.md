@@ -1,25 +1,27 @@
 ---
 title: "Wallet Identity - Domains"
-description: "The full, paginated .sol domain list for one wallet (a wallet can own 100k+). Domains are ordered shortest-first then alphabetical, so page 1 matches the domains preview from the single/multiple endpoints. Only wallets return domains.\n"
+description: "Get the full paginated list of .sol domains a wallet owns, shortest first, then alphabetical. Only wallets return domains.\n"
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet Identity - Domains
-  description: >
-    The full, paginated .sol domain list for one wallet (a wallet can own
-    100k+). Domains are ordered shortest-first then alphabetical, so page 1
-    matches the domains preview from the single/multiple endpoints. Only wallets
-    return domains.
+  title: "Birdeye Data API | Wallet Identity - Domains"
+  description: "The full, paginated .sol domain list for one wallet (a wallet can own 100k+). Domains are ordered shortest-first then alphabetical, so page 1 matches the domains preview from the single/multiple endpoints. Only wallets return domains.\n"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /identity/v1/domains"
+sidebarTitle: "Identity - Domains"
+keywords:
+  - "sol domains"
+  - "wallet domains"
+  - "domain list"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>The full, paginated <code>.sol</code> domain list for one wallet.</strong></p>
@@ -86,6 +88,7 @@ openapi: "openapi/data/openapi_docs.json GET /identity/v1/domains"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

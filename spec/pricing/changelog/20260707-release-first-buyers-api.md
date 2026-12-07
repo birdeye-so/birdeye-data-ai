@@ -1,9 +1,11 @@
 ---
-title: 2026.07.07 - Release First-Buyers API
-description: Added release note.
+title: "2026.07.07 - Release First-Buyers API"
+description: "A new API retrieves the earliest wallets to buy a Solana token and classifies each by current position status."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "first-buyers api"
 ---
-
-# 2026.07.07 - Release First-Buyers API
 
 New API to identify the earliest buyers of a Solana token and track whether they are still holding, have added more, or have sold.
 

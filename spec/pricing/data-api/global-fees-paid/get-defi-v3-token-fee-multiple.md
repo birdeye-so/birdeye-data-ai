@@ -1,21 +1,26 @@
 ---
 title: "Token - Fee (Multiple)"
-description: "Get global fees paid data for multiple tokens."
+description: "Get total fees paid for several tokens in one request. Use it to compare fee activity across a watchlist."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Fee (Multiple)
-  description: Get global fees paid data for multiple tokens.
+  title: "Birdeye Data API | Token - Fee (Multiple)"
+  description: "Get global fees paid data for multiple tokens."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/multiple"
+keywords:
+  - "token fees multiple"
+  - "batch fees"
+  - "global fees paid"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Fee-generation metrics for many tokens in one request.</strong></p>
@@ -28,6 +33,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/multiple"
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -40,7 +46,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(3 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(5 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -75,6 +81,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/fee/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

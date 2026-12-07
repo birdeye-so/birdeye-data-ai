@@ -185,13 +185,13 @@ const { success, data } = await res.json();
 | API | Group | Endpoints | Chains | MCP tools | CLI commands | Reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | Data API | Alltime & History | 2 | All chains | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/alltime-history) |
-| Data API | Balance & Transfer | 7 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/balance-transfer) |
+| Data API | Balance & Transfer | 7 | Solana, Robinhood, Ethereum, Base, BSC | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/balance-transfer) |
 | Data API | Blockchain | 2 | Multi-chain; some endpoints Solana-only | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/blockchain) |
 | Data API | Creation & Trending | 2 | Multi-chain; varies by endpoint | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/creation-trending) |
 | Data API | DEX & Protocol | 1 | Solana | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/dex-protocol) |
 | Data API | Global Fees Paid | 2 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/global-fees-paid) |
-| Data API | Holder | 10 | Solana | ✅ | 7 | [docs](https://data.birdeye.so/docs/data-api/holder) |
-| Data API | Meme | 2 | Solana, BSC, Monad | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/meme) |
+| Data API | Holder | 10 | Solana, Robinhood | ✅ | 7 | [docs](https://data.birdeye.so/docs/data-api/holder) |
+| Data API | Meme | 2 | Solana, BSC, Monad, Robinhood | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/meme) |
 | Data API | Price & OHLCV | 17 | Multi-chain; some endpoints Solana-only | ✅ | 4 | [docs](https://data.birdeye.so/docs/data-api/price-ohlcv) |
 | Data API | Search & Utils | 2 | All chains | ✅ | 2 | [docs](https://data.birdeye.so/docs/data-api/search-utils) |
 | Data API | Security | 1 | All supported chains except Sui | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/security) |
@@ -200,7 +200,7 @@ const { success, data } = await res.json();
 | Data API | Token/Market List | 5 | Multi-chain | ✅ | 3 | [docs](https://data.birdeye.so/docs/data-api/tokenmarket-list) |
 | Data API | Transactions | 10 | Multi-chain; some endpoints Solana-only | ✅ | 1 | [docs](https://data.birdeye.so/docs/data-api/transactions) |
 | Data API | Wallet Identity | 3 | Solana | ✅ | — | [docs](https://data.birdeye.so/docs/data-api/wallet-identity) |
-| Data API | Wallet, Networth & PnL | 17 | Multi-chain; some endpoints Solana-only | ✅ | 8 | [docs](https://data.birdeye.so/docs/data-api/wallet-networth-pnl) |
+| Data API | Wallet, Networth & PnL | 17 | Multi-chain; varies by endpoint | ✅ | 8 | [docs](https://data.birdeye.so/docs/data-api/wallet-networth-pnl) |
 | Blockchain Data API | Account | 3 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/account) |
 | Blockchain Data API | Token | 2 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/token) |
 | Blockchain Data API | Transaction | 1 | Solana | — | — | [docs](https://data.birdeye.so/docs/blockchain-api/transaction) |
@@ -215,12 +215,13 @@ const { success, data } = await res.json();
 <!-- BEGIN GENERATED:websockets -->
 | Stream | Subscribe message | Chains | CU per byte | Guide |
 | --- | --- | --- | --- | --- |
-| Base-Quote OHLCV | `SUBSCRIBE_BASE_QUOTE_PRICE` | see docs | 0.0015 | [base-quote-ohlcv](docs/websocket/base-quote-ohlcv.md) |
-| Meme Stats | `SUBSCRIBE_MEME` | Solana, Monad, BSC | 0.001 | [meme-stats](docs/websocket/meme-stats.md) |
+| Base-Quote OHLCV | `SUBSCRIBE_BASE_QUOTE_PRICE` | see docs | 0.0018 | [base-quote-ohlcv](docs/websocket/base-quote-ohlcv.md) |
+| Meme Stats | `SUBSCRIBE_MEME` | Solana | 0.0008 | [meme-stats](docs/websocket/meme-stats.md) |
+| Money Flow | `SUBSCRIBE_MONEY_FLOW` | Solana | see docs | [money-flow](docs/websocket/money-flow.md) |
 | New Pair | `SUBSCRIBE_NEW_PAIR` | see docs | 0.03 | [new-pair](docs/websocket/new-pair.md) |
 | New Token Listing | `SUBSCRIBE_TOKEN_NEW_LISTING` | see docs | 0.04 | [new-token-listing](docs/websocket/new-token-listing.md) |
-| Token/Pair OHLCV | `SUBSCRIBE_PRICE` | All chains | 0.0015 | [subscribe-price-ohlcv](docs/websocket/subscribe-price-ohlcv.md) |
-| Token Stats | `SUBSCRIBE_TOKEN_STATS` | Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo | 0.002 | [token-stats](docs/websocket/token-stats.md) |
+| Token/Pair OHLCV | `SUBSCRIBE_PRICE` | All chains | 0.0018 | [subscribe-price-ohlcv](docs/websocket/subscribe-price-ohlcv.md) |
+| Token Stats | `SUBSCRIBE_TOKEN_STATS` | Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo | 0.003 | [token-stats](docs/websocket/token-stats.md) |
 | Token/Pair Transactions | `SUBSCRIBE_TXS` | see docs | 0.00015 | [tokenpair-transactions](docs/websocket/tokenpair-transactions.md) |
 | Track Large Transactions | `SUBSCRIBE_LARGE_TRADE_TXS` | see docs | 0.005 | [track-large-transactions](docs/websocket/track-large-transactions.md) |
 | Transfer | `SUBSCRIBE_TRANSFER` | see docs | 0.0002 | [transfer](docs/websocket/transfer.md) |

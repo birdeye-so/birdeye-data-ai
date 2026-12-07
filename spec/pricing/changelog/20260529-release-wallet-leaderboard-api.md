@@ -1,9 +1,11 @@
 ---
-title: 2026.05.29 - Release Wallet Leaderboard API
-description: Added release note.
+title: "2026.05.29 - Release Wallet Leaderboard API"
+description: "A new Solana API ranks wallets by total asset value in descending order."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet leaderboard api"
 ---
-
-# 2026.05.29 - Release Wallet Leaderboard API
 
 New API to retrieve the Solana wallet leaderboard ranked by total asset value.
 

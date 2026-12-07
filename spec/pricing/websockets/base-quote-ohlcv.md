@@ -5,6 +5,11 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Stream real-time OHLCV candles for a base and quote token pair over WebSocket. Use it to chart prices against a chosen quote asset."
+keywords:
+  - "websocket base quote OHLCV"
+  - "live candles"
+  - "quote asset price"
 ---
 The "SUBSCRIBE_BASE_QUOTE_PRICE" event allows you to receive real-time updates about price changes for any token pairs without needing to input a specific pair address; you can simply pass the two token addresses you want to track. You can subscribe to price updates for these token pairs in the form of OHLCV (Open, High, Low, Close, Volume) data. This subscription is useful for tracking price movements and trends on the Birdeye platform.
 

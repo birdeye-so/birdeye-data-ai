@@ -3,6 +3,12 @@ title: "Blockchain - Transaction Detail"
 description: "Returns details for a Solana transaction signature.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/transaction/detail"
+keywords:
+  - "transaction detail"
+  - "onchain transaction"
+  - "transaction signature"
+  - "status"
+sidebarTitle: "Transaction Detail"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -63,6 +69,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/tra
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

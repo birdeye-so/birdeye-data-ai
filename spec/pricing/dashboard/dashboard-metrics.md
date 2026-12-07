@@ -1,15 +1,19 @@
 ---
 title: Metrics
 description: Visibility into your API performance and compute unit (CU) consumption
+keywords:
+  - "API metrics"
+  - "CU consumption"
+  - "API performance"
+  - "usage analytics"
+sidebarTitle: "Metrics"
 ---
 
 The Metrics Dashboard in Birdeye Data provides visibility into your API performance and compute unit (CU) consumption. This section is essential for developers, analysts, and operations teams who need to monitor how APIs are being used, detect potential issues, and optimize integration efficiency.
 
 Whether you're tracking live WebSocket activity or historical REST API usage, the Metrics Dashboard enables you to break down key usage patterns by method, status code, and latency.
 
-<Frame>
-  <img src="https://files.readme.io/53e5a5b149af8bc7659db5e43030ef371b8c8f821e6d2a42c84fe2a8e9c7ce97-Usage_-_Metrics.png" alt="Dashboard - Metrics" />
-</Frame>
+![Birdeye Data Usage Metrics](/images/birdeye-data-usage-metrics.png "Birdeye Data Usage Metrics")
 
 ## Select API Type
 

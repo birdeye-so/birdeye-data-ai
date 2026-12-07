@@ -10,7 +10,7 @@ Retrieve price and volume updates of multiple tokens. Maximum 50 tokens.
 | API | Data API |
 | Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(5 * count^0.8) (batch) |
+| Compute units | ceil(7 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/post-defi-price-volume-multi](https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-price-volume-multi) |

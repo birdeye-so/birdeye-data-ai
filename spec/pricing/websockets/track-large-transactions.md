@@ -5,8 +5,15 @@ deprecated: false
 hidden: false
 metadata:
   robots: index
+description: "Stream large trades over WebSocket as they happen, filtered by size. Use it to build whale alerts."
+keywords:
+  - "websocket large transactions"
+  - "whale alerts"
+  - "big trades"
+  - "whale tracker"
 ---
-# Subscribing to Real-Time Large Trades Volume (SUBSCRIBE_LARGE_TRADE_TXS)
+
+## Subscribing to Real-Time Large Trades Volume (SUBSCRIBE_LARGE_TRADE_TXS)
 
 This WebSocket message is used to subscribe to large trade transactions filtered by specified volume thresholds in USD.
 
@@ -48,6 +55,7 @@ wss://public-api.birdeye.so/socket/solana?x-api-key=YOUR-API-KEY
         "source": "lifinity",
         "poolAddress": "Gkt4BpMRFxhhrrVMQsewM74ggriAbxyN2yUYDD9qt1NV",
         "txHash": "5TDU8rdEYXzmiJmGB6xeB9VsmQGXrQvefsto65jXJfgb2dZu19zt2nWxxTuhdKUCGyHPbBfyPhyuxpDgfP5Qfd3d",
+        "txIndex": 2,
         "volumeUSD": 12903.754274606412,
         "network": "solana",
         "from": {
@@ -81,6 +89,7 @@ wss://public-api.birdeye.so/socket/solana?x-api-key=YOUR-API-KEY
 `source`: Source of the trade (e.g., liquidity provider or protocol).
 `poolAddress`: Address of the trading pool.
 `txHash`: Transaction hash for tracking.
+`txIndex`: Transaction index within the block.
 `volumeUSD`: Trade volume in USD.
 `network`: Blockchain network where the trade occurred.
 `from` and `to`: Details of the traded assets, including symbols, addresses, amounts, and pricing information.

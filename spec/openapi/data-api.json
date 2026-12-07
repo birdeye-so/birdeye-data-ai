@@ -6201,6 +6201,51 @@
         }
       }
     },
+    "/market/v1/stablecoin/list": {
+      "get": {
+        "x-metadata": {
+          "released_at": 1795773600,
+          "new": true
+        },
+        "tags": [
+          "DEX & Protocol"
+        ],
+        "summary": "Stablecoin List",
+        "description": "Retrieves a list of stablecoins indexed by Birdeye for the specified blockchains.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/xSolanaChainParam"
+          },
+          {
+            "$ref": "#/components/parameters/stablecoinMinCirculatingSupplyParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/stablecoinListResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        },
+        "operationId": "get-market-v1-stablecoin-list",
+        "x-mint": {
+          "href": "/data-api/dex-protocol/get-market-v1-stablecoin-list"
+        }
+      }
+    },
     "/identity/v1/single": {
       "get": {
         "tags": [
@@ -23849,6 +23894,41 @@
           }
         }
       },
+      "stablecoinListResponse": {
+        "description": "JSON object containing list of stablecoins.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/StablecoinListResponseType"
+            },
+            "examples": {
+              "StablecoinList": {
+                "value": {
+                  "success": true,
+                  "data": [
+                    {
+                      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                      "symbol": "USDC",
+                      "name": "USD Coin",
+                      "logo_uri": "https://wsrv.nl/?w=128&h=128&default=1&n=-1&url=https%3A%2F%2Fcoin-images.coingecko.com%2Fcoins%2Fimages%2F6319%2Flarge%2FUSDC.png%3F1769615602",
+                      "circulating_supply": 6342800305,
+                      "price": 0.99986
+                    },
+                    {
+                      "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+                      "symbol": "USDT",
+                      "name": "USDT",
+                      "logo_uri": "https://wsrv.nl/?w=128&h=128&default=1&n=-1&url=https%3A%2F%2Fcoin-images.coingecko.com%2Fcoins%2Fimages%2F325%2Flarge%2FTether.png%3F1696501661",
+                      "circulating_supply": 1844045623,
+                      "price": 0.99935
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
       "identitySingleResponse": {
         "description": "Successful response",
         "content": {
@@ -24213,7 +24293,8 @@
           "enum": [
             "solana",
             "bsc",
-            "monad"
+            "monad",
+            "robinhood"
           ],
           "default": "solana"
         }
@@ -28048,6 +28129,15 @@
         "example": [
           "include_low_liquidity"
         ]
+      },
+      "stablecoinMinCirculatingSupplyParam": {
+        "name": "min_circulating_supply",
+        "description": "Specify the lower bound of circulating supply. Filter for records with circulating supply greater than the minimum circulating supply value, including those with circulating supply equal to the minimum.",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "number"
+        }
       }
     },
     "schemas": {
@@ -37727,6 +37817,50 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      },
+      "StablecoinListResponseType": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "description": "The address of the stablecoin."
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "The symbol of the stablecoin."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name of the stablecoin."
+                },
+                "logo_uri": {
+                  "type": "string",
+                  "description": "The URI of the stablecoin's logo image."
+                },
+                "circulating_supply": {
+                  "type": "number",
+                  "description": "The circulating supply of the stablecoin."
+                },
+                "price": {
+                  "type": "number",
+                  "description": "The current price of the stablecoin in USD."
                 }
               }
             }

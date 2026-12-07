@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { redactCredentialExamples } from "./lib/credential-scan.mjs";
@@ -6,15 +6,27 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { isPrivatePath } from "./public-files.mjs";
 const project = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const root = resolve(process.argv[2] || join(project, "../bds-docs-mintlify"));
+// The docs site checkout sits next to this repository; pass its path to use another (use its master branch).
+const root = resolve(
+  process.argv[2] || join(project, "../../../bds-docs-mintlify"),
+);
 // The snapshot lives in spec/pricing; manifest ids keep the docs/ prefix they have in the bundled knowledge base.
 const target = resolve(project, "../../spec/pricing");
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 // Only pages in the site navigation are public; hidden, draft and copied pages stay out of the snapshot.
 const navigation = new Set();
+// Navigation group titles by folder ("data-api/price-ohlcv": "Price & OHLCV"); group index pages are not published.
+const groups = {};
 (function walk(value) {
   if (Array.isArray(value)) value.forEach(walk);
-  else if (value && typeof value === "object")
+  else if (value && typeof value === "object") {
+    const folders = new Set(
+      (value.pages ?? [])
+        .filter((page) => typeof page === "string")
+        .map((page) => dirname(page)),
+    );
+    if (typeof value.group === "string" && folders.size === 1)
+      groups[[...folders][0]] = value.group;
     for (const [key, child] of Object.entries(value)) {
       if (key === "pages" && Array.isArray(child))
         child.forEach((page) =>
@@ -22,6 +34,7 @@ const navigation = new Set();
         );
       else walk(child);
     }
+  }
 })(JSON.parse(readFileSync(join(root, "docs.json"), "utf8")).navigation);
 const files = execFileSync("git", ["-C", root, "ls-files", "-z"], {
   encoding: "utf8",
@@ -76,6 +89,8 @@ function resolveRefs(value, spec, seen = new Set()) {
     Object.entries(value).map(([k, v]) => [k, resolveRefs(v, spec, seen)]),
   );
 }
+// spec/pricing is fully generated: start empty so pages removed upstream disappear.
+rmSync(target, { recursive: true, force: true });
 const entries = [];
 let operationPages = 0;
 function add(id, body, source, sourceHash) {
@@ -147,6 +162,7 @@ const manifest = {
   }).trim(),
   generatedAt: new Date().toISOString(),
   documentationPages: files.length,
+  groups,
   operationPages,
   specs: [...specs.keys()].map((path) => ({
     path,

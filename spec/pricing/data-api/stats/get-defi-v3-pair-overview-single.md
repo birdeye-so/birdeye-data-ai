@@ -1,21 +1,27 @@
 ---
 title: "Pair - Pair Overview (Single)"
-description: "Retrieve stats of a specified pair."
+description: "Get a pair's overview: price, liquidity, volume, and trade activity for one liquidity pool. Use it to evaluate a specific pool before trading."
 hidden: false
 metadata:
-  title: Birdeye Data API | Pair - Pair Overview (Single)
-  description: Retrieve stats of a specified pair.
+  title: "Birdeye Data API | Pair - Pair Overview (Single)"
+  description: "Retrieve stats of a specified pair."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/single"
+keywords:
+  - "pair overview"
+  - "pool stats"
+  - "pair liquidity"
+  - "pool volume"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Market snapshot for one liquidity pair.</strong></p>
@@ -44,7 +50,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/single"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>15 CU</code> per request.</li>
+    <li>This endpoint consumes <code>18 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -74,6 +80,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/pair/overview/single"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

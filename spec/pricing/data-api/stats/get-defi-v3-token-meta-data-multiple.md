@@ -15,6 +15,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/meta-data/multiple"
+keywords:
+  - "batch token metadata"
+  - "multiple tokens"
+  - "bulk metadata"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -45,7 +49,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/meta-data/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(3 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(3 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -75,6 +79,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/meta-data/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

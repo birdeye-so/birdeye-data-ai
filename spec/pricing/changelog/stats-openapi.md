@@ -1,9 +1,11 @@
 ---
-title: Stats & OpenAPI
-description: Improved release note.
+title: "Stats & OpenAPI"
+description: "Updates the price_change and volume_change stats fields, with OpenAPI improvements."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "stats & openapi"
 ---
-
-# Stats & OpenAPI
 
 Updated stats: `price_change`, `volume_change` **🔧`Updated`**
 

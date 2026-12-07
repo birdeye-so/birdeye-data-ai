@@ -10,7 +10,7 @@ Get global fees paid data for a single token.
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | 3 CU (fixed) |
+| Compute units | 5 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-single](https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-single) |

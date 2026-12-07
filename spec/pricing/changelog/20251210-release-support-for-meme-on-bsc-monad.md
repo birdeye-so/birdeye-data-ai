@@ -1,9 +1,12 @@
 ---
-title: 2025.12.10 - Release support for meme on BSC, Monad
-description: Improved release note.
+title: "2025.12.10 - Meme Support on BSC, Monad"
+description: "Meme information is now available on BSC (four.meme) and Monad (nad.fun)."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "support for meme on bsc"
+  - "monad"
 ---
-
-# 2025.12.10 - Release support for meme on BSC, Monad
 
 Now support fetching meme information on BSC (four.meme) and Monad (nad.fun)
 

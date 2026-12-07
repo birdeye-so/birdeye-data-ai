@@ -1,9 +1,11 @@
 ---
-title: 2026.04.17 - WebSocket Meme Stats Data Enrichment
-description: Added release note.
+title: "2026.04.17 - Meme Stats Data Enrichment"
+description: "The WebSocket meme stats payload now includes multi-timeframe trading stats and richer market, holder, and tag data."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "websocket meme stats data enrichment"
 ---
-
-# 2026.04.17 - WebSocket Meme Stats Data Enrichment
 
 **Websocket MEME_STATS payload updated with richer market/holder/tag engine analytics**
 

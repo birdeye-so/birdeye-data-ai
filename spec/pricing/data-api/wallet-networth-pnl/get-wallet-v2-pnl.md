@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/pnl"
+keywords:
+  - "PnL per token"
+  - "token profit"
+  - "wallet token PnL"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -69,7 +73,7 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/pnl"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(10 * wallet_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(10 * wallet_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -175,7 +179,7 @@ GET /wallet/v2/pnl
     },
     {
       "name": "pnl_method",
-      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `netcash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
+      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `net_cash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
       "in": "query",
       "required": false,
       "schema": {

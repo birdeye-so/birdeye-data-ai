@@ -1,21 +1,28 @@
 ---
-title: "Supported Networks"
-description: "Retrieve a list of all supported networks."
+title: "Supported Networks (API)"
+description: "List all networks supported by the Birdeye Data API, with the chain values to use in the x-chain header."
 hidden: false
 metadata:
-  title: Birdeye Data API | Supported Networks
-  description: Retrieve a list of all supported networks.
+  title: "Birdeye Data API | Supported Networks"
+  description: "Retrieve a list of all supported networks."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/networks"
+keywords:
+  - "supported networks"
+  - "supported chains"
+  - "chain list"
+  - "x-chain"
+sidebarTitle: "Supported Networks"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Discovery endpoint for current Birdeye network coverage.</strong></p>
@@ -70,6 +77,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/networks"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

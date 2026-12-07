@@ -1,9 +1,11 @@
 ---
-title: 2025.06.20 - New Endpoints for Token Exit Liquidity and Recent Trades
-description: Added release note.
+title: "2025.06.20 - Exit Liquidity & Recent Trades"
+description: "New endpoints return token exit liquidity and recent trades."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "endpoints for token exit liquidity and recent trades"
 ---
-
-# 2025.06.20 - New Endpoints for Token Exit Liquidity and Recent Trades
 
 **🟢 Token Exit Liquidity**
 

@@ -1,21 +1,26 @@
 ---
 title: "Wallet - PnL Chart"
-description: "Retrieve the realized PnL chart of a wallet."
+description: "Get a wallet's realized PnL over time as chart-ready data. Use it to plot performance in a portfolio or wallet tracker."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - PnL Chart
-  description: Retrieve the realized PnL chart of a wallet.
+  title: "Birdeye Data API | Wallet - PnL Chart"
+  description: "Retrieve the realized PnL chart of a wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/pnl/chart"
+keywords:
+  - "PnL chart"
+  - "realized PnL over time"
+  - "wallet performance chart"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Realized PnL time series for one wallet.</strong></p>
@@ -177,7 +182,7 @@ GET /wallet/v2/pnl/chart
     },
     {
       "name": "pnl_method",
-      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `netcash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
+      "description": "PNL calculation method. `wac` (Weighted Average Cost): calculates PNL for each sell against the average cost of the position held at the time of the sell. Buys only re-average the cost of the remaining inventory, and previously realized sell PNL is not affected by later trades. `net_cash` (Net Cash): calculates PNL across the full trade history using the spread between cumulative average sell price and cumulative average buy price. The buy average includes all buys and is not reduced by sells, so later buys can change the reported PNL.",
       "in": "query",
       "required": false,
       "schema": {

@@ -1,9 +1,11 @@
 ---
-title: 2025.10.24 - Release Wallet PnL API
-description: Added release note.
+title: "2025.10.24 - Release Wallet PnL API"
+description: "Wallet PnL now covers a whole wallet, and the Search API is improved."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet pnl api"
 ---
-
-# 2025.10.24 - Release Wallet PnL API
 
 Now support whole wallet PnL and improve Search API
 
@@ -11,7 +13,7 @@ Now support whole wallet PnL and improve Search API
 
 ### Wallet - PnL Summary - Solana Only
 
-#### [GET /wallet/v2/pnl/summary](https://docs.birdeye.so/update/reference/get-wallet-v2-pnl-summary#/)
+#### [GET /wallet/v2/pnl/summary](/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary)
 
 Retrieve profit and loss data of a wallet
 

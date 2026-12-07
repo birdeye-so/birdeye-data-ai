@@ -1,9 +1,11 @@
 ---
-title: 2026.06.22 - Release Tag Holdings Chart API and Support position_scope Param for Detail Pnl API
-description: Added release note.
+title: "2026.06.22 - Tag Holdings Chart & PnL Scope"
+description: "The new Tag Holdings Chart API returns holder data grouped by wallet tag on Solana, and Detail PnL gains a position_scope parameter."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "tag holdings chart api and support position_scope param for detail pnl api"
 ---
-
-# 2026.06.22 - Release Tag Holdings Chart API and Support position_scope Param for Detail Pnl API
 
 New updates for token holder analytics and wallet PnL breakdown APIs, including a new Solana holder tag chart endpoint and an additional `position_scope` parameter for wallet PnL details.
 

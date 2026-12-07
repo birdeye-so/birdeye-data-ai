@@ -1,9 +1,11 @@
 ---
-title: 2025.12.19 - Release support for Monad flap and something
-description: Improved release note.
+title: "2025.12.19 - Monad Flap Support"
+description: "Meme information is now available for the flap and something platforms."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "support for monad flap and something"
 ---
-
-# 2025.12.19 - Release support for Monad flap and something
 
 Now support meme information for platform `flap` and `something`
 

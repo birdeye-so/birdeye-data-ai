@@ -10,7 +10,7 @@ Search for tokens and market data by providing a name, symbol, token address, or
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | All chains |
-| Compute units | 20 CU (fixed) |
+| Compute units | 25 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token search` |
 | Official reference | [data.birdeye.so/docs/data-api/search-utils/get-defi-v3-search](https://data.birdeye.so/docs/data-api/search-utils/get-defi-v3-search) |

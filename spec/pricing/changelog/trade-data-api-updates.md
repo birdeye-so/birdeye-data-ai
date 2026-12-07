@@ -1,9 +1,11 @@
 ---
-title: Trade Data API Updates
-description: Improved release note.
+title: "Trade Data API Updates"
+description: "Trades can now be fetched without a token address on /defi/v3/txs."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "trade data api updates"
 ---
-
-# Trade Data API Updates
 
 * Fetch trades without token address 🔧 **`Updated`**
   * [/defi/v3/txs](../data-api/transactions/get-defi-v3-txs#/)

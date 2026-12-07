@@ -1,23 +1,25 @@
 ---
 title: "Wallet - Current Net Worth Summary (Multiple)"
-description: "Retrieve the current total asset value of multiple wallets. Maximum 100 wallets per request."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Current Net Worth Summary (Multiple)
-  description: >-
-    Retrieve the current total asset value of multiple wallets. Maximum 100
-    wallets per request.
+  title: "Birdeye Data API | Wallet - Current Net Worth Summary (Multiple)"
+  description: "Retrieve the current total asset value of multiple wallets. Maximum 100 wallets per request."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /wallet/v2/net-worth-summary/multiple"
+keywords:
+  - "batch net worth"
+  - "multiple wallets"
+  - "net worth summary"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Current portfolio value for multiple Solana wallets.</strong></p>
@@ -30,6 +32,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/net-worth-summary/multi
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -42,7 +45,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/net-worth-summary/multi
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(20 * wallet_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(25 * wallet_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 

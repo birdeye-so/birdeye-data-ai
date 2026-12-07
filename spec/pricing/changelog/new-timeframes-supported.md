@@ -1,9 +1,11 @@
 ---
-title: New Timeframes Supported
-description: Added release note.
+title: "New Timeframes Supported"
+description: "Token Overview and Trade Data (Single) now support additional timeframes."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "timeframes supported"
 ---
-
-# New Timeframes Supported
 
 **New Timeframes Supported**
 

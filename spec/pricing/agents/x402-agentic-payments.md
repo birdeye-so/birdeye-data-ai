@@ -1,6 +1,12 @@
 ---
 title: "x402 and Agentic Payments"
 description: "Let an agent pay for Birdeye Data API usage autonomously, per request, with no account or subscription"
+keywords:
+  - "x402"
+  - "agentic payments"
+  - "agent payments"
+  - "pay per request"
+  - "autonomous agents"
 ---
 
 <Note>

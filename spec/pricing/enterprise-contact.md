@@ -6,6 +6,14 @@ metadata:
   description: "How to get in touch with Birdeye Data for technical support, account access, packages, payment, and invoicing"
   robots: "index"
 icon: "headset"
+sidebarTitle: "Contact"
+keywords:
+  - "contact"
+  - "technical support"
+  - "account access"
+  - "enterprise"
+  - "invoicing"
+  - "sales"
 ---
 
 For our valued enterprise clients, we're here to provide dedicated support and assistance. If you have any inquiries, require personalized solutions, or wish to explore the full range of our Enterprise Premium APIs, please feel free to get in touch with us through the following channels:

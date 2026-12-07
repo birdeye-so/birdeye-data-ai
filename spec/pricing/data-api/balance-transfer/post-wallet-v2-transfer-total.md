@@ -1,21 +1,26 @@
 ---
 title: "Wallet - Transfer total"
-description: "Retrieve total transfer of the wallet."
+description: "Get a wallet's total transfer amounts in and out over a period. Use it for quick summaries without paging through every transfer."
 hidden: false
 metadata:
-  title: Birdeye Data API | Wallet - Transfer total
-  description: Retrieve total transfer of the wallet.
+  title: "Birdeye Data API | Wallet - Transfer total"
+  description: "Retrieve total transfer of the wallet."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json POST /wallet/v2/transfer/total"
+keywords:
+  - "wallet transfer total"
+  - "total transferred"
+  - "wallet inflows outflows"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Cheap transfer-count summary for one Solana wallet.</strong></p>
@@ -80,6 +85,7 @@ openapi: "openapi/data/openapi_docs.json POST /wallet/v2/transfer/total"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

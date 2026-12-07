@@ -1,9 +1,11 @@
 ---
-title: 2026.06.16 - Add Global Fees Paid For Token APIs
-description: Added release note.
+title: "2026.06.16 - Global Fees Paid for Tokens"
+description: "Token Overview on Solana now returns global_fees_paid, with related fee updates across token discovery APIs."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "global fees paid for token apis"
 ---
-
-# 2026.06.16 - Add Global Fees Paid For Token APIs
 
 New fee-related updates across token discovery and overview APIs on Solana. These changes add all-time `global_fees_paid` data to existing token responses, and extend list endpoints with fee-based filtering and sorting.
 

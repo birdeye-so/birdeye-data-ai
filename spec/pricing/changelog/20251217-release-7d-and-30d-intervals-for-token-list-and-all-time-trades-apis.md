@@ -1,9 +1,11 @@
 ---
-title: 2025.12.17 - Release 7d and 30d intervals for token list and all time trades APIs
-description: Improved release note.
+title: "2025.12.17 - 7d and 30d Token List Intervals"
+description: "Token List and all-time transactions APIs add more intervals, including 7d and 30d."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "7d and 30d intervals for token list and all time trades apis"
 ---
-
-# 2025.12.17 - Release 7d and 30d intervals for token list and all time trades APIs
 
 Add more intervals to token list and all time transactions APIs
 

@@ -1,9 +1,11 @@
 ---
-title: 2026.01.21 - Release LFJ Token Mill support on Monad
-description: Added release note.
+title: "2026.01.21 - LFJ Token Mill on Monad"
+description: "Birdeye Data now supports LFJ Token Mill on Monad."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "lfj token mill support on monad"
 ---
-
-# 2026.01.21 - Release LFJ Token Mill support on Monad
 
 Now support for LFJ Token Mill on Monad
 

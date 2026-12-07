@@ -7,7 +7,7 @@
 | Subscribe message type | `SUBSCRIBE_TOKEN_STATS` |
 | Chains | Solana, Base, BSC, Ethereum, Robinhood, Mantle, Polygon, Arbitrum, Optimism, Avalanche, zkSync, HyperEVM, MegaETH, Fogo |
 | Lowest plan | Premium ([access by plan](https://data.birdeye.so/docs/guides/data-accessibility-by-packages)) |
-| Cost | 0.002 CU per byte received (CUPB) |
+| Cost | 0.003 CU per byte received (CUPB) |
 | x402 | not supported for WebSockets |
 | Official reference | [data.birdeye.so/docs/websockets/token-stats](https://data.birdeye.so/docs/websockets/token-stats) |
 
@@ -30,6 +30,8 @@ Replace `solana` in the URL with the chain you need. Send pings or reconnect wit
 
 ## Reference (from the official docs)
 
+## Subscribing to Real-Time token overview data (SUBSCRIBE_TOKEN_STATS)
+
 `SUBSCRIBE_TOKEN_STATS` provides real-time updates on token overview data. This subscription is ideal for monitoring live token metrics such as price, volume, trade activity, and supply changes. It serves as the real-time counterpart to the [GET /defi/token_overview](https://data.birdeye.so/docs/data-api/stats/get-defi-token-overview) endpoint.
 
 The instructions for each type of objects are described below.
@@ -38,13 +40,13 @@ The instructions for each type of objects are described below.
 
   `intervals` supported: "1m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "24h"
 
-## WebSocket URL:
+### WebSocket URL:
 
-```
+```text
 wss://public-api.birdeye.so/socket/solana?x-api-key=YOUR-API-KEY
 ```
 
-### Header
+#### Header
 
 | Key                      | Value                       |
 | ------------------------ | --------------------------- |
@@ -52,7 +54,7 @@ wss://public-api.birdeye.so/socket/solana?x-api-key=YOUR-API-KEY
 | `Sec-WebSocket-Origin`   | ws\://public-api.birdeye.so |
 | `Sec-WebSocket-Protocol` | echo-protocol               |
 
-### Message
+#### Message
 
 **Subscription**
 
@@ -74,6 +76,8 @@ wss://public-api.birdeye.so/socket/solana?x-api-key=YOUR-API-KEY
                 "volume_change": true,
                 "unique_wallet": true,
                 "unique_wallet_change":false,
+                "unique_buyer": true,
+                "unique_seller": true,
                  "intervals": ["1m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "24h"]
             },
             "fdv": true,
@@ -91,7 +95,7 @@ On Solana, a valid address is required (e.g., 9SeRj4LjgENeKQujfxRNkGbXYPM3X2vr9C
 
 A single connection supports querying multiple token addresses in one request, with a maximum of 100 addresses per call. (e.g., `"address": ["So11111111111111111111111111111111111111112" , "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" , "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv"`] )
 
-## Selecting holder data on Solana
+### Selecting holder data on Solana
 
 Set `data.select.holder_data` to `true` to include all supported holder metrics:
 
@@ -115,7 +119,7 @@ Supported tags are `sniper`, `bundler`, `insider`, and `dev`. Tag values are cas
 
 Holder data is available only on Solana. Omitting `holder_data` or setting it to `false` excludes all holder fields. Fields with a value of `0` are preserved, while fields unavailable from the upstream data are omitted. Invalid types, empty tag arrays, unsupported tags, missing `tags`, or extra properties return an `Invalid select` error.
 
-# Subscribing to Stats for Multiple Tokens
+## Subscribing to Stats for Multiple Tokens
 
 **SUBSCRIBE_TOKEN_STATS** replaces the existing tokens stats subscription for that connection and message type. If you want to add more tokens to your token stats subscription, you must send a new **SUBSCRIBE_TOKEN_STATS** message whose payload includes the full list of token addresses you want to receive token stats updates for— including both tokens you were already subscribed to and the new ones.
 
@@ -148,7 +152,7 @@ The previous **SUBSCRIBE_TOKEN_STATS** subscription is overwritten by the new on
 }
 ```
 
-### Output Example
+#### Output Example
 
 ```json
 {
@@ -163,6 +167,7 @@ The previous **SUBSCRIBE_TOKEN_STATS** subscription is overwritten by the new on
         "last_trade_unix_time": 1753094841,
         "circulating_supply": 3266503718.5056014,
         "total_supply": 6999203720.020869,
+        "holder": 10,
         "top10_holder_percentage": 90.7482538753404,
         "sniper_count": 3,
         "bundler_count": 115,
@@ -380,6 +385,18 @@ The previous **SUBSCRIBE_TOKEN_STATS** subscription is overwritten by the new on
 
 **Response Parameters:**
 
+#### Holder and Wallet Tag Metrics
+
+`holder` counts token accounts, not distinct wallet owners. When `data.select.holder_data` is enabled on Solana, `top10_holder_percentage` measures the token supply held by the top 10 holders after excluding pool accounts and Pump.fun Mayhem Mode accounts. The `{tag}_count` fields (`sniper`, `bundler`, `insider`, `dev`) count wallets tagged cumulatively since token creation, including wallets that no longer hold the token. The corresponding `{tag}_held_percentage` fields measure the token supply currently held by tagged wallets; wallets with no remaining balance do not contribute.
+
+| Tag | Definition |
+| :--- | :--- |
+| `dev` | The mint creator identified in the initialize-mint transaction. |
+| `Chef` | The dev wallet that sends its own token out via direct token transfer (not via swap). |
+| `sniper` | A wallet that bought within five slots of the token's first swap on Solana (`slot <= first_trade_slot + 5`). |
+| `bundler` | Coordinated buying: at least four buy transactions in one slot, or at least three distinct wallets buying across adjacent slots with a maximum slot gap of one. |
+| `insider` | A wallet that received the token directly from the Chef wallet by transfer, not by swap. |
+
 | **Key**                    | **Data Type** | **Details**                                             | **Example**                                 |
 | -------------------------- | ------------- | ------------------------------------------------------- | ------------------------------------------- |
 | `address`                  | string        | Address of the token                                    | C9GVVfB6P67FEMvhD1YHyCVPrGLGbpAHtXgnJrig4MKY |
@@ -391,6 +408,7 @@ The previous **SUBSCRIBE_TOKEN_STATS** subscription is overwritten by the new on
 | `last_trade_unix_time`     | integer       | Last trade time (Unix timestamp)                        | 1753094841                                  |
 | `circulating_supply`       | number        | Circulating supply of the token                         | 3,266,503,718.5056014                       |
 | `total_supply`             | number        | Total supply of the token                               | 6,999,203,720.020869                        |
+| `holder`                   | integer       | Number of token accounts holding the token; not distinct wallet owners | 10                           |
 | `top10_holder_percentage`  | number        | Percentage of token supply held by the top 10 holders; returned when holder data is selected | 90.7482538753404 |
 | `sniper_count`             | integer       | Number of holders tagged as snipers                     | 3                                           |
 | `bundler_count`            | integer       | Number of holders tagged as bundlers                    | 115                                         |
@@ -438,6 +456,6 @@ The previous **SUBSCRIBE_TOKEN_STATS** subscription is overwritten by the new on
 | `unique_wallet_8h`         | integer       | Number of unique wallets transacting in last 8 hours    | 7,487                                       |
 | `unique_wallet_24h`        | integer       | Number of unique wallets transacting in last 24 hours   | 14,036                                      |
 
-For each selected interval `<interval>`, Token Stats can emit the corresponding `volume_<interval>`, `trade_<interval>`, `buy_<interval>`, `sell_<interval>`, `price_history_<interval>`, `volume_history_<interval>`, `trade_history_<interval>`, change-percentage, and `unique_wallet_<interval>` fields according to the enabled `trade_data` selectors. This naming applies to the new `15m` and `6h` intervals as well.
+For each selected interval `<interval>`, Token Stats can emit the corresponding `volume_<interval>`, `trade_<interval>`, `buy_<interval>`, `sell_<interval>`, `price_history_<interval>`, `volume_history_<interval>`, `trade_history_<interval>`, change-percentage, and `unique_wallet_<interval>` fields according to the enabled `trade_data` selectors. When `trade_data.unique_buyer` is enabled, it also emits `unique_buyer_<interval>`, `unique_buyer_history_<interval>`, and `unique_buyer_<interval>_change_percent`. When `trade_data.unique_seller` is enabled, it emits the corresponding `unique_seller_*` fields. This naming applies to the `15m` and `6h` intervals as well.
 
 Source: [Token Stats](https://data.birdeye.so/docs/websockets/token-stats).

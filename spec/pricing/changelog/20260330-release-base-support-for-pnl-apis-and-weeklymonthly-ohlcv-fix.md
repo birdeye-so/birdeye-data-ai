@@ -1,9 +1,11 @@
 ---
-title: 2026.03.30 - Release Base support for PnL APIs and Weekly/Monthly OHLCV Fix
-description: Improved release note.
+title: "2026.03.30 - Base PnL APIs, OHLCV Fix"
+description: "PnL endpoints now support Base, and weekly and monthly OHLCV timestamp alignment is fixed."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "base support for pnl apis and weekly/monthly ohlcv fix"
 ---
-
-# 2026.03.30 - Release Base support for PnL APIs and Weekly/Monthly OHLCV Fix
 
 Expanded PnL endpoint support to Base chain and fixed timestamp alignment for weekly and monthly OHLCV intervals.
 

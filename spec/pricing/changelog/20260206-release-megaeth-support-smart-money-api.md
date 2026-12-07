@@ -1,9 +1,11 @@
 ---
-title: 2026.02.06 - Release MegaETH support & Smart Money API
-description: Added release note.
+title: "2026.02.06 - MegaETH & Smart Money API"
+description: "MegaETH APIs and WebSocket are now supported, along with a new Smart Money endpoint."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "megaeth support & smart money api"
 ---
-
-# 2026.02.06 - Release MegaETH support & Smart Money API
 
 Now support MegaETH APIs and WebSocket. New Smart Money endpoint!
 

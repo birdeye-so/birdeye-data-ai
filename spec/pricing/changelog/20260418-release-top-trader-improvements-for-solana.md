@@ -1,9 +1,11 @@
 ---
-title: 2026.04.17 - Release Top Trader Improvements for Solana
-description: Improved release note.
+title: "2026.04.17 - Solana Top Trader Updates"
+description: "The Token Top Traders API on Solana now uses a richer data source."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "top trader improvements for solana"
 ---
-
-# 2026.04.17 - Release Top Trader Improvements for Solana
 
 Enhanced the Token Top Traders API on Solana with richer data source, extended timeframe support, and new PnL-based sorting options.
 

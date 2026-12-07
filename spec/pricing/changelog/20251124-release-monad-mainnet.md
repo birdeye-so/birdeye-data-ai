@@ -1,9 +1,11 @@
 ---
-title: 2025.11.24 - Release Monad Mainnet Day-1 support
-description: None release note.
+title: "2025.11.24 - Monad Mainnet Day-1 Support"
+description: "Monad is now supported from the genesis block, with day-one mainnet coverage."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "monad mainnet day-1 support"
 ---
-
-# 2025.11.24 - Release Monad Mainnet Day-1 support
 
 Now support Monad from genesis block
 

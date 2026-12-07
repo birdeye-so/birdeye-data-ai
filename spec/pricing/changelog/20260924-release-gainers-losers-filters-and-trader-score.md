@@ -1,9 +1,11 @@
 ---
-title: 2026.09.24 - Gainers/Losers Trader Score
-description: Added trader-score ranking to the Trader - Gainers/Losers API.
+title: "2026.09.24 - Gainers/Losers Trader Score"
+description: "Gainers/Losers can rank traders by an overall trader score from 0 to 100, returned in a score field."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "gainers/losers trader score"
 ---
-
-# 2026.09.24 - Gainers/Losers Trader Score
 
 The **Trader - Gainers/Losers** API now supports ranking eligible traders by an overall trader score.
 

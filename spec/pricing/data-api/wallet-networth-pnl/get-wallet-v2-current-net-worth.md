@@ -15,6 +15,12 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /wallet/v2/current-net-worth"
+keywords:
+  - "wallet portfolio"
+  - "current net worth"
+  - "wallet holdings"
+  - "portfolio V2"
+sidebarTitle: "Wallet - Portfolio (V2)"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -25,6 +31,9 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/current-net-worth"
     <li><code>filter_value</code> can be used to hide small positions below a minimum USD threshold.</li>
     <li><code>flags</code> can include additional portfolio behaviors such as <code>include_low_liquidity</code>.</li>
     <li><code>sort_by</code> is currently value-oriented and <code>sort_type</code> supports ascending or descending order.</li>
+    <li>If <code>items</code> is missing, <code>null</code>, or has an invalid type, treat the holdings list as unavailable, not empty. Preserve valid <code>offset</code>, <code>limit</code>, and <code>total</code> fields, but leave whether another page is needed unknown.</li>
+    <li>When <code>offset</code> and <code>total</code> are usable and consistent with the returned row count, compare <code>offset + items.length</code> with <code>total</code> to determine whether a later reported page exists. If the values contradict each other, report the page decision as unknown.</li>
+    <li>A terminal reported page does not prove that earlier rows were observed or that the wallet's complete holdings were returned.</li>
   </ul>
 </Tab>
 
@@ -40,13 +49,13 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/current-net-worth"
 </Tab>
 
   <Tab title="Chain Supported">
-  <p><strong>Solana</strong></p>
+  <p><strong>Solana, Robinhood</strong></p>
 </Tab>
 </Tabs>
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>20 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -78,11 +87,12 @@ openapi: "openapi/data/openapi_docs.json GET /wallet/v2/current-net-worth"
 
 <Accordion title="Limitations ⚠️" icon="fa-exclamation-triangle">
   <ul>
-    <li>Solana only.</li>
+    <li>Robinhood portfolio values use an effective valuation price and do not include historical balance-change data.</li>
   </ul>
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -98,17 +108,18 @@ GET /wallet/v2/current-net-worth
     "Wallet, Networth & PnL"
   ],
   "summary": "Wallet - Portfolio (V2)",
-  "description": "Retrieve the portfolio and total asset value of a given wallet address.",
+  "description": "Retrieve the current portfolio on Solana or Robinhood. For Robinhood, unavailable item value and valuation_price are null; a missing spot price is null, while an available spot is preserved. Proven zero values remain zero. total_value is the numeric string sum of known adjusted values across the filtered wallet, not just the returned page; unavailable valuations contribute 0. Balance and decimals are retained. This is an accounting valuation, not an executable sale quote. Staking/LP classification is not included.",
   "parameters": [
     {
       "name": "x-chain",
-      "description": "Solana network only.",
+      "description": "Solana or Robinhood. Robinhood supports balance-change, current-net-worth, V1/V2 token balance and /defi/v3/token/holder. Other wallet history and transfer endpoints have separate chain support.",
       "in": "header",
       "required": false,
       "schema": {
         "type": "string",
         "enum": [
-          "solana"
+          "solana",
+          "robinhood"
         ],
         "default": "solana"
       }
@@ -230,6 +241,10 @@ GET /wallet/v2/current-net-worth
                     "type": "string",
                     "description": "Wallet address whose net worth was calculated."
                   },
+                  "wallet": {
+                    "type": "string",
+                    "description": "Wallet address in the Robinhood response."
+                  },
                   "currency": {
                     "type": "string",
                     "description": "Display currency used for valuation."
@@ -265,7 +280,7 @@ GET /wallet/v2/current-net-worth
                             "number",
                             "string"
                           ],
-                          "description": "Raw token balance before decimal scaling."
+                          "description": "Raw token balance before decimal scaling. Robinhood returns a decimal string to preserve UInt256 precision."
                         },
                         "uiAmount": {
                           "type": "number",
@@ -300,23 +315,40 @@ GET /wallet/v2/current-net-worth
                           "description": "Logo URL for the token when using snake_case fields."
                         },
                         "priceUsd": {
-                          "type": "number",
-                          "description": "Latest token price in USD."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Market price in USD. Robinhood V1 may return null when price enrichment is unavailable; an actual zero remains 0."
                         },
                         "price": {
-                          "type": "number",
-                          "description": "Latest token price in USD when the response uses `price`."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Latest spot price in USD. Robinhood returns null when the quote is unavailable; known zero remains 0."
+                        },
+                        "valuation_price": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Robinhood effective per-unit price used for portfolio valuation. value = amount × valuation_price (V1: valueUsd = uiAmount × valuation_price). It equals the market price when unadjusted and may be lower under a liquidity guard. It is position-dependent, not a market/sell quote. V1 may return null without price enrichment; actual zero price returns 0."
                         },
                         "valueUsd": {
-                          "type": "number",
-                          "description": "Current USD value of the token balance."
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Current USD portfolio value. On Robinhood V1, uiAmount × valuation_price; may be null when price enrichment is unavailable."
                         },
                         "value": {
                           "type": [
                             "number",
-                            "string"
+                            "string",
+                            "null"
                           ],
-                          "description": "Current USD value of the token balance when the response uses `value`."
+                          "description": "Current USD portfolio value when using `value`. Robinhood known values retain string encoding; unavailable valuation is null and contributes 0 to the numeric total."
                         },
                         "amount": {
                           "type": "number",
@@ -358,6 +390,51 @@ GET /wallet/v2/current-net-worth
             }
           },
           "examples": {
+            "Robinhood": {
+              "summary": "Illustrative two-token portfolio with one adjusted and one unadjusted holding",
+              "value": {
+                "success": true,
+                "data": {
+                  "wallet": "0x63C12667638f2Ae6fC6ae09B43D98Ec84a8586eA",
+                  "currency": "usd",
+                  "total_value": "2263",
+                  "current_timestamp": "2026-10-05T06:00:00Z",
+                  "items": [
+                    {
+                      "address": "0xb773ec2c326b7f98a5a83fc098825492f020a4c7",
+                      "decimals": 9,
+                      "balance": "10000000000",
+                      "amount": 10,
+                      "price": 500,
+                      "valuation_price": 200,
+                      "value": "2000",
+                      "network": "robinhood",
+                      "name": "Staked NET",
+                      "symbol": "SNET",
+                      "logo_uri": ""
+                    },
+                    {
+                      "address": "0x08E91b659a545Bfb52F1a5e588Bf6Dc2FA85DE7A",
+                      "decimals": 18,
+                      "balance": "1000000000000000000",
+                      "amount": 1,
+                      "price": 263,
+                      "valuation_price": 263,
+                      "value": "263",
+                      "network": "robinhood",
+                      "name": "McDonald's • Robinhood Token",
+                      "symbol": "MCD",
+                      "logo_uri": ""
+                    }
+                  ]
+                },
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0,
+                  "total": 2
+                }
+              }
+            },
             "Solana": {
               "value": {
                 "success": true,

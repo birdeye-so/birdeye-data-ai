@@ -1,9 +1,11 @@
 ---
-title: Deprecations & Field Removals
-description: Deprecated release note.
+title: "Deprecations & Field Removals"
+description: "Token List V2 is officially deprecated, along with several field removals."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "deprecations & field removals"
 ---
-
-# Deprecations & Field Removals
 
 **Token List V2** officially deprecated 🔧 **`Updated`**
 

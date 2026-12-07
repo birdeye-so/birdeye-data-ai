@@ -10,7 +10,7 @@ Provides multiple tokens' liquidity value based on USD, native tokens, and other
 | API | Data API |
 | Lowest plan | Premium |
 | Chains | Base |
-| Compute units | ceil(15 * count^0.8) (batch) |
+| Compute units | ceil(15 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity-multiple](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity-multiple) |

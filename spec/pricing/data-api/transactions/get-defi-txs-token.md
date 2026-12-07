@@ -1,21 +1,26 @@
 ---
 title: "Trades - Token"
-description: "Retrieve a list of trades of a specified token."
+description: "List a token's trades, including swaps, with price, amount, and wallet. Use it to analyze trading activity for one token."
 hidden: false
 metadata:
-  title: Birdeye Data API | Trades - Token
-  description: Retrieve a list of trades of a specified token.
+  title: "Birdeye Data API | Trades - Token"
+  description: "Retrieve a list of trades of a specified token."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/txs/token"
+keywords:
+  - "token trades"
+  - "token swaps"
+  - "trade history by token"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Legacy trade list for one token.</strong></p>
@@ -79,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/txs/token"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 
@@ -634,6 +640,14 @@ GET /defi/txs/token
                           "type": "string",
                           "description": "Transaction signature or hash."
                         },
+                        "txIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Transaction index within the block.",
+                          "example": 32
+                        },
                         "source": {
                           "type": "string",
                           "description": "DEX, AMM, or protocol source of the trade."
@@ -729,6 +743,7 @@ GET /defi/txs/token
                       "basePrice": 184.35493814782487,
                       "quotePrice": 0.00008920248678973954,
                       "txHash": "NLiBctRYuhibKZCJPkPxGhDKi9pCo2fx818H1UBJ82gD5DKddvufzf5DAPVKkLgejQ4EezcgE72FUrf327VQGaV",
+                      "txIndex": 32,
                       "source": "pump_amm",
                       "blockUnixTime": 1754883867,
                       "txType": "swap",

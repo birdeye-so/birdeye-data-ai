@@ -10,7 +10,7 @@ Retrieve price and volume updates of a specified token.
 | API | Data API |
 | Lowest plan | Standard |
 | Chains | All chains |
-| Compute units | 5 CU (fixed) |
+| Compute units | 7 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price-volume-single](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price-volume-single) |

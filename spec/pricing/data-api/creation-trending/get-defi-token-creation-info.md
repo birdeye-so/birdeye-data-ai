@@ -1,21 +1,28 @@
 ---
 title: "Token - Creation Token Info"
-description: "Retrieve the creation transaction information of a specified token"
+description: "Retrieve the creation transaction information of a specified token."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Creation Token Info
-  description: Retrieve the creation transaction information of a specified token
+  title: "Birdeye Data API | Token - Creation Token Info"
+  description: "Retrieve the creation transaction information of a specified token"
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/token_creation_info"
+keywords:
+  - "token creation info"
+  - "creator"
+  - "deployer"
+  - "creation time"
+  - "launch details"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Creation transaction context for one token.</strong></p>
@@ -47,7 +54,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/token_creation_info"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>30 CU</code> per request.</li>
+    <li>This endpoint consumes <code>35 CU</code> per request.</li>
   </ul>
 </Accordion>
 

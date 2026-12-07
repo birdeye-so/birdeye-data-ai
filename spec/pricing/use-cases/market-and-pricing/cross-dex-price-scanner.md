@@ -1,6 +1,11 @@
 ---
 title: "Cross-DEX Price Scanner"
 description: "List every pool a token trades on, normalize prices to USD, anchor against a consolidated mark, and confirm spreads before you trust them"
+keywords:
+  - "cross-DEX price"
+  - "arbitrage"
+  - "price scanner"
+  - "pool prices"
 ---
 
 The same token rarely trades at the same price on every pool. A meme coin might sit on three or four pools across different DEXs at once, each with its own depth and its own buyers, and the price on a thin pool can drift well away from where the token actually trades in size. A cross-DEX price scanner catches that drift before you act on it.

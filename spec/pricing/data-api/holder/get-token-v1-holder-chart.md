@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json GET /token/v1/holder/chart"
+keywords:
+  - "holder chart"
+  - "holder count history"
+  - "holder growth"
 ---
 <br />
 
@@ -48,9 +52,10 @@ openapi: "openapi/data/openapi_docs.json GET /token/v1/holder/chart"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>25 CU</code> per request.</li>
+    <li>This endpoint consumes <code>30 CU</code> per request.</li>
   </ul>
 </Accordion>
+
 
 ## Resolved API contract
 

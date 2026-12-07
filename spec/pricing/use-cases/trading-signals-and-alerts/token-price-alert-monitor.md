@@ -1,6 +1,11 @@
 ---
 title: "Token Price Alert Monitor"
 description: "Poll a watchlist cheaply, check absolute and percent thresholds, and confirm every move on a closed candle before it fires"
+keywords:
+  - "price alerts"
+  - "token price monitor"
+  - "watchlist"
+  - "threshold alerts"
 ---
 
 A token price alert monitor watches a list of tokens and fires when one crosses a level you care about, so you find out about a move while you can still act on it. The hard part is not reading a price. It is doing it cheaply across a whole watchlist, and firing on a real move rather than a momentary wick that reverts a second later.

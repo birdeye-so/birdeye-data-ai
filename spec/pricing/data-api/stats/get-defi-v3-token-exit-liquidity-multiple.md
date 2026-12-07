@@ -1,24 +1,27 @@
 ---
 title: "Token - Liquidity (Multiple)"
-description: "Provides multiple tokens' liquidity value based on USD, native tokens, and other high-liquidity assets to confirm on-chain pools have real liquidity prior to user trades. Maximum 50 addresses."
+description: "Check the liquidity of up to 50 tokens at once, in USD, native tokens, and other high-liquidity assets, to confirm pools have real liquidity before trading."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - Liquidity (Multiple)
-  description: >-
-    Provides multiple tokens' liquidity value based on USD, native tokens, and
-    other high-liquidity assets to confirm on-chain pools have real liquidity
-    prior to user trades. Maximum 50 addresses.
+  title: "Birdeye Data API | Token - Liquidity (Multiple)"
+  description: "Provides multiple tokens' liquidity value based on USD, native tokens, and other high-liquidity assets to confirm on-chain pools have real liquidity prior to user trades. Maximum 50 addresses."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/exit-liquidity/multiple"
+keywords:
+  - "batch liquidity"
+  - "multiple tokens"
+  - "exit liquidity"
+  - "liquidity check"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Batch exit-liquidity estimate for Base tokens.</strong></p>
@@ -45,7 +48,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/exit-liquidity/multi
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(15 * token_count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(15 * token_count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -81,6 +84,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/exit-liquidity/multi
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

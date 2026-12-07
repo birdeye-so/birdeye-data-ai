@@ -1,9 +1,11 @@
 ---
-title: 2025.12.12 - Release transfer APIs on Solana
-description: Added release note.
+title: "2025.12.12 - Release transfer APIs on Solana"
+description: "Transfer APIs are now available for Solana."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "transfer apis on solana"
 ---
-
-# 2025.12.12 - Release transfer APIs on Solana
 
 Transfer APIs are now available for Solana
 

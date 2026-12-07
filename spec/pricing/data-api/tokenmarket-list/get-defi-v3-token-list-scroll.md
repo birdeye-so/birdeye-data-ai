@@ -1,25 +1,27 @@
 ---
 title: "Token - List (V3) Scroll"
-description: "Retrieve up to 5,000 tokens per batch. For the first request, apply any filter parameters except scroll_id. For subsequent requests, provide only the scroll_id parameter using the next_scroll_id value returned previously. Limited to 1 scroll_id per account per 30 seconds."
+description: "Pull up to 5,000 tokens per batch with scroll pagination. Send filters on the first call, then only scroll_id. Limit: 1 scroll_id per account per 30 seconds."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - List (V3) Scroll
-  description: >-
-    Retrieve up to 5,000 tokens per batch. For the first request, apply any
-    filter parameters except scroll_id. For subsequent requests, provide only
-    the scroll_id parameter using the next_scroll_id value returned previously.
-    Limited to 1 scroll_id per account per 30 seconds.
+  title: "Birdeye Data API | Token - List (V3) Scroll"
+  description: "Retrieve up to 5,000 tokens per batch. For the first request, apply any filter parameters except scroll_id. For subsequent requests, provide only the scroll_id parameter using the next_scroll_id value returned previously. Limited to 1 scroll_id per account per 30 seconds."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list/scroll"
+keywords:
+  - "token list scroll"
+  - "bulk token export"
+  - "scroll pagination"
+  - "5000 tokens"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>High-volume token crawl with scroll sessions.</strong></p>
@@ -29,11 +31,14 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list/scroll"
     <li>Initial request: send your filters without <code>scroll_id</code>.</li>
     <li>Subsequent requests: send only the returned <code>scroll_id</code> and continue the same crawl session.</li>
     <li>Each account is limited by active scroll-session rules; an active scroll expires after about 30 seconds of inactivity, and an empty <code>items</code> page ends the session.</li>
+    <li>On Solana, each token item includes 24-hour unique buyer and seller counts and their change percentages when available.</li>
+    <li>On non-Solana chains, <code>platform_name</code> is populated from the indexed token source when available.</li>
   </ul>
 </Tab>
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -77,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v3/token/list/scroll"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

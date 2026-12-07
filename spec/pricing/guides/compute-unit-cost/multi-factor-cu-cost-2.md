@@ -2,6 +2,12 @@
 title: "Multi Factor Compute Unit Cost"
 metadata:
   robots: "index"
+description: "How endpoints that combine several parameters calculate CU cost, with examples so you can estimate usage before you scale."
+sidebarTitle: "Multi-factor CU Cost"
+keywords:
+  - "multi-factor CU cost"
+  - "compute unit calculation"
+  - "endpoint cost"
 ---
 
 This CU pricing model applies to the following endpoints:
@@ -12,24 +18,25 @@ This CU pricing model applies to the following endpoints:
 | Liquidity OHLC - Token | `/defi/v3/liquidity/ohlc/token` |
 | Liquidity History - Token | `/defi/v3/liquidity/history/token` |
 
-<br />The CU (compute unit) cost is calculated dynamically based on three request parameters:
+<br />The CU (compute unit) cost is calculated dynamically from three factors:
 
 - **Resolution** – the requested candle interval.
 - **Depth** – the number of candles requested (`limit`).
-- **Lookback** – the historical time range implied by the request.
+- **Lookback** – the time between the request and the oldest returned candle.
 
-The calculation is performed **from the request parameters**, **not** from the actual number of records returned.
+Depth uses the requested `limit`, not the number of records returned. Lookback uses the oldest returned candle timestamp; if none is available, it falls back to the requested anchor time, then the request time.
 
 **💡 CU Formula**
 
 ```text
-CU = Base CU (Resolution) × Depth Multiplier × Lookback Multiplier × Limit
+CU = ceil(Base CU (Resolution) × Depth Multiplier × Lookback Multiplier)
 ```
 
 where:
 
 ```text
-lookback_days ≈ limit × resolution_in_days
+lookback_days = max(0, (request_time - reference_time) / 86400)
+reference_time = oldest returned candle time, or requested anchor time if no candle time is available
 ```
 
 ### 1. Resolution Base CU
@@ -38,7 +45,7 @@ lookback_days ≈ limit × resolution_in_days
 | :-- | :-- | --: |
 | \< 1H | High resolution | 20 |
 | \< 1D | Intraday | 50 |
-| ≥ 1D | Daily\+ | 2000 |
+| ≥ 1D | Daily\+ | 200 |
 
 ### 2. Depth Multiplier
 
@@ -57,6 +64,8 @@ lookback_days ≈ limit × resolution_in_days
 | \> 100 days | Deep Historical / Archive | ×3 |
 
 ℹ️ **Examples**
+
+The examples assume the oldest returned candle is at the stated lookback.
 
 ### Example 1 — Realtime (no lookback multiplier)
 

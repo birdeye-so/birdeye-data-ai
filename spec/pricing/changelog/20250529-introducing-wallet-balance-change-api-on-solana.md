@@ -1,9 +1,11 @@
 ---
-title: 2025.05.25 - Introducing Wallet Balance Change API on Solana
-description: Added release note.
+title: "2025.05.25 - Wallet Balance Change API"
+description: "A new API tracks SOL and SPL token balance history for a Solana wallet."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "wallet balance change api on solana"
 ---
-
-# 2025.05.25 - Introducing Wallet Balance Change API on Solana
 
 ### 🟢 New
 

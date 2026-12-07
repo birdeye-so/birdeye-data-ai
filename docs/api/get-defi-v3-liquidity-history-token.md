@@ -10,7 +10,7 @@ A historical liquidity time-series API for Solana tokens, returning snapshot liq
 | API | Data API |
 | Lowest plan | Lite |
 | Chains | Solana |
-| Compute units | 1m base 20 CU, 4h base 50 CU, 1D base 200 CU; depth multiplier: <=100 x1, <=300 x2, <=500 x3; lookback multiplier: <1 day x1, 1-100 days x1.5, >100 days x3; formula: ceil(base * depth * lookback) (dynamic-by-resolution) |
+| Compute units | dynamic-by-resolution (dynamic-by-resolution) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token liquidity-history` |
 | Official reference | [data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-token](https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-token) |

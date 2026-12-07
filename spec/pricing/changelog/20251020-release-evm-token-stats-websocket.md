@@ -1,9 +1,11 @@
 ---
-title: 2025.10.20 - Release SUBSCRIBE_TOKEN_STATS WebSocket for EVM chains
-description: Added release note.
+title: "2025.10.20 - Token Stats WebSocket on EVM"
+description: "The SUBSCRIBE_TOKEN_STATS WebSocket now streams on 8 new EVM chains beyond Solana."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "subscribe_token_stats websocket for evm chains"
 ---
-
-# 2025.10.20 - Release SUBSCRIBE_TOKEN_STATS WebSocket for EVM chains
 
 ## New Features
 

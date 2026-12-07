@@ -1,9 +1,16 @@
 ---
 title: "Blockchain - Account Detail"
-description: "Returns account details for a Solana address.\n"
+description: "Get account details for a Solana address straight from the chain, such as balance and owner program. Use it to inspect any account.\n"
 hidden: false
 openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/account/detail"
+sidebarTitle: "Account Detail"
+keywords:
+  - "account detail"
+  - "Solana account"
+  - "onchain account"
+  - "owner program"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <ul>
@@ -63,6 +70,7 @@ openapi: "openapi/blockchain/openapi_blockchain_docs.json GET /blockchain/v1/acc
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

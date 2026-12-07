@@ -17,6 +17,10 @@ metadata:
     - dex
   robots: index
 openapi: "openapi/data/openapi_docs.json POST /defi/v3/all-time/trades/multiple"
+keywords:
+  - "all-time trades"
+  - "multiple tokens"
+  - "batch trade totals"
 ---
 <Tabs>
   <Tab title="Usage Note">
@@ -30,6 +34,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/all-time/trades/multiple"
 
   <Tab title="Accessibility">
   <ul>
+    <li>Premium</li>
     <li>Business</li>
     <li>Enterprise</li>
   </ul>
@@ -42,7 +47,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/all-time/trades/multiple"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>Batch CU is calculated as <code>ceil(10 * count^0.8)</code>.</li>
+    <li>Batch CU is calculated as <code>ceil(10 * count^0.5)</code>.</li>
   </ul>
 </Accordion>
 
@@ -71,6 +76,7 @@ openapi: "openapi/data/openapi_docs.json POST /defi/v3/all-time/trades/multiple"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

@@ -1,21 +1,27 @@
 ---
 title: "Token - New listing"
-description: "Retrieve a list of newly listed tokens."
+description: "List newly listed tokens on a chain, most recent first. Use it to power new-token feeds and launch alerts."
 hidden: false
 metadata:
-  title: Birdeye Data API | Token - New listing
-  description: Retrieve a list of newly listed tokens.
+  title: "Birdeye Data API | Token - New listing"
+  description: "Retrieve a list of newly listed tokens."
   keywords:
-    - blockchain
-    - data
-    - crypto
-    - trading
-    - birdeye
-    - defi
-    - dex
-  robots: index
+    - "blockchain"
+    - "data"
+    - "crypto"
+    - "trading"
+    - "birdeye"
+    - "defi"
+    - "dex"
+  robots: "index"
 openapi: "openapi/data/openapi_docs.json GET /defi/v2/tokens/new_listing"
+keywords:
+  - "new token listings"
+  - "newly listed tokens"
+  - "new tokens"
+  - "launch feed"
 ---
+
 <Tabs>
   <Tab title="Usage Note">
   <p><strong>Recently listed token discovery.</strong></p>
@@ -45,7 +51,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v2/tokens/new_listing"
 
 <Accordion title="Compute Unit ⚙️" icon="fa-gauge-high">
   <ul>
-    <li>This endpoint consumes <code>20 CU</code> per request.</li>
+    <li>This endpoint consumes <code>25 CU</code> per request.</li>
   </ul>
 </Accordion>
 
@@ -76,6 +82,7 @@ openapi: "openapi/data/openapi_docs.json GET /defi/v2/tokens/new_listing"
 </Accordion>
 
 <br />
+
 
 ## Resolved API contract
 

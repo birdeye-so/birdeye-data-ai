@@ -1,9 +1,11 @@
 ---
-title: 2025.10.15 - Release Txs filtered by volume
-description: Added release note.
+title: "2025.10.15 - Release Txs filtered by volume"
+description: "A new endpoint returns Solana token trades filtered by volume."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "txs filtered by volume"
 ---
-
-# 2025.10.15 - Release Txs filtered by volume
 
 Introducing a new endpoint to retrieve token trades filtered by volume on Solana.
 

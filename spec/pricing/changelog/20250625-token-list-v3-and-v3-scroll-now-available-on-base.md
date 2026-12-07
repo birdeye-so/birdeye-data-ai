@@ -1,9 +1,11 @@
 ---
-title: 2025.06.25 Token List V3 and V3 Scroll now available on Base
-description: Added release note.
+title: "2025.06.25 - Token List V3 on Base"
+description: "Token List V3 and Token List V3 Scroll are now available on Base."
+keywords:
+  - "changelog"
+  - "release notes"
+  - "token list v3 and v3 scroll now available on base"
 ---
-
-# 2025.06.25 Token List V3 and V3 Scroll now available on Base
 
 **Token List V3** and **Token List V3 Scroll** are now available on the **Base**
 

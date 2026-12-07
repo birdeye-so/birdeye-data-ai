@@ -9,7 +9,7 @@ Retrieve top holders on Solana or Robinhood. Solana defaults to one result per t
 | Route | `GET /defi/v3/token/holder` |
 | API | Data API |
 | Lowest plan | Standard |
-| Chains | Solana |
+| Chains | Solana, Robinhood |
 | Compute units | 30 CU (fixed) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | `birdeye-cli token holders` |
@@ -102,7 +102,7 @@ Arrays are cut to two items.
 
 ## Limitations
 
-- Solana only.
+- Robinhood returns wallet-owner holdings without Solana token-account or scaled-UI enrichment.
 - Pagination supports offset up to 10,000 and limit up to 100.
 - This endpoint returns holder balances, not trade history, PnL, or wallet labels.
 - `get_holder_infos` is only available when `mode=wallet`.

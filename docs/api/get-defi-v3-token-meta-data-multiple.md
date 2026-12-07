@@ -10,7 +10,7 @@ Retrieve metadata of multiple tokens. Maximum 50 addresses.
 | API | Data API |
 | Lowest plan | Premium |
 | Chains | All chains |
-| Compute units | ceil(3 * count^0.8) (batch) |
+| Compute units | ceil(3 * count^0.5) (batch) |
 | MCP tool | yes, on `https://mcp.birdeye.so/mcp` |
 | CLI | not wrapped; use REST or MCP |
 | Official reference | [data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-multiple](https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-multiple) |

@@ -1,6 +1,11 @@
 ---
 title: "Solana Portfolio Tracker"
 description: "Load holdings, net worth history, and PnL in one parallel batch, then lazy-load price sparklines without starving your rate limit"
+keywords:
+  - "Solana portfolio tracker"
+  - "holdings"
+  - "net worth history"
+  - "wallet PnL"
 ---
 
 A portfolio tracker is the feature users open first and refresh most, and it is also where most wallet apps quietly fall apart. They index transactions themselves, reconcile token accounts by hand, recompute cost basis on every load, and then discover none of it survives contact with a wallet holding 200 tokens.
