@@ -104,4 +104,6 @@ await writeFile(
     2,
   ) + "\n",
 );
-console.log("Saved full responses to ../../apps/landing/public/demo-snapshots.json");
+console.log(
+  "Saved full responses to ../../apps/landing/public/demo-snapshots.json",
+);

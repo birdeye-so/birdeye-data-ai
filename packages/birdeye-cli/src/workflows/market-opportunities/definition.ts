@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Scan trending tokens and prioritize a small research shortlist by observed 24h USD volume.",
   produces:
     "Deduplicated candidates with liquidity and security checks; full depth adds labeled money flow and holder groups. No trades are executed.",
-  source: "docs/workflows/workflow-market-opportunities.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a, add } = context;

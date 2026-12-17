@@ -70,7 +70,9 @@ function directory(id, path, skip = new Set()) {
 add("cli/README.md", "packages/birdeye-cli/README.md");
 add("cli/docs/installation.md", "docs/installation.md");
 add("cli/docs/usage.md", "docs/usage.md");
-directory("cli/docs/workflows", "docs/workflows");
+add("cli/docs/browser-demo.md", "docs/browser-demo.md");
+add("cli/docs/internal-api.md", "docs/internal-api.md");
+add("cli/docs/skill-support.md", "docs/skill-support.md");
 directory("cli/skills", "packages/birdeye-skills/skills", skillCopies);
 writeFileSync(
   join(target, "manifest.json"),

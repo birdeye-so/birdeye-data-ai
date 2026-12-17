@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Discover tokens by activity, liquidity or market size, optionally within a launch platform.",
   produces:
     "A ranked token page. By default it ranks the V3 token list by 24h volume. For Birdeye's trending order (as on birdeye.so) add `--list-source trending --sort-by rank`; sorting options follow the selected API.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-trending-list/references/details.md",
   limitations: [
     "This skill remains Solana-only even though the underlying raw Token List V3 operation supports other chains.",
     "The default scan is one page of up to 50 tokens; per-step overrides remain bounded by the selected endpoint. Intervals are 1h, 4h or 24h. This ranking is not a market-wide scan or a risk screen.",

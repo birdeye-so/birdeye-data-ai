@@ -83,7 +83,7 @@ export const catalog = {
   },
   "market.trending": {
     path: "/defi/token_trending",
-    cost: 25,
+    cost: 30,
     schema: z
       .object({
         limit: positive(50, 20),
@@ -134,7 +134,7 @@ export const catalog = {
   },
   "portfolio.holdings": {
     path: "/wallet/v2/current-net-worth",
-    cost: 20,
+    cost: 30,
     schema: z
       .object({
         wallet: address,

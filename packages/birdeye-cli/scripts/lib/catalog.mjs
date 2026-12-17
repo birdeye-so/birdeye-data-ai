@@ -5,6 +5,7 @@ import {
   apps,
   root,
   skillPackages,
+  skillsRoot,
   sourcePath,
   syncSkillPackages,
 } from "./skill-packages.mjs";
@@ -22,6 +23,7 @@ const configSchema = z
     ),
   })
   .strict();
+
 export async function sourceFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nested = await Promise.all(
@@ -33,6 +35,20 @@ export async function sourceFiles(directory) {
   );
   return nested.flat().filter((file) => /\.(md|ts|json)$/.test(file));
 }
+
+async function skillReferenceFiles(skillId) {
+  const dir = resolve(skillsRoot, skillId, "references");
+  try {
+    const entries = await readdir(dir, { withFileTypes: true });
+    return entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+      .map((entry) => `skills/${skillId}/references/${entry.name}`)
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
 export async function createResourceCatalog() {
   const config = configSchema.parse(
     JSON.parse(await readFile(resolve(root, "catalog/resources.json"), "utf8")),
@@ -56,7 +72,14 @@ export async function createResourceCatalog() {
         throw new Error(`Unknown category: ${skill.category}`);
       return { ...skill, source: packaged.source };
     });
-  const files = [...skills.map((item) => item.source), ...config.documents];
+  const refFiles = (
+    await Promise.all(skills.map((item) => skillReferenceFiles(item.id)))
+  ).flat();
+  const files = [
+    ...skills.map((item) => item.source),
+    ...refFiles,
+    ...config.documents,
+  ];
   const documents = Object.fromEntries(
     await Promise.all(
       files.map(async (file) => [

@@ -17,7 +17,7 @@ export default defineWorkflow({
     "Explain token due-diligence risk through security, holders, activity, liquidity and smart-money evidence.",
   produces:
     "Five scored pillars, coverage, drawdown gate and an auditable risk rating. Standard uses two calls; advanced uses seven. Saved evidence can be re-scored locally at zero CU.",
-  source: "skills/token-duediligence/references/scoring.md",
+  source: "skills/skill-token-dd-score/references/details.md",
   limitations: [
     "Standard uses overview/security only; advanced adds holder, flow and liquidity evidence. Scores from different modes or coverage are not comparable.",
     "Advanced distribution covers 10–50 top wallets, holders one page of up to 100, and liquidity 1–100 candles. Labeled cohorts can overlap; these samples are not the full holder population.",

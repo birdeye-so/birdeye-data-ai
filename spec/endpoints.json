@@ -238,7 +238,7 @@
     "cli": [
       {
         "operation": "market.trending",
-        "cu": 25
+        "cu": 30
       }
     ],
     "page": "docs/api/get-defi-token-trending.md"
@@ -907,7 +907,7 @@
     "cli": [
       {
         "operation": "token.search",
-        "cu": 3
+        "cu": 25
       }
     ],
     "page": "docs/api/get-defi-v3-search.md"
@@ -1063,7 +1063,7 @@
     "cli": [
       {
         "operation": "market.pair-overview",
-        "cu": 15
+        "cu": 18
       }
     ],
     "page": "docs/api/get-defi-v3-pair-overview-single.md"
@@ -1312,7 +1312,7 @@
     "cli": [
       {
         "operation": "market.new-listings",
-        "cu": 20
+        "cu": 25
       }
     ],
     "page": "docs/api/get-defi-v2-tokens-new-listing.md"
@@ -1538,7 +1538,7 @@
     "cli": [
       {
         "operation": "portfolio.trades",
-        "cu": 10
+        "cu": 12
       }
     ],
     "page": "docs/api/get-trader-txs-seek-by-time.md"
@@ -1638,7 +1638,7 @@
     "cli": [
       {
         "operation": "market.trader-ranking",
-        "cu": 25
+        "cu": 30
       }
     ],
     "page": "docs/api/get-trader-gainers-losers.md"
@@ -1720,7 +1720,7 @@
     "cli": [
       {
         "operation": "portfolio.holdings",
-        "cu": 20
+        "cu": 30
       }
     ],
     "page": "docs/api/get-wallet-v2-current-net-worth.md"
@@ -1856,7 +1856,7 @@
     "cli": [
       {
         "operation": "portfolio.pnl-summary",
-        "cu": 20
+        "cu": 30
       }
     ],
     "page": "docs/api/get-wallet-v2-pnl-summary.md"

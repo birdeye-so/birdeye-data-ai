@@ -25,8 +25,8 @@
   "documents": [
     "docs/installation.md",
     "docs/usage.md",
-    "docs/workflows/price-surge.md",
-    "docs/workflows/internal-api.md",
-    "docs/workflows/skill-support.md"
+    "docs/browser-demo.md",
+    "docs/internal-api.md",
+    "docs/skill-support.md"
   ]
 }

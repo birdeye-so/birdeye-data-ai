@@ -36,11 +36,14 @@ export async function sourceFingerprint() {
     resolve(root, "package.json"),
     ...(await sourceFiles(resolve(root, "catalog"))),
     ...(await sourceFiles(resolve(root, "src"))),
+    ...(await sourceFiles(resolve(root, "scripts/lib"))),
     ...(await sourceFiles(skillsRoot)),
     ...(await sourceFiles(resolve(repo, "packages/birdeye-skills/content"))),
-    ...(await sourceFiles(resolve(repo, "docs/workflows"))),
     resolve(repo, "docs/installation.md"),
     resolve(repo, "docs/usage.md"),
+    resolve(repo, "docs/browser-demo.md"),
+    resolve(repo, "docs/internal-api.md"),
+    resolve(repo, "docs/skill-support.md"),
   ];
   const hash = createHash("sha256");
   for (const file of files.sort()) {

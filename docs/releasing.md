@@ -12,7 +12,7 @@ Use [Semantic Versioning](https://semver.org/). Before 1.0, increment the minor 
 
 1. Verify redistribution rights for bundled public content, scan the full Git history for private content, and enable private vulnerability reporting.
 2. Move relevant Unreleased entries into `## [X.Y.Z] - YYYY-MM-DD` using the actual release date. Leave `## [Unreleased]` for future work. Include upgrade/migration notes, known limitations and breaking changes.
-3. Run `npm version X.Y.Z --no-git-tag-version` to update `package.json` and `package-lock.json`. Update the literal version in `src/index.ts` and installation filenames in the English and Vietnamese guides. `check:changelog` verifies manifest/lock/CLI version agreement.
+3. Run `npm version X.Y.Z --no-git-tag-version` in `packages/birdeye-cli/` to update `package.json` and `package-lock.json`. Update the literal version in `src/index.ts` and installation filenames in `docs/installation.md`. `check:changelog` verifies manifest/lock/CLI version agreement.
 4. Run the commands below. The release check requires a dated changelog section matching the package version, an empty Unreleased section and a LICENSE.
 
 ```bash

@@ -13,7 +13,7 @@ export default defineWorkflow({
     "Review security and ownership observations that need attention before continuing token research.",
   produces:
     "A point-in-time risk checklist; full depth adds labeled positions and trading timelines. This is not a continuous alert service.",
-  source: "docs/workflows/workflow-risk-warning.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a, add, notes } = context;

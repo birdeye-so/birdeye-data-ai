@@ -73,7 +73,7 @@ const pnlWarning =
 export const extendedCatalog = {
   "token.search": {
     path: "/defi/v3/search",
-    cost: 3,
+    cost: 25,
     paginated: true,
     description:
       "Find token candidates by name/symbol; confirm the contract before research",
@@ -115,7 +115,7 @@ export const extendedCatalog = {
   },
   "market.pair-overview": {
     path: "/defi/v3/pair/overview/single",
-    cost: 15,
+    cost: 18,
     description:
       "Pair-level price, liquidity and activity; requires a pair address",
     schema: z.object({ address, ui_amount_mode: uiMode }).strict(),
@@ -317,7 +317,7 @@ export const extendedCatalog = {
   },
   "market.new-listings": {
     path: "/defi/v2/tokens/new_listing",
-    cost: 20,
+    cost: 25,
     paginated: true,
     description:
       "New listings, not necessarily new mints; paginate explicitly with time_to",
@@ -412,7 +412,7 @@ export const extendedCatalog = {
   },
   "portfolio.pnl-summary": {
     path: "/wallet/v2/pnl/summary",
-    cost: 20,
+    cost: 30,
     description:
       "Wallet realized/unrealized PnL with explicit accounting and duration",
     schema: z.object(pnlFields).strict(),
@@ -442,7 +442,7 @@ export const extendedCatalog = {
   },
   "portfolio.trades": {
     path: "/trader/txs/seek_by_time",
-    cost: 10,
+    cost: 12,
     paginated: true,
     description:
       "One page of wallet trades before or after one time cursor; not transfer history",
@@ -465,7 +465,7 @@ export const extendedCatalog = {
   },
   "market.trader-ranking": {
     path: "/trader/gainers-losers",
-    cost: 25,
+    cost: 30,
     paginated: true,
     description:
       "Discover wallets by realized PnL or provider trader score, not wealth",

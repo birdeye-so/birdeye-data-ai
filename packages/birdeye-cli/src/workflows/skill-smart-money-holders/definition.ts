@@ -7,6 +7,7 @@ import {
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-smart-money-holders",
+  source: "skills/skill-smart-money-holders/references/details.md",
   title: "Smart Money Holder Analysis",
   category: "wallet",
   purpose:

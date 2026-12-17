@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Understand a token before deciding whether to investigate further. Check its market activity, security observations and holder concentration together.",
   produces:
     "Price, liquidity, activity and holder evidence; full depth adds pools and labeled holder groups.",
-  source: "docs/workflows/workflow-token-research.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a, add } = context;

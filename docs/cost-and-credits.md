@@ -8,9 +8,9 @@ Each endpoint uses one of four CU models. The full per-endpoint table is in [spe
 
 | Model | Rule | Real example |
 | --- | --- | --- |
-| fixed | One constant value per request. | `GET /defi/price` = 3 CU. `GET /defi/token_overview` = 15 CU. |
-| batch | `ceil(base * n^multiplier)`. Multiplier is 0.8 for most APIs, 0.5 for Blockchain API endpoints. | `GET /defi/multi_price` for 10 tokens = `ceil(3 * 10^0.8)` = `ceil(18.93)` = 19 CU. Ten single `/defi/price` calls cost 30 CU. |
-| dynamic | Depends on how many items you request. | `GET /defi/v3/ohlcv`: up to 100 candles = 12 CU, 101-300 = 25, 301-1000 = 40, 1001-2000 = 75, 2001-5000 = 100. 500 candles = 40 CU. |
+| fixed | One constant value per request. | `GET /defi/price` = 3 CU. `GET /defi/token_overview` = 18 CU. |
+| batch | `ceil(base * n^multiplier)`. Multiplier is 0.5 across batch API groups. | `GET /defi/multi_price` for 10 tokens = `ceil(3 * 10^0.5)` = 10 CU. Ten single `/defi/price` calls cost 30 CU. |
+| dynamic | Depends on how many items you request. | `GET /defi/v3/ohlcv`: up to 100 candles = 25 CU, 101-300 = 30, 301-1000 = 40, 1001-2000 = 75, 2001-5000 = 100. 500 candles = 40 CU. |
 | dynamic-by-resolution | `ceil(base * depth * lookback)`, computed from request parameters, not from rows returned. | `GET /defi/v3/liquidity/ohlc/token`, 1m candles, 500 candles, under 1 day of lookback: base 20 x depth 3 x lookback 1 = 60 CU. |
 
 Details per model:
@@ -27,17 +27,17 @@ A basic check on one Solana token: price, overview, security and top holders.
 | Step | Endpoint | Official CU | CLI estimate | Lowest plan |
 | --- | --- | --: | --: | --- |
 | Price | `GET /defi/price` | 3 | 3 | Standard |
-| Overview | `GET /defi/token_overview` | 15 | 18 | Standard |
-| Security | `GET /defi/token_security` | 25 | 30 | Lite |
+| Overview | `GET /defi/token_overview` | 18 | 18 | Standard |
+| Security | `GET /defi/token_security` | 30 | 30 | Lite |
 | Holders | `GET /defi/v3/token/holder` | 30 | 30 | Standard |
-| **Total** | | **73** | **81** | Lite (because of security) |
+| **Total** | | **81** | **81** | Lite (because of security) |
 
-The CLI estimates are higher than the official table for some endpoints. Treat the official number as the expected charge and the CLI number as a safe upper bound. Actual billing can still differ; retries cost extra.
+For dynamic endpoints (such as OHLCV or liquidity history), the CLI reserves an upper-bound tier so budgets cannot be exceeded silently. Actual billing can differ; retries cost extra.
 
-What 73 CU means in practice:
+What 81 CU means in practice:
 
-- Standard (30,000 CU per month) cannot run this check as written, because `token_security` needs Lite. Without the security step it costs 48 CU.
-- Lite (2,500,000 CU per month) covers about 34,000 of these checks a month.
+- Standard (30,000 CU per month) cannot run this check as written, because `token_security` needs Lite. Without the security step it costs 51 CU.
+- Lite (2,500,000 CU per month) covers about 30,800 of these checks a month.
 - Over x402 it is 4 requests x $0.003 = $0.012, at the documented flat price.
 
 Preview the cost for free with the CLI. Nothing is sent to Birdeye and no key is needed:
@@ -57,7 +57,7 @@ birdeye-cli case skill-token-dd-score --address <token-address> --estimate-cu --
 birdeye-cli case skill-token-dd-score --address <token-address> --dd-mode standard --estimate-cu --short  # about 51 CU
 ```
 
-Other examples: `skill-trending-list` is about 25 CU, `skill-rugcheck-audit` about 258 CU.
+Other examples: `skill-trending-list` is 50 CU (or 30 CU with `--list-source trending`), `skill-rugcheck-audit` about 258 CU.
 
 ## Plans, included CU and rate limits
 
@@ -153,8 +153,8 @@ Rough comparison, ignoring overage: Lite's $39 buys 2,500,000 CU. The same $39 b
 - **Estimate first.** Add `--estimate-cu` to any CLI command or skill. It is free and needs no key.
 - **Set a budget.** `--max-cu <n>` refuses a run whose estimate exceeds `n` (error `CU_BUDGET_EXCEEDED`). `--session-max-cu` caps a web interface session; `workflow` budgets cap a group of calls.
 - **Reopen, do not refetch.** `birdeye-cli history list` and `birdeye-cli history show <id>` read saved runs locally with no API call and no CU.
-- **Use batch endpoints.** One `/defi/multi_price` call for 100 tokens costs `ceil(3 * 100^0.8)` = 120 CU instead of 300. `multi_price` is available from Lite; most other batch endpoints need Business.
-- **Ask for fewer rows.** OHLCV up to 100 candles costs 12 CU; 301-1000 costs 40.
+- **Use batch endpoints.** One `/defi/multi_price` call for 100 tokens costs `ceil(3 * 100^0.5)` = 30 CU instead of 300. `multi_price` is available from Lite; most other batch endpoints need Business.
+- **Ask for fewer rows.** OHLCV up to 100 candles costs 25 CU; 301-1000 costs 40.
 - **Cache.** Token metadata rarely changes. Poll prices conservatively.
 - **Pick the lighter mode.** `skill-token-dd-score --dd-mode standard` is about 51 CU instead of 181.
 - **Check plan access first.** The "Lowest plan" column in [spec/README.md](../spec/README.md) tells you before a call whether it will return `403`.

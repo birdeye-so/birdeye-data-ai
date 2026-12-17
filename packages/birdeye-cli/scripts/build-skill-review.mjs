@@ -6,12 +6,12 @@ const { workflowCatalog, planCase } = await loadSkillRuntime();
 const address = "So11111111111111111111111111111111111111112";
 const at = 1800000000;
 const variants = [
-  ["Mặc định", {}],
+  ["Default", {}],
   ["Full", { depth: "full" }],
   ["Standard DD", { ddMode: "standard" }],
   ["Standard discovery", { skillDepth: "standard" }],
   ["Deep", { skillDepth: "deep" }],
-  ["Đủ include", { include: ["list", "advanced_security", "risk_history"] }],
+  ["All includes", { include: ["list", "advanced_security", "risk_history"] }],
 ];
 const rows = workflowCatalog()
   .filter((item) => item.family !== "legacy")
@@ -44,12 +44,12 @@ const rows = workflowCatalog()
     }
     if (item.subject === "optional-wallet")
       plans.push({
-        label: "Có wallet",
+        label: "With wallet",
         plan: planCase({ ...base, address }, at),
       });
     if (item.subject === "wallets")
       plans.push({
-        label: "10 wallet",
+        label: "10 wallets",
         plan: planCase(
           {
             ...base,
@@ -72,49 +72,27 @@ const rows = workflowCatalog()
   });
 const complex = rows.filter((row) => row.complex);
 const questions = {
-  "token-research":
-    "Giữ riêng với Token Due Diligence hay gộp thành các mức kiểm tra của một skill?",
-  "token-due-diligence":
-    "Full thêm markets, pair và profile nhưng không thêm holders. Cần giữ cách mở rộng này hay chuẩn hóa với Token Research?",
-  "project-deep-report":
-    "Tám bước có cần chạy mặc định hay để người dùng chọn thêm candles/activity? Mô tả phải giới hạn ở dữ liệu on-chain.",
-  "risk-warning":
-    "Full đọc thêm profile, positions và hai timeline. Có cần tất cả cho một lần review rủi ro?",
-  "early-project-screening":
-    "Cần duyệt tiêu chí chọn token và việc không tự thay token bị loại bằng token khác. Listing time khác creation time.",
-  "daily-brief":
-    "Full gộp dữ liệu chain, smart money, launches; wallet là nhánh tùy chọn. Có nên tách phần wallet khỏi daily brief?",
-  "market-opportunities":
-    "Chọn theo volume từ một trang, rồi enrich. Cần duyệt giới hạn số token và sự khác biệt với market-shortlist.",
-  "market-shortlist":
-    "Chọn theo thứ tự provider thay vì xếp lại theo volume. Có nên gộp với market-opportunities bằng tùy chọn chọn mẫu?",
-  "wallet-analysis":
-    "Một cửa sổ PnL, Full thêm position và kiểm tra token. Tên đang trùng với skill-wallet-analysis đa cửa sổ; cần quyết định tên/phạm vi.",
-  "smart-money-profile":
-    "Có thể discovery nhiều wallet nếu bỏ address. Có nên tách thao tác discovery khỏi profile một wallet?",
   "skill-token-dd-score":
-    "Advanced mặc định có bảy bước; Standard có hai. OHLC 30 CU còn provisional. Cần duyệt chế độ mặc định và bằng chứng tối thiểu trước khi chấm điểm.",
+    "Advanced defaults to 7 steps while Standard runs 2; liquidity OHLC 30 CU remains provisional. Confirm default mode and minimum evidence threshold before scoring.",
   "skill-smart-wallets":
-    "Token → traders → wallet → PnL/positions. Cần duyệt dedup, số wallet tối đa, và Fast/Standard/Deep. Không cộng PnL theo token thành PnL toàn ví.",
-  "skill-token-dd":
-    "Các include mở thêm holders, profile, liquidity. Có nên gộp với kiểm tra token khác? Không phát điểm an toàn tổng hợp từ dữ liệu thiếu.",
+    "Chains token list -> top traders -> deduplicated wallets -> optional PnL and positions. Confirm deduplication cap and Fast/Standard/Deep defaults; never sum token-scoped PnL into wallet-wide PnL.",
   "skill-contract-dd":
-    "Candles có cần đi cùng kiểm tra contract mặc định? skip-kline giảm một bước; giá không chứng minh contract an toàn.",
+    "Includes OHLCV candles by default alongside contract and top-10 distribution; `--skip-kline` drops candles (-100 CU). Price structure never proves contract safety.",
   "skill-rugcheck-audit":
-    "Tên có thể bị hiểu là tích hợp RugCheck.org dù chỉ dùng Birdeye. Cần duyệt tên và phạm vi kết luận.",
+    "Uses Birdeye Data Services exclusively rather than RugCheck.org. Confirm title clarity and scope boundaries.",
   "skill-wallet-score":
-    "Score cần 30d/90d và positions tương ứng. Cần duyệt nhu cầu holdings/first-funded mặc định; thiếu dữ liệu phải giữ điểm unavailable.",
+    "Requires matched 30d/90d summaries and 30d positions; holdings and first-funded are optional context. Missing required evidence keeps `alphaScore = null`.",
   "skill-wallet-style":
-    "Phân loại dùng PnL, positions; first-funded và transactions có thể bỏ. Cần duyệt phần nào thật sự cần cho phân loại.",
+    "Classification uses PnL summary and positions; first-funded and transactions can be skipped (-90 CU). Confirm whether optional context should run by default.",
   "skill-wallet-analysis":
-    "Mặc định năm cửa sổ PnL và bốn bước bổ sung. Có nên mặc định ít cửa sổ hơn? Không cộng các kỳ chồng lấn.",
+    "Defaults to 5 overlapping PnL windows plus 4 enrichment steps (300 CU). Confirm whether fewer windows should run by default; overlapping windows are never summed.",
   "skill-smart-money-profile":
-    "Nhiều bằng chứng cho một wallet: PnL, positions, holdings, funding, trades, net worth. Cần duyệt phần nào nên tùy chọn và tên đang gần smart-money-profile.",
+    "Combines 7d/30d PnL, positions, holdings, first-funding, swaps, and 30 daily net-worth points (222 CU). Confirm which steps should remain default vs. opt-in.",
   "skill-smart-money-leaderboard":
-    "Mỗi wallet cần ba request, tối đa 10 wallet. Cần duyệt giới hạn, scope PnL thống nhất và cách giữ wallet thiếu dữ liệu ngoài bảng xếp hạng.",
+    "Executes 3 requests (90 CU) per unique wallet for up to 10 supplied wallets. Confirm uniform PnL scope enforcement and unranked placement for incomplete wallets.",
 };
 const lines = [
-  "| Skill ID | Mặc định: bước / request / CU | Chế độ khác | Cần review |",
+  "| Skill ID | Default: steps / requests / CU | Other modes | Review notes |",
   "| --- | --- | --- | --- |",
 ];
 for (const { item, plans } of complex) {
@@ -125,45 +103,45 @@ for (const { item, plans } of complex) {
         .slice(1)
         .map(
           ({ label, plan }) =>
-            `${label}: ${plan.steps.length} bước, ${plan.maxRequests} req, ${plan.estimatedCu} CU`,
+            `${label}: ${plan.steps.length} steps, ${plan.maxRequests} req, ${plan.estimatedCu} CU`,
         )
-        .join("; ") || "—"
-    } | ${questions[item.kind] || "Duyệt các bước và phạm vi dữ liệu trước khi đổi mặc định."} |`,
+        .join("; ") || "None"
+    } | ${questions[item.kind] || "Review step count and data scope before changing defaults."} |`,
   );
 }
-lines.push("", "## Chi tiết thực thi để review", "");
+lines.push("", "## Execution details for review", "");
 for (const { item, plans } of complex) {
   lines.push(
-    `### ${item.title} — \`${item.kind}\``,
+    `### ${item.title} (\`${item.kind}\`)`,
     "",
-    `Định nghĩa: [definition.ts](../src/workflows/${item.kind}/definition.ts).`,
+    `Definition: [definition.ts](../src/workflows/${item.kind}/definition.ts).`,
     "",
   );
   for (const { label, plan } of plans) {
     lines.push(
-      `**${label}: ${plan.steps.length} bước / tối đa ${plan.maxRequests} request / ${plan.estimatedCu} CU trước retry.**`,
+      `**${label}: ${plan.steps.length} steps / max ${plan.maxRequests} requests / ${plan.estimatedCu} CU before retries.**`,
       "",
     );
     for (const [index, step] of plan.steps.entries()) {
       const selector = step.subjects;
       const dependency = selector
-        ? `; lấy tối đa ${selector.take} ${selector.kind} từ ${selector.from.map((id) => `\`${id}\``).join(", ")}${selector.sort ? ", xếp theo volume24hUSD" : ", giữ thứ tự provider"}`
+        ? `; selects up to ${selector.take} ${selector.kind} from ${selector.from.map((id) => `\`${id}\``).join(", ")}${selector.sort ? ", sorted by volume24hUSD" : ", preserving provider order"}`
         : "";
       lines.push(
-        `${index + 1}. \`${step.id}\` → \`${step.operation}\` (${step.cost} CU/request${dependency}).`,
+        `${index + 1}. \`${step.id}\` -> \`${step.operation}\` (${step.cost} CU/request${dependency}).`,
       );
     }
     lines.push("");
   }
 }
 lines.push(
-  "## Trường hợp đơn giản hơn",
+  "## Single-step and bounded 2-step skills",
   "",
   ...rows
     .filter((row) => !row.complex)
     .map(
       ({ item, plans }) =>
-        `- \`${item.kind}\`: ${plans[0].plan.steps.length} bước, ${plans[0].plan.maxRequests} request, ${plans[0].plan.estimatedCu} CU mặc định.`,
+        `- \`${item.kind}\`: ${plans[0].plan.steps.length} steps, ${plans[0].plan.maxRequests} requests, ${plans[0].plan.estimatedCu} CU default.`,
     ),
   "",
 );
@@ -174,7 +152,7 @@ let previous;
 try {
   previous = await readFile(path, "utf8");
 } catch {}
-const header = `# Skill nhiều bước — chờ review\n\nĐây là ghi chú cho maintainer, không nằm trong catalog công khai. Chưa thay đổi logic, thứ tự bước hoặc chế độ mặc định.\n\nĐánh dấu khi có ít nhất 4 bước trong một chế độ được kiểm tra, hoặc có bước chọn đối tượng từ kết quả trước. Có ${complex.length}/${rows.length} skill thuộc diện này. Số request tính cả fan-out; không đồng nhất số bước với số lần gọi API. Đây là ước tính trước retry, không phải hóa đơn; pricing OHLC của Token Due-Diligence Score còn provisional.\n\nChế độ full/deep/include và wallet tùy chọn được kiểm tra riêng, không phải liệt kê mọi tổ hợp cờ. Budget và lỗi có thể khiến bước sau không chạy.\n\nChạy \`npm run skills:review\` để cập nhật phần sinh tự động. Ghi quyết định ở cuối file; lệnh giữ nguyên phần ghi chú ngoài block.\n\n`;
+const header = `# Multi-Step Skills Review Matrix\n\nMaintainer review reference outside the public catalog. No execution logic, step ordering, or default modes are altered by this script.\n\nFlags skills with at least 4 steps in a checked mode or fan-out subject selection from prior steps (${complex.length}/${rows.length} current skills). Request counts include fan-out multipliers before retries and are not billing invoices; liquidity OHLC pricing in Token Due-Diligence Score remains provisional.\n\nRun \`npm run skills:review\` to regenerate the block below; notes outside the generated markers are preserved.\n\n`;
 const generated = `${start}\n${lines.join("\n")}\n${end}`;
 const content =
   previous?.includes(start) && previous.includes(end)
@@ -183,7 +161,7 @@ const content =
       previous.slice(previous.indexOf(end) + end.length)
     : header +
       generated +
-      "\n\n## Quyết định của bạn\n\n- Chưa review. Ghi skill ID, bước cần bỏ/tách và chế độ mặc định mong muốn tại đây.\n";
+      "\n\n## Maintainer decisions\n\n- Pending review. Record skill ID, steps to trim or split, and preferred default mode here.\n";
 if (process.argv.includes("--check")) {
   if (previous !== content)
     throw new Error("Skill review is stale; run npm run skills:review");

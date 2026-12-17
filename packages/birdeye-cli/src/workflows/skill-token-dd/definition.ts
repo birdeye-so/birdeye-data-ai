@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Check market activity, security and smart-money context before taking a token further in research.",
   produces:
     "Security observations, activity and labeled money flow. Optional holder list, holder groups and historical liquidity add evidence. No automatic buy recommendation.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "docs/skill-support.md",
   window: "windowDays",
   plan(context) {
     const { input: a, add, notes } = context;

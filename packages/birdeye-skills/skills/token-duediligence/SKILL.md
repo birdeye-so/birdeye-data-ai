@@ -3,22 +3,47 @@ name: token-duediligence
 description: Compatibility alias of skill-token-dd-score (prefer that skill for new installs). Calculate or explain Birdeye Token Due-Diligence Score for a Solana token, including advanced liquidity and holder evidence, or re-score a saved run locally at zero CU.
 ---
 
-Requires the separately installed `birdeye-cli` (Node.js >=22.16) and configured Birdeye credentials. Run the commands below from any directory; prefix `case`, `token`, `market`, `portfolio`, `cases`, `capabilities`, `workflow` and `usage` commands with `birdeye-cli`.
+# Token Due-Diligence Score (Compatibility Package)
 
-## Supported chains and limitations
+Compatibility entrypoint for `skill-token-dd-score`: computes the 0-100 five-pillar Solana Token Due-Diligence Score across Standard (2 calls, 51 CU) and Advanced (7 calls, provisional 181 CU) modes, or re-scores saved SQLite evidence locally at 0 CU.
 
-Compatibility package for `skill-token-dd-score`. Both entrypoints support `solana` only, including saved-evidence re-scoring.
+- **Runtime requirement**: Requires the separately installed `birdeye-cli` (Node.js >=22.16) and configured Birdeye credentials (`BIRDEYE_API_KEY` or `birdeye-cli config init`).
+- **Preferred current skill**: Install and invoke `skill-token-dd-score` (`birdeye-cli case skill-token-dd-score` or `token-dd-score`).
+- **Supported chains**: `solana`
 
-Standard and advanced scores are not comparable; missing checks reduce evidence coverage. Holder evidence and liquidity candles are bounded samples, and liquidity OHLC CU remains provisional. Only the default scoring preset is available; canonical-mint, liquid-staking-token (LST) and pace checks and alternative presets remain unavailable. Local re-scoring cannot fetch additional evidence, and the result does not establish safety.
+## Preflight
 
-## Use
+1. Check credentials: `birdeye-cli config show --short`
+2. Estimate cost at 0 CU: `birdeye-cli case skill-token-dd-score --address <SOLANA_MINT> --dd-mode advanced --short --estimate-cu`
+3. Enforce a budget cap with `--max-cu <CU_BUDGET>` (see [references/preflight.md](references/preflight.md)).
 
-Use `birdeye-cli case skill-token-dd-score --address <mint>` or the Node.js entrypoint `token-dd-score <mint>`. Both use the same scorer and SQLite run store. API credentials come from CLI configuration or `BIRDEYE_API_KEY`.
+## Modes, cost, and execution
 
-Select standard for overview/security evidence or advanced for holder distribution, labeled cohorts, top holders, tagged money flow and liquidity candles. Preview with `--estimate-cu`; respect an explicit user budget with `--max-cu`. Advanced defaults to 15m × 96 liquidity candles and one 50-row distribution page. The estimate is 51 / provisional 181 CU before retries; OHLC pricing is unresolved in provider docs.
+| Mode | API calls | Planned CU | Evidence scope |
+| --- | ---: | --- | --- |
+| `standard` (`--dd-mode standard`) | 2 | 51 CU | `token.overview` (`includes=money_flow`, 21 CU) + `token.security` (30 CU) |
+| `advanced` (`--dd-mode advanced`, default) | 7 | 181 CU (provisional) | Adds `token.holder-distribution` (30 CU), `token.holder-profile` (30 CU), `token.holders` (30 CU), `token.money-flow` (10 CU), and `token.liquidity-ohlc` (30 CU provisional) |
+| Local replay (`--rescore <RUN_ID_OR_PATH>`) | 0 | 0 CU | Re-evaluates `--dd-mode`, `--top-n`, or `--liq-candles` against stored evidence without network calls |
 
-Return the score with its mode, coverage, observation times, gate and material missing checks. Values marked N/A were excluded from the weighted denominator. Standard and advanced scores are not comparable. Ratings are research risk labels; the score is reconstructed from the supplied specification, not an original upstream implementation or a trading recommendation.
+```bash
+# Live Advanced score
+birdeye-cli case skill-token-dd-score --address <SOLANA_MINT> --dd-mode advanced --short --max-cu 200
 
-For saved evidence use `token-dd-score --rescore <run-id-or-full-json-path>`; this creates a new zero-call SQLite run. `--mode`, `--top-n` and `--liq-candles` can change the local calculation. A wider window cannot fetch missing evidence. Preserve full exports for replay; use `--short` for summaries.
+# Zero-CU local re-score from saved run ID or full JSON export
+token-dd-score --rescore <RUN_ID_OR_FULL_JSON_PATH> --mode advanced --top-n 25
+```
 
-Read [scoring reference](references/scoring.md) when explaining formulas, verifying units, interpreting the reconstructed assumptions, choosing renderer flags or troubleshooting re-score. Only the default preset is defined; absent canonical-mint/LST checks remain N/A and pace/alternative presets are unsupported.
+## Core scoring formula
+
+For pillar weights $(w_{\text{sec}}, w_{\text{hold}}, w_{\text{act}}, w_{\text{liq}}, w_{\text{sm}}) = (0.17, 0.28, 0.20, 0.25, 0.10)$ and active pillar set $\mathcal{P} = \{p : S_p \neq \text{null}\}$:
+
+$$S_{\text{base}} = \frac{\sum_{p \in \mathcal{P}} w_p S_p}{\sum_{p \in \mathcal{P}} w_p}, \qquad S_{\text{final}} = \operatorname{round}_2\!\bigl(\operatorname{clamp}(S_{\text{base}} \cdot G,\, 0,\, 100)\bigr)$$
+
+where $G \in [0.85, 1.00]$ is the 15m liquidity OHLC drawdown gate ($G = 1.00$ when liquidity OHLC is absent or has $< 2$ candles). Standard and Advanced scores cover different denominators and must not be compared directly.
+
+## Rules, limitations, and references
+
+- Preserve `null` / `N/A` signals as excluded from pillar denominators rather than zero-filled; follow [references/presentation.md](references/presentation.md).
+- Standard and Advanced scores are not comparable; holder and liquidity pages are bounded samples; liquidity OHLC 30 CU reservation is provisional; only the default reconstructed preset (`token-dd-reconstructed-v1`) is implemented.
+- Read [references/scoring.md](references/scoring.md) for complete Hermite smoothstep equations, all 5 pillar tables, official Birdeye endpoint links, and output JSON paths.
+- Read [references/errors.md](references/errors.md) for CLI exit codes (`0`, `2`, `3`, `4`, `5`), [references/glossary.md](references/glossary.md) for terms, and [references/internal-api.md](references/internal-api.md) for `POST /token-dd` on `birdeye-api`.

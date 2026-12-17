@@ -6,7 +6,6 @@ export const tokenDataPolicy = {
   category: "token" as const,
   window: "day" as const,
   tokenPolicy: "per-step" as const,
-  source: "docs/workflows/token-data-skills.md",
   fixedSources: true,
 };
 

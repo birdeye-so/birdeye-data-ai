@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Prepare a market briefing from short and daily trending windows, then inspect a few selected tokens.",
   produces:
     "Trending samples and token checks; full depth adds chain activity, smart-money tokens and launches. An optional wallet adds holdings.",
-  source: "docs/workflows/workflow-daily-brief.md",
+  source: "docs/skill-support.md",
   window: "day",
   defaultLimit: 2,
   plan(context) {

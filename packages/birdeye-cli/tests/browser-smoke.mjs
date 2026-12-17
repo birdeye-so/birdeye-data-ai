@@ -6,7 +6,7 @@ import { Runner } from "../dist/runner.js";
 import { startInterface } from "../dist/interface/server.js";
 
 const address = "So11111111111111111111111111111111111111112";
-const markdownAnswer = `Saved-data analysis fixture.\n\n## Saved findings\n\n**Historical evidence**, with *limited coverage*.\n\n- Token: \`${address}\`\n- Read the [Birdeye docs](https://docs.birdeye.so/).\n\n| Token | Observation |\n| --- | --- |\n| SOL | Saved snapshot only |\n\n> No live requests were made.\n\n\`\`\`json\n{"address":"${address}","note":"A long code line stays inside the answer"}\n\`\`\``;
+const markdownAnswer = `Saved-data analysis fixture.\n\n## Saved findings\n\n**Historical evidence**, with *limited coverage*.\n\n- Token: \`${address}\`\n- Read the [Birdeye docs](https://data.birdeye.so/docs/).\n\n| Token | Observation |\n| --- | --- |\n| SOL | Saved snapshot only |\n\n> No live requests were made.\n\n\`\`\`json\n{"address":"${address}","note":"A long code line stays inside the answer"}\n\`\`\``;
 const ledger = new Ledger(":memory:");
 const sentRequests = [];
 const app = await startInterface({

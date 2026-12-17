@@ -4,7 +4,7 @@
 
 ## Discover commands
 
-Use `birdeye-cli price-surge --help` for market-cap and momentum screening, risk flags and bounded advanced enrichment. The same aggregate result is available through `POST /price-surge` on the separate `birdeye-api` service. `POST /token-dd` exposes Solana Token DD standard/advanced scoring. See the [Price Surge command reference](workflows/price-surge.md) and [standalone API setup, authentication and limits](workflows/internal-api.md). The CLI web interface has its own process and login; it no longer serves the aggregate `/price-surge` route.
+Use `birdeye-cli price-surge --help` for market-cap and momentum screening, risk flags and bounded advanced enrichment. The same aggregate result is available through `POST /price-surge` on the separate `birdeye-api` service. `POST /token-dd` exposes Solana Token DD standard/advanced scoring. See the [Price Surge skill reference](../packages/birdeye-skills/skills/skill-price-surge/SKILL.md) and [standalone API setup, authentication and limits](internal-api.md). The CLI web interface has its own process and login; it no longer serves the aggregate `/price-surge` route.
 
 ```bash
 birdeye-cli --help
@@ -14,7 +14,7 @@ birdeye-cli capabilities --short
 birdeye-cli cases --short
 ```
 
-`capabilities` includes schemas, estimated CU costs and each raw operation's `chains`; `cases` includes each current skill's `supportedChains` and `limitations`. Price Surge supports `solana`, `bsc`, `base`, `ethereum` and `robinhood`. The other 19 current skills are Solana-only. Raw Token List V3, token security and top-trader calls also accept those five chains, which does not extend complete skill support. Parameters and chain restrictions are validated before requests. See [all skill scopes and limitations](workflows/skill-support.md) and [token data skills: purposes, use cases and APIs](workflows/token-data-skills.md).
+`capabilities` includes schemas, estimated CU costs and each raw operation's `chains`; `cases` includes each current skill's `supportedChains` and `limitations`. Price Surge supports `solana`, `bsc`, `base`, `ethereum` and `robinhood`. The other 19 current skills are Solana-only. Raw Token List V3, token security and top-trader calls also accept those five chains, which does not extend complete skill support. Parameters and chain restrictions are validated before requests. See [all skill scopes and limitations](skill-support.md) and each installed skill's `SKILL.md` and `references/details.md`.
 
 ## Costs and output
 
@@ -42,7 +42,7 @@ MCP tools have no local price catalog. Calls are recorded with unknown cost and 
 
 Read stdout for result JSON and stderr for errors/warnings. Do not retry paid workflows automatically just because they returned partial data. Unknown command/option errors may be plain Commander text rather than the application JSON error envelope.
 
-## Workflows and history
+## Skills, imports and history
 
 ```bash
 birdeye-cli case --help
@@ -50,9 +50,9 @@ birdeye-cli history list --limit 20 --short
 birdeye-cli workflow imports --help
 ```
 
-Use the [workflow guides](workflows/README.md) for recipe-specific parameters. In the UI, select a workflow, supply the requested address, inspect the cost and run. Copy its **CLI command** to reproduce the selected parameters in a terminal.
+Each skill's parameters, execution steps, formulas or decision rules, and JSON output fields are documented in `packages/birdeye-skills/skills/<skill-id>/SKILL.md` and `packages/birdeye-skills/skills/<skill-id>/references/details.md`. In the UI, select a skill, supply the requested address, inspect the cost estimate, and run. Copy its **CLI command** to reproduce the selected parameters in a terminal.
 
-Imports can map supported Markdown workflows or validate a version 1 workflow JSON definition. Importing a public GitHub URL makes network requests to GitHub but does not spend Birdeye CU. Previewing a saved definition is free; running it consumes CU. Unknown Markdown is not executed as shell code. [Import examples](workflows/import-examples/) are bundled with the package.
+Imports can map supported Markdown skills or validate a version 1 workflow JSON definition. Importing a public GitHub URL makes network requests to GitHub without spending Birdeye CU. Previewing a saved definition is free; running it consumes CU. Unknown Markdown is never executed as shell code.
 
 History keeps results locally across restarts. Reading/exporting a saved result does not fetch new data. Opening a fresh workflow or allowing live requests in chat can do so.
 

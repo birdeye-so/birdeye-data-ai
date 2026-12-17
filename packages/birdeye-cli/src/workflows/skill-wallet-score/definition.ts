@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Assess a wallet's profitability, consistency, position quality and activity from matching PnL windows.",
   produces:
     "A versioned alpha heuristic with component breakdown and missing-data checks. Scores use fetched positions and are not a copy-trading return forecast.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-wallet-score/references/details.md",
   limitations: [
     "Alpha requires matching 30d/90d duration-only PnL and a 30d position page using the same accounting method. Other duration inputs are rejected; incompatible overrides or skipped/missing positions make the score unavailable.",
     "Positions and holdings are one page of up to 100 each by default, not the full portfolio. The 24h summary is additional context, not a replacement for the required scoring windows.",

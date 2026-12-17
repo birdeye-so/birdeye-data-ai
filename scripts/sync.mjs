@@ -261,18 +261,20 @@ async function build() {
     const md = (await read(file)).split(SKILL_SECTION)[0];
     const fm = frontmatter(md);
     const meta = JSON.parse(await read(`${SKILLS_OUT}/${id}/skill.json`));
+    const m = md.match(/Supported chains in this CLI: (.+?)\./);
     const skill = {
       id,
       title: md.match(/^# (.+)$/m)?.[1] ?? id,
       description: fm.description,
       category: meta.category ?? "",
       compatibility: !id.startsWith("skill-"),
-      chains: md.match(/Supported chains in this CLI: (.+?)\./)?.[1]?.replace(/`/g, "") ?? "",
+      chains: (m ? m[1] : md.match(/- \*\*Supported chains\*\*: (.+)$/m)?.[1] ?? "").replace(/`/g, ""),
       path: `${SKILLS_OUT}/${id}/SKILL.md`,
     };
     skills.push(skill);
     if (skill.compatibility) {
       outputs.set(skill.path, md);
+      for (const [f, text] of shared) outputs.set(`${SKILLS_OUT}/${id}/references/${f}`, text);
       continue;
     }
     const subject = cases.get(id)?.subject ?? "none";

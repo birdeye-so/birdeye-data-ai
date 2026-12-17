@@ -70,7 +70,6 @@ test("source watcher regenerates JSON and preserves the last valid snapshot on i
     for (const directory of [
       "packages/birdeye-skills/skills",
       "packages/birdeye-skills/content",
-      "docs/workflows",
     ])
       await cp(resolve("../..", directory), resolve(fixture, directory), {
         recursive: true,
@@ -78,6 +77,9 @@ test("source watcher regenerates JSON and preserves the last valid snapshot on i
     for (const file of [
       "docs/installation.md",
       "docs/usage.md",
+      "docs/browser-demo.md",
+      "docs/internal-api.md",
+      "docs/skill-support.md",
       "apps/landing/catalog.config.json",
     ]) {
       await mkdir(resolve(fixture, file, ".."), { recursive: true });

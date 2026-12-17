@@ -27,7 +27,7 @@
       "id": "skill-price-surge",
       "title": "Price Surge Screen",
       "category": "discover",
-      "description": "Screen tokens surging in price over 1m to 30d on Solana, BSC, Base, Ethereum or Robinhood within a market-cap band, filtered by liquidity, volume and holders, and auto-exclude rows with risk signs, with deeper rug and honeypot checks in advanced mode — showing price change, volume, trades, liquidity and the reason for every exclusion.",
+      "description": "Screen tokens surging in price over 1m to 30d on Solana, BSC, Base, Ethereum or Robinhood within a market-cap band, filtered by liquidity, volume and holders, and exclude rows with risk flags, with deeper rug and honeypot checks in advanced mode.",
       "usage": {
         "input": "Chain, surge interval and market-cap band. Standard is the default; choose advanced, top and optional security to bound enrichment. Supported chains in this CLI: solana, bsc, base, ethereum, robinhood.",
         "instructions": "Install birdeye-cli and configure the Birdeye API key locally. Preview the user's filters and CU budget, then run the same command with --max-cu. Standard costs 50 CU. Advanced hydrates at most --top survivors; --with-security adds security, while --no-holder-health skips Solana holder cohorts. --no-auto-filter retains every row with its flags. Top-10 and developer caps require security evidence. Unknown KOL tags are not zero buyers. Use --help for the full filter list; read the detailed reference for interpretation and the /price-surge API contract. HTTP automation can use `birdeye-api`, a local wrapper server that ships with birdeye-cli (not Birdeye's public REST API): send the user's Birdeye key in X-API-KEY for each live request. The wrapper never uses a server key; estimates need no key. Terminal usage needs no background server.\n\nUse cases:\n- Catching momentum early without chasing fake pumps; momentum feeds and alert bots.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`, `bsc`, `base`, `ethereum`, `robinhood`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 100 tokens per run\n- Security checks are optional, in advanced mode only\n- Holder checks run on Solana only\n\n### Execution notes\n\n- Arbitrum is unavailable because Token List V3 does not document it. Other upstream chains are outside this skill's implemented scope.\n- Standard requests one page of 1–100 tokens for 50 CU. Advanced hydrates at most min(top, limit) first-pass survivors; exclusions are not backfilled. Unhydrated rows have no advanced risk assessment.\n- Holder health is Solana-only in this implementation, even though the provider also documents Robinhood. Non-Solana runs omit holder profiles and Solana-only trader options.\n- Security is opt-in in advanced mode. Developer/top-10 caps remain unevaluated without security; unknown authority, lock, tax or KOL evidence stays null, not a passed check.\n- Trader metrics cover at most ten sampled wallets; 1m/5m screens use a 30m trader window. Holder-profile volume uses 1h. Profitability is not a market-wide win rate; a KOL holder count is not a KOL buyer count.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -41,13 +41,15 @@
           "Catching momentum early without chasing fake pumps; momentum feeds and alert bots."
         ],
         "core_capabilities": [
-          "Find tokens surging over 1m to 30d on Solana, BSC, Base, Ethereum or Robinhood",
-          "Filter by market-cap band, liquidity, volume, trade count and holders",
-          "Auto-exclude risky tokens (no or thin liquidity, honeypot or wash-trade patterns) with a reason for each",
-          "Advanced mode checks traders and holders on the top survivors, with optional token security"
+          "Screen surging tokens over 1m to 30d across Solana, BSC, Base, Ethereum and Robinhood",
+          "Apply first-pass risk exclusions (stale market cap, zero or thin liquidity, honeypot proxy, wash-trade proxy) with explicit reasons",
+          "Hydrate up to min(top, limit) first-pass survivors in advanced mode without unbounded backfill paging",
+          "Evaluate optional contract security (honeypot, >=90% tax, unlocked LP with active authority, dev and top-10 caps)",
+          "Preserve unknown security, LP-lock and KOL fields as null rather than treating missing data as safe",
+          "Serve identical logic via CLI or POST /price-surge on the standalone birdeye-api process"
         ],
         "just_say_to_your_agent": [
-          "Find Solana tokens up most in the last hour, market cap $50K–$5M",
+          "Find Solana tokens up most in the last hour, market cap $50K-$5M",
           "Screen BSC tokens surging over 24h and tell me why each excluded token was dropped",
           "Run an advanced surge screen on Base with security checks, and estimate the CU first"
         ],
@@ -293,7 +295,7 @@
             "format": "text",
             "kind": "illustrative",
             "description": "Illustrative example supplied for documentation; not a live API response or a verified market snapshot.",
-            "output": "Solana 1h surge, market cap $50K–$5M: 10 scanned, 10 kept, 0 excluded\n#  token   1h change   market cap   1h volume   liquidity\n1  ZELDA    +4003.8%     $113.43K    $462.15K     $30.31K\n2  ABTC      +877.6%      $61.49K    $107.60K     $49.96K\n3  d/acc     +866.1%      $78.71K      $1.49M     $38.12K\n4  M4GA      +858.6%     $108.21K      $1.21M     $46.40K\n5  d/acc     +495.6%      $69.65K    $379.69K     $20.97K"
+            "output": "Solana 1h surge, market cap $50K-$5M: 10 scanned, 10 kept, 0 excluded\n#  token   1h change   market cap   1h volume   liquidity\n1  ZELDA    +4003.8%     $113.43K    $462.15K     $30.31K\n2  ABTC      +877.6%      $61.49K    $107.60K     $49.96K\n3  d/acc     +866.1%      $78.71K      $1.49M     $38.12K\n4  M4GA      +858.6%     $108.21K      $1.21M     $46.40K\n5  d/acc     +495.6%      $69.65K    $379.69K     $20.97K"
           }
         }
       }
@@ -302,7 +304,7 @@
       "id": "skill-launchpad-trending",
       "title": "Token Launchpad Trending",
       "category": "discover",
-      "description": "Scan Solana launchpad tokens — Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC — by launch stage or bonding-curve progress, filtered by liquidity, showing progress, creator, liquidity and trading activity.",
+      "description": "Scan Solana launchpad tokens (Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC) by launch stage or bonding-curve progress, filtered by liquidity, returning progress, creator, liquidity and trading activity.",
       "usage": {
         "input": "Choose source, stage, scan-limit and launch-sort; near-graduation requires min-progress. No token address is needed. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Use --depth full --limit 3 only when detailed launch metadata is needed. --min-liquidity filters the launch feed. --from/--to select creation or graduation time; newly-listed uses listing time and requires source all. Ranking covers one page, not the whole market.\n\nUse cases:\n- Catching early launches, building launch watchlists, launchpad alert bots.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 50 tokens per run (20 for newly listed)\n- Created, listed and graduated are separate stages\n- Launch progress is not a safety signal\n\n### Execution notes\n\n- One launch page, up to 50 rows; newly-listed allows up to 20. Full enriches at most 1–5 tokens. No security score is inferred from launch progress.\n- Newly listed, newly created and graduated are different events. Newly-listed keeps provider order; other stages use launch-sort. Source coverage is provider-specific.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -316,10 +318,11 @@
           "Catching early launches, building launch watchlists, launchpad alert bots."
         ],
         "core_capabilities": [
-          "Scan Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC launches, or all four at once",
-          "Filter by stage: newly created, newly listed, near graduation or graduated",
-          "Rank by 24h volume, liquidity, market cap, creation time, graduation time or bonding-curve progress",
-          "Show each token's launchpad, progress, graduation status, liquidity and creation time"
+          "Scan Pump.fun, Moonshot, Raydium LaunchLab and Meteora DBC launches individually or together",
+          "Separate four distinct lifecycle stages: newly-created, near-graduation, graduated and newly-listed",
+          "Rank meme-feed stages by 24h volume, liquidity, market cap, creation time, graduation time or bonding-curve progress",
+          "Require an explicit --min-progress threshold for near-graduation instead of guessing a cutoff",
+          "Enrich 1 to 5 top candidates with creator and pool launch metadata in full depth"
         ],
         "just_say_to_your_agent": [
           "Find Pump.fun tokens above 80% bonding-curve progress, ranked by 24h volume",
@@ -518,7 +521,7 @@
       "id": "skill-token-security",
       "title": "Token Security Check",
       "category": "token",
-      "description": "Check a Solana token’s contract risks — mint and freeze authority, mutable metadata, transfer fees and creator holding, plus provider-reported honeypot and LP-lock flags — with each check marked observed or unknown.",
+      "description": "Check a Solana token's contract risks (mint and freeze authority, mutable metadata, transfer fees, creator holding, and provider-reported honeypot and LP-lock flags) with each check marked observed or unknown.",
       "usage": {
         "input": "A Solana token address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Runs one security request. Treat reported flags as provider observations. On Solana, explicit null ownerAddress/freezeAuthority means the authority is inactive; missing or malformed authority remains unknown. Other null evidence stays unknown. This does not audit source code, simulate a sale or independently verify LP locks.\n\nUse cases:\n- Quick rug check before trading; filtering out unsafe tokens early in a pipeline.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Fields the provider doesn't report show as unknown\n- Honeypot and LP lock are provider-reported, not verified\n- No overall safety score or verdict\n\n### Execution notes\n\n- Security payloads vary by token; absent fields remain unknown. No composite safety score or automatic trading verdict is produced.\n- Provider-reported honeypot and LP-lock values are not independent simulation or lock verification. Transfer fees are interpreted only with explicit units.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -532,10 +535,11 @@
           "Quick rug check before trading; filtering out unsafe tokens early in a pipeline."
         ],
         "core_capabilities": [
-          "Check mint and freeze authority, mutable metadata and non-transferable status",
-          "Read transfer-fee settings, creator supply share and top-10 account share",
-          "Show provider-reported honeypot and LP-lock flags",
-          "Mark each of the 9 checks as observed or unknown in a single 30 CU request"
+          "Inspect 9 contract and ownership checks in a single 30 CU security request",
+          "Distinguish revoked Solana authorities (explicit null or all-ones freeze sentinel) from absent unknown fields",
+          "Convert explicit Token-2022 transfer-fee basis points to percentages while keeping opaque schedules unknown",
+          "Convert creator and top-10 token-account fractions (0..1) to percentages once",
+          "Label every check observed or unknown without inventing a composite safety score"
         ],
         "just_say_to_your_agent": [
           "Is <TOKEN_ADDRESS> mintable or freezeable?",
@@ -673,7 +677,7 @@
       "id": "skill-token-stats",
       "title": "Token Stats",
       "category": "token",
-      "description": "Get a Solana token’s full stats in one run — price, market cap, FDV, supply, liquidity, holder count and number of markets — plus trades, buys/sells, volume and unique buyers/sellers from 1m to 24h, each with change vs the previous period.",
+      "description": "Get a Solana token's valuation and activity stats (price, market cap, FDV, liquidity, holder count, trades, buy/sell USD volume and active wallets) across rolling windows from 1m to 24h.",
       "usage": {
         "input": "A Solana token address and stats-frames, default 1h,24h. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Overview supplies valuation and holders; trade-data supplies the requested rolling windows. These endpoints do not retrieve historical snapshots at --from/--to. Overlapping windows are shown separately.\n\nUse cases:\n- Token overview cards, enriching watchlists, feeding your own models.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Current data only, no historical snapshots\n- Time windows overlap; don't add them together\n\n### Execution notes\n\n- Two current-data requests, not historical snapshot reconstruction. Windows overlap and must not be added together.\n- Volume is reported in USD, token counts are separate, and market cap is not substituted with FDV when unavailable.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -687,10 +691,10 @@
           "Token overview cards, enriching watchlists, feeding your own models."
         ],
         "core_capabilities": [
-          "Get price, market cap, FDV, liquidity and holder count in one run",
-          "Compare rolling windows from 1m to 24h, with 1h and 24h by default",
-          "See USD volume, buy and sell volume, trades and active wallets for each window",
-          "Show each window separately, with its own price change"
+          "Combine point-in-time valuation (price, market cap, FDV, liquidity, holders) with multi-window trade data in 30 CU",
+          "Compare 1 to 8 rolling windows (1m, 5m, 15m, 30m, 1h, 2h, 4h, 8h, 24h; default 1h and 24h)",
+          "Report USD buy volume, sell volume, trade count and unique active wallets per window",
+          "Keep overlapping rolling windows separate and reject arbitrary historical --from/--to timestamps"
         ],
         "just_say_to_your_agent": [
           "Give me a market snapshot of <TOKEN_ADDRESS>",
@@ -847,10 +851,10 @@
       "id": "skill-top-holder-analysis",
       "title": "Top Holder Analysis",
       "category": "token",
-      "description": "Break down a Solana token’s top holders by share of supply with top-N concentration, and group holders by tag — dev, sniper, bundler, insider — showing each group’s holding, buy/sell volume, average buy price and PnL.",
+      "description": "Break down a Solana token's top 10 to 50 holder wallets by supply share, compute top-1 and top-10 wallet concentration, and optionally inspect labeled holder cohorts such as dev, sniper, bundler and insider.",
       "usage": {
         "input": "A Solana token address, top-n (10–50), and optional depth full. Supported chains in this CLI: solana.",
-        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Uses wallet-based holder distribution rather than token-account totals. --depth full adds holder-profile. Cohort shares can overlap and are not added; a label alone does not establish common ownership.\n\nUse cases:\n- Spotting concentration and insider risk; seeing who could dump.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Top 10–50 wallets per run\n- Supply share is by wallet, not token account\n\n### Execution notes\n\n- One distribution page of 10–50 wallets. Top-10 is unavailable when fewer than ten valid, distinct rows are returned.\n- Supply percentages use the distribution provider's denominator; token-account concentration from security is not relabeled as wallet concentration.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
+        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Uses wallet-based holder distribution rather than token-account totals. --depth full adds holder-profile. Cohort shares can overlap and are not added; a label alone does not establish common ownership.\n\nUse cases:\n- Spotting concentration and insider risk; seeing who could dump.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Top 10-50 wallets per run\n- Supply share is by wallet, not token account\n\n### Execution notes\n\n- One distribution page of 10–50 wallets. Top-10 is unavailable when fewer than ten valid, distinct rows are returned.\n- Supply percentages use the distribution provider's denominator; token-account concentration from security is not relabeled as wallet concentration.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
         "preview_command": "birdeye-cli case skill-top-holder-analysis --address <SOLANA_ADDRESS> --top-n 10 --short --estimate-cu",
         "run_command": "birdeye-cli case skill-top-holder-analysis --address <SOLANA_ADDRESS> --top-n 10 --short",
         "result": "Top wallet holdings, provider-reported supply shares, top-1/top-10 concentration when covered, and optional cohort context.",
@@ -861,10 +865,10 @@
           "Spotting concentration and insider risk; seeing who could dump."
         ],
         "core_capabilities": [
-          "List the top 10–50 holder wallets of a Solana token with their share of supply",
-          "Show how much supply the top 1 and top 10 wallets hold",
-          "Group holders by Birdeye labels such as dev, sniper, bundler and insider",
-          "Count wallets rather than token accounts, so one owner is not split across accounts"
+          "Rank the top 10 to 50 holder wallets of a Solana token with exact token balances and supply percentages",
+          "Compute top-1 and top-10 wallet supply concentration only when 10 distinct valid rows are present from offset 0",
+          "Aggregate by owner wallet rather than SPL token accounts so split accounts are not miscounted",
+          "Add Birdeye cohort counts and supply shares (dev, sniper, bundler, insider, smart_trader, whales, kol) in full depth"
         ],
         "just_say_to_your_agent": [
           "Who are the top 10 holders of <TOKEN_ADDRESS>?",
@@ -875,7 +879,7 @@
           "solana"
         ],
         "limitations": [
-          "Top 10–50 wallets per run",
+          "Top 10-50 wallets per run",
           "Supply share is by wallet, not token account"
         ],
         "cli_parameters": [
@@ -1019,7 +1023,7 @@
       "id": "skill-top-trader-analysis",
       "title": "Top Trader Analysis",
       "category": "token",
-      "description": "List up to 10 top traders of a Solana token over 30m to all-time, sorted by volume, trades or PnL, showing buy/sell volume, trade count, realized, unrealized and total PnL, and wallet tags such as sniper, insider or smart trader.",
+      "description": "List up to 10 top traders of a Solana token over 30m to all-time, sorted by volume, trades, PnL or remaining holdings, returning buy/sell USD volume, trade counts, realized and unrealized PnL, and wallet tags.",
       "usage": {
         "input": "A Solana token address, trader-window and trader-sort. Up to ten traders per request. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Use trader-sort volume_usd for USD activity, realized_pnl for realized results, or hold_volume for current holdings. The window is the provider's relative trader window; --from/--to are not supported. PnL covers this token, not the whole wallet.\n\nUse cases:\n- Understanding who drives the price; finding wallets worth following.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 10 traders per run\n- PnL covers this token only, not the whole wallet\n\n### Execution notes\n\n- One page of at most ten traders; scan-limit is capped at ten. Ranking and PnL apply to this token and the requested provider window.\n- Current holdings do not prove purchases in the window. Missing PnL/holding fields remain unknown; highest volume does not imply trading skill.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -1033,10 +1037,10 @@
           "Understanding who drives the price; finding wallets worth following."
         ],
         "core_capabilities": [
-          "Rank up to 10 traders of a token, from 30m to all time",
-          "Sort by USD volume, trade count, PnL or current holding",
-          "Show each trader's buys, sells, realized and unrealized PnL and current holding",
-          "PnL covers this token only, not the whole wallet"
+          "Rank up to 10 traders of a Solana token across 16 relative windows from 30m to all_time",
+          "Sort by USD volume, trade count, total PnL, realized PnL, unrealized PnL or remaining token holdings",
+          "Separate USD buy/sell volumes, realized vs. unrealized PnL and remaining position value",
+          "Scope all PnL figures strictly to the queried token and window without extrapolating wallet-wide returns"
         ],
         "just_say_to_your_agent": [
           "Who were the most profitable traders of <TOKEN_ADDRESS> in the last 24 hours?",
@@ -1196,10 +1200,10 @@
       "id": "skill-lp-analysis",
       "title": "Liquidity Pool Analysis",
       "category": "token",
-      "description": "Analyze where and how deep a Solana token can be traded — its top pools with venue, liquidity, 24h volume and age, plus total and exit liquidity over time.",
+      "description": "Analyze where and how deep a Solana token trades across up to 20 liquidity pools, enriching top pairs with 24h USD volume and trades and optionally tracking token-level liquidity history.",
       "usage": {
         "input": "A Solana token address, scan-limit (capped at 20 pools), limit (1–5 pair details), and optional depth full. Supported chains in this CLI: solana.",
-        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Core reads pools and at most --limit pair overviews. Full adds token-level liquidity history over --from/--to (default one day), using 4h snapshots. Each historical response is bounded to 100 rows. This analyzes token pools, not a wallet's LP fees or yield.\n\nUse cases:\n- Spotting concentration and insider risk; seeing who could dump.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 20 pools; shares are within those pools\n- Liquidity history is per token, not per pool\n- No slippage, APR or impermanent-loss figures\n\n### Execution notes\n\n- Pool percentages are relative to the fetched page, not all market liquidity. Pair details cover at most five pools.\n- Historical liquidity belongs to the token, not each pool. USD changes do not prove LP withdrawals; no slippage quote, LP APR or impermanent-loss calculation is provided.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
+        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Core reads pools and at most --limit pair overviews. Full adds token-level liquidity history over --from/--to (default one day), using 4h snapshots. Each historical response is bounded to 100 rows. This analyzes token pools, not a wallet's LP fees or yield.\n\nUse cases:\n- Spotting thin or concentrated liquidity across pools before trading or listing.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 20 pools; shares are within those pools\n- Liquidity history is per token, not per pool\n- No slippage, APR or impermanent-loss figures\n\n### Execution notes\n\n- Pool percentages are relative to the fetched page, not all market liquidity. Pair details cover at most five pools.\n- Historical liquidity belongs to the token, not each pool. USD changes do not prove LP withdrawals; no slippage quote, LP APR or impermanent-loss calculation is provided.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
         "preview_command": "birdeye-cli case skill-lp-analysis --address <SOLANA_ADDRESS> --scan-limit 10 --limit 3 --short --estimate-cu",
         "run_command": "birdeye-cli case skill-lp-analysis --address <SOLANA_ADDRESS> --scan-limit 10 --limit 3 --short",
         "result": "Pool liquidity and activity, shares within the fetched pool page, bounded pair details and optional token-level liquidity history.",
@@ -1207,13 +1211,13 @@
       },
       "detail": {
         "use_cases": [
-          "Spotting concentration and insider risk; seeing who could dump."
+          "Spotting thin or concentrated liquidity across pools before trading or listing."
         ],
         "core_capabilities": [
-          "List up to 20 pools of a Solana token with DEX, liquidity and 24h volume",
-          "Show each pool's share of the observed liquidity",
-          "Pull 24h volume and trade count for up to 5 pairs",
-          "Full depth adds liquidity and exit-liquidity history in 4h snapshots"
+          "Fetch up to 20 liquidity pools sorted by USD liquidity and compute each pool's share of the fetched page",
+          "Enrich 1 to 5 top pools (default 3) with pair-level 24h USD volume and trade counts",
+          "Add up to 100 token-level 4h liquidity and exit-liquidity snapshots in full depth",
+          "Compute first-to-last token liquidity percentage change when at least 2 valid snapshots exist"
         ],
         "just_say_to_your_agent": [
           "Where is <TOKEN_ADDRESS> traded, and which pool holds the most liquidity?",
@@ -1370,7 +1374,7 @@
                 "params": {
                   "ui_amount_mode": "raw"
                 },
-                "cost": 15,
+                "cost": 18,
                 "subjects": {
                   "from": [
                     "markets"
@@ -1381,7 +1385,7 @@
                 "subjectKey": "address"
               }
             ],
-            "estimatedCu": 70,
+            "estimatedCu": 79,
             "maxRequests": 4,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [
@@ -1401,7 +1405,7 @@
       "id": "skill-smart-money-holders",
       "title": "Smart Money Holder Analysis",
       "category": "wallet",
-      "description": "See which smart traders hold a Solana token, showing each wallet’s share of supply, average buy price, PnL, buy/sell volume and first trade time, plus the cohort’s buy/sell activity over time.",
+      "description": "Inspect Birdeye-labeled smart traders holding a Solana token, returning each wallet's balance, supply share, position PnL and lifetime buy/sell volume, plus an optional bucketed activity timeline.",
       "usage": {
         "input": "A Solana token address, scan-limit (1–50 positions), optional include-exited and depth full. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. The subject is a token, not a wallet. Core uses the smart_trader label and excludes zero-balance positions. --include-exited includes wallets that no longer hold the token. Full adds --from/--to and --tracker-frame activity; default one day in hourly buckets.\n\nUse cases:\n- Confirming smart-money conviction before entry; spotting smart money exiting.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 50 smart-trader positions per run\n- Labels are observed cohorts, not verified identities\n\n### Execution notes\n\n- Provider labels describe observed cohorts, not verified identities. Holdings are a snapshot; a position's lifetime buy/sell totals are not activity in the requested timeline window.\n- Timeline totals cover returned buckets. Bucket wallet counts cannot be added as unique wallets; detail pages cap wallets per bucket and may have more pages. Unsupported tokens and absent cohorts stay unavailable.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -1415,10 +1419,10 @@
           "Confirming smart-money conviction before entry; spotting smart money exiting."
         ],
         "core_capabilities": [
-          "See how many Birdeye-labeled smart traders hold a Solana token and their combined supply share",
-          "List up to 50 smart-trader positions with holding, supply share, PnL and lifetime buys and sells",
-          "Full depth adds hourly buy and sell activity with a net-flow signal",
-          "Optionally include wallets that have already exited"
+          "Read smart_trader cohort count and total supply share alongside up to 50 individual labeled positions",
+          "Exclude zero-balance exited wallets by default, with --include-exited available to inspect former holders",
+          "Add bucketed smart_trader buy/sell USD flow, net dominance label and deduplicated wallet samples in full depth",
+          "Keep current holdings and lifetime position totals separate from activity within the requested timeline window"
         ],
         "just_say_to_your_agent": [
           "Are smart traders holding <TOKEN_ADDRESS>?",
@@ -1602,7 +1606,7 @@
             "format": "text",
             "kind": "illustrative",
             "description": "Illustrative example supplied for documentation; not a live API response or a verified market snapshot.",
-            "output": "PUMP (pumpCm…Dfn) · 2,167 smart traders hold 0.33% of supply\nwallet                                        supply   position PnL\nGNRgBxkRFnyLYUTX8DSs3SM3Wm4jYSHQn6JQQVXapoRc  0.025%   +$404.31K\nECUa5EfrNgNPAp4SsjZyf6qhS1rvQE14wvLBurYBctfw  0.025%   +$553.18K\nHYcLuHtcXYFQNYzTsh3gfBYdDtgULdcAQUdHbB5J31h8  0.024%    -$32.42K\nLast 24h: bought $2.00M, sold $951.45K, net +$1.04M → buy-dominant"
+            "output": "PUMP (pumpCm...Dfn) · 2,167 smart traders hold 0.33% of supply\nwallet                                        supply   position PnL\nGNRgBxkRFnyLYUTX8DSs3SM3Wm4jYSHQn6JQQVXapoRc  0.025%   +$404.31K\nECUa5EfrNgNPAp4SsjZyf6qhS1rvQE14wvLBurYBctfw  0.025%   +$553.18K\nHYcLuHtcXYFQNYzTsh3gfBYdDtgULdcAQUdHbB5J31h8  0.024%    -$32.42K\nLast 24h: bought $2.00M, sold $951.45K, net +$1.04M -> buy-dominant"
           }
         }
       }
@@ -1611,7 +1615,7 @@
       "id": "skill-kol-signal",
       "title": "KOL Buy/Sell Signal",
       "category": "wallet",
-      "description": "Summarize KOL buying and selling on a Solana token over a chosen window, showing buy and sell USD, net flow, a buy/sell dominance label and optional wallet-level activity.",
+      "description": "Summarize KOL buying and selling on a Solana token over a bounded time window, returning buy and sell USD totals, net flow, a deterministic dominance label and optional sampled KOL wallets.",
       "usage": {
         "input": "A Solana token address, optional from/to timestamps, tracker-frame, signal-threshold-usd and depth full. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Uses the KOL tracker for bounded historical buckets, rather than rolling money-flow or top-trader labels. Default is one day in hourly buckets. Full adds wallet details. Net USD above the threshold is buy-dominant, below its negative is sell-dominant; otherwise balanced. Missing buckets/cohort evidence stay unknown. This runs once and does not subscribe or send alerts.\n\nUse cases:\n- Following KOL calls, alert bots, detecting KOL exits.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Birdeye-labeled KOL wallets only, not a market-wide feed\n- Activity comes in time buckets, not single transactions\n\n### Execution notes\n\n- Provider labels describe observed cohorts, not verified identities. Holdings are a snapshot; a position's lifetime buy/sell totals are not activity in the requested timeline window.\n- Timeline totals cover returned buckets. Bucket wallet counts cannot be added as unique wallets; detail pages cap wallets per bucket and may have more pages. Unsupported tokens and absent cohorts stay unavailable.\n- Signal describes only returned KOL activity, not a recommendation or market-wide feed. Detail rows are time buckets, not individual transactions; no transaction hash is inferred.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -1625,10 +1629,10 @@
           "Following KOL calls, alert bots, detecting KOL exits."
         ],
         "core_capabilities": [
-          "Total buy and sell USD from Birdeye-labeled KOL wallets on a Solana token",
-          "Net flow with a buy-dominant, sell-dominant or balanced label",
-          "Hourly buckets over the last day by default, or your own time range and threshold",
-          "Full depth adds a sample of the KOL wallets that traded"
+          "Aggregate dated buy and sell USD buckets exclusively for Birdeye's kol wallet cohort",
+          "Classify net flow against --signal-threshold-usd into buy-dominant, sell-dominant, balanced, no-observed-activity or unknown",
+          "Support custom Unix --from/--to windows and bucket resolutions from 1m to 1D (default 24h in 1h buckets)",
+          "Add per-bucket KOL wallet activity and deduplicated sample wallet counts in full depth"
         ],
         "just_say_to_your_agent": [
           "Are KOLs buying or selling <TOKEN_ADDRESS>?",
@@ -1809,7 +1813,7 @@
       "id": "skill-token-dd-score",
       "title": "Token Due-Diligence Score",
       "category": "token",
-      "description": "Score any Solana token 0–100 with an A+ to F rating across five pillars — security, holder concentration, trading activity, liquidity and smart money — showing each pillar’s points and the reason behind every deduction.",
+      "description": "Score any Solana token 0-100 with an A+ to F rating across five pillars (security, holder concentration, trading activity, liquidity and smart money), reporting each pillar's score, coverage, drawdown gate and deductions.",
       "usage": {
         "input": "A Solana token address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu. Token Due-Diligence Score combines Standard and Advanced in one skill. Use --dd-mode standard for two API calls, or --dd-mode advanced (default) for seven calls and deeper holder, liquidity and smart-money evidence. Preview the selected mode before running. HTTP automation can call POST /token-dd on `birdeye-api`, a local wrapper server that ships with birdeye-cli (not Birdeye's public REST API), sending the user's Birdeye key in X-API-KEY for each live request. The wrapper never uses a server key; estimates need no key. The endpoint is Solana-only and uses snake_case inputs.\n\nUse cases:\n- Pre-buy check, grading a shortlist, auto-rating tokens in a bot or wallet.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Standard and Advanced scores are not comparable\n- Checks without data are left out of the score\n- Advanced samples top holders, not every holder\n\n### Execution notes\n\n- Standard uses overview/security only; advanced adds holder, flow and liquidity evidence. Scores from different modes or coverage are not comparable.\n- Advanced distribution covers 10–50 top wallets, holders one page of up to 100, and liquidity 1–100 candles. Labeled cohorts can overlap; these samples are not the full holder population.\n- Liquidity OHLC reserves a provisional 30 CU, not a verified billing upper bound. Missing checks are excluded from scored coverage and cannot establish safety.\n- Only the default scoring preset is available; canonical-mint, liquid-staking-token (LST) and pace checks and alternative presets are not included. Local re-scoring cannot fetch missing or wider-window evidence.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -1823,10 +1827,12 @@
           "Pre-buy check, grading a shortlist, auto-rating tokens in a bot or wallet."
         ],
         "core_capabilities": [
-          "0–100 score from 5 weighted pillars: security, holders, activity, liquidity, smart money",
-          "Rating from A+ to F, with a verdict from HOT to CRITICAL",
-          "Standard (2 calls) or Advanced (7 calls) with holder, flow and liquidity evidence",
-          "Missing checks show N/A and don't count; re-score a saved run at 0 CU"
+          "Compute a deterministic 0-100 score across 5 pillars: Security (17%), Holders (28%), Activity (20%), Liquidity (25%) and Smart Money (10%)",
+          "Force Security and final score to 0 (F / CRITICAL) immediately when isHoneypot === true",
+          "Apply a peak-to-current liquidity and exit-liquidity drawdown gate (up to a 15% discount)",
+          "Drop unavailable signals and re-normalize remaining weights while reporting exact per-pillar coverage",
+          "Support Standard (2 calls, 51 CU) and Advanced (7 calls, provisional 181 CU) plus 0-CU local --rescore",
+          "Serve identical scoring via CLI, token-dd-score binary, or POST /token-dd on birdeye-api"
         ],
         "just_say_to_your_agent": [
           "Run a due-diligence score on <TOKEN_ADDRESS>",
@@ -2098,7 +2104,7 @@
             "format": "text",
             "kind": "illustrative",
             "description": "Illustrative example supplied for documentation; not a live API response or a verified market snapshot.",
-            "output": "PUMP (pumpCm…Dfn) · Token Due-Diligence Score (advanced)\nScore 79.0 / 100 · Rating B · FAIR\nsecurity   holders   activity   liquidity   smart money\n   100        86        60         87            40\nLiquidity drawdown 2.5% · no hard blocks"
+            "output": "PUMP (pumpCm...Dfn) · Token Due-Diligence Score (advanced)\nScore 79.0 / 100 · Rating B · FAIR\nsecurity   holders   activity   liquidity   smart money\n   100        86        60         87            40\nLiquidity drawdown 2.5% · no hard blocks"
           }
         }
       }
@@ -2107,7 +2113,7 @@
       "id": "skill-trending-list",
       "title": "Token Trending",
       "category": "discover",
-      "description": "Rank trending Solana tokens by trending rank, volume or liquidity over 1h to 24h, showing price, price and volume change, market cap, FDV and liquidity.",
+      "description": "Rank trending Solana tokens by trending rank, volume or liquidity over 1h, 4h or 24h, returning price, price and volume change, market cap, FDV and liquidity.",
       "usage": {
         "input": "No address is required. Choose filters appropriate to the research question. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Daily market scan, picking candidates for due diligence, trending feeds for bots.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Up to 50 tokens per run; intervals 1h, 4h or 24h\n- Platform filter works with the V3 token list only\n- A ranking, not a risk screen\n\n### Execution notes\n\n- This skill remains Solana-only even though the underlying raw Token List V3 operation supports other chains.\n- The default scan is one page of up to 50 tokens; per-step overrides remain bounded by the selected endpoint. Intervals are 1h, 4h or 24h. This ranking is not a market-wide scan or a risk screen.\n- Platform filters require v3-list. Native trending permits volume, liquidity or rank; rank requires native trending. No per-token security or holder hydration is performed.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -2121,10 +2127,11 @@
           "Daily market scan, picking candidates for due diligence, trending feeds for bots."
         ],
         "core_capabilities": [
-          "Rank Solana tokens by 1h, 4h or 24h volume, liquidity, market cap, holders or trade count",
-          "Narrow the list to one launch platform, such as pump.fun",
-          "Switch to Birdeye's native trending rank for the same order as Birdeye's trending page",
-          "Show price and volume change, market cap, FDV and liquidity for up to 50 tokens"
+          "Rank up to 50 Solana tokens by 1h, 4h or 24h volume, liquidity, market cap, holders or trade count",
+          "Filter Token List V3 results to a single launch platform such as pump.fun",
+          "Switch to Birdeye's native trending feed (--list-source trending) to match Birdeye's trending rank",
+          "Reject incompatible source and sort combinations during preflight before spending CU",
+          "Return price, volume change, market cap, FDV and liquidity in a single 30 or 50 CU call"
         ],
         "just_say_to_your_agent": [
           "Show me the top 20 Solana tokens by 24h volume",
@@ -2295,7 +2302,7 @@
       "id": "skill-smart-wallets",
       "title": "Smart Wallets",
       "category": "discover",
-      "description": "Discover smart-money wallets on Solana from the top traders of Birdeye’s smart-money tokens, with a deduplicated shortlist and fast, standard or deep scan depth.",
+      "description": "Discover smart-money wallets on Solana from the top traders of Birdeye's smart-money tokens, returning a deduplicated shortlist across fast, standard or deep scan modes.",
       "usage": {
         "input": "No address is required. Choose filters appropriate to the research question. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Finding wallets worth following or copy-trading; seeding watchlists for smart-money and KOL tracking.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Shortlists up to 5 wallets from top traders of smart-money tokens\n- Not a complete wallet leaderboard\n- Wallet PnL needs standard or deep mode\n\n### Execution notes\n\n- Default discovery takes at most 20 smart-money tokens from a 1d page, then ten 30d top traders for each of 1–5 selected tokens. It deduplicates at most 1–5 wallets in provider order; this is not a complete wallet leaderboard.\n- Fast mode has no wallet-wide PnL evidence; standard adds 30d PnL and deep adds holdings and a per-token PnL page. Token-scoped trader PnL cannot be summed into wallet-wide PnL or win rate.\n- Provider labels may be incomplete and do not establish future performance. Holdings and positions are paginated samples; no copy-trade return is calculated.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -2309,10 +2316,10 @@
           "Finding wallets worth following or copy-trading; seeding watchlists for smart-money and KOL tracking."
         ],
         "core_capabilities": [
-          "Start from the tokens on Birdeye's smart-money list",
-          "Find the top traders of each token and remove duplicate wallets",
-          "Standard depth adds each wallet's PnL summary; deep depth adds holdings and per-token PnL",
-          "Keeps per-token PnL separate and never adds it up as a wallet total"
+          "Seed discovery from up to 20 tokens on Birdeye's 1d smart-money token list",
+          "Fetch 30d top traders for 1 to 5 selected tokens and deduplicate wallet addresses in provider order",
+          "Add 30d wallet-wide PnL summaries in standard mode and current holdings plus per-token PnL in deep mode",
+          "Keep token-scoped trader PnL separate and never sum overlapping token results into wallet-wide PnL"
         ],
         "just_say_to_your_agent": [
           "Find wallets trading the tokens smart money is buying on Solana",
@@ -2499,7 +2506,7 @@
             "format": "text",
             "kind": "illustrative",
             "description": "Illustrative example supplied for documentation; not a live API response or a verified market snapshot.",
-            "output": "Smart-money tokens → top traders: 28 wallets seen, 3 shortlisted\nA9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk · top trader of DJT, MSFTx\n4aWgCnEDx7YnriGShBxSRRNjy6RN8wZrMQGHgzA8sH4M · top trader of DJT\nbpfe9tJukfJWf4M8SPVR1kzby6NCfH45zA87vbYgtG5 · top trader of DJT\nStandard mode adds 30d PnL per wallet; deep adds holdings"
+            "output": "Smart-money tokens -> top traders: 28 wallets seen, 3 shortlisted\nA9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk · top trader of DJT, MSFTx\n4aWgCnEDx7YnriGShBxSRRNjy6RN8wZrMQGHgzA8sH4M · top trader of DJT\nbpfe9tJukfJWf4M8SPVR1kzby6NCfH45zA87vbYgtG5 · top trader of DJT\nStandard mode adds 30d PnL per wallet; deep adds holdings"
           }
         }
       }
@@ -2508,7 +2515,7 @@
       "id": "skill-contract-dd",
       "title": "Contract Due-Diligence Score",
       "category": "token",
-      "description": "Check a Solana token’s contract controls, holder concentration and optional candle pattern, with missing controls kept unknown and no overall safety score.",
+      "description": "Check a Solana token's contract controls, top-10 wallet concentration and optional candlestick pattern, keeping missing controls unknown without emitting a synthetic safety score.",
       "usage": {
         "input": "A Solana token address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Checking contract controls and concentration before deeper token research; adding optional chart context.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- No source-code audit, sell simulation or LP-lock check\n- No safety score; missing controls stay unknown\n- Candle check needs at least 8 closed candles\n\n### Execution notes\n\n- Uses Birdeye observations, a top-ten wallet distribution and optional candles; it does not audit source code, simulate selling, or independently verify LP locks.\n- No Safe tier or composite safety score is produced. Missing controls remain unknown, and price action cannot establish contract safety.\n- Candles use closed observations with a maximum 5000-interval request window; at least eight valid closed candles are needed for a pattern. --skip-kline omits that evidence and its CU.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -2522,10 +2529,10 @@
           "Checking contract controls and concentration before deeper token research; adding optional chart context."
         ],
         "core_capabilities": [
-          "Check contract controls from Birdeye security data",
-          "Show how much supply the top 10 wallets hold",
-          "Read the candle pattern and score; skip it with --skip-kline to save 100 CU",
-          "No safety score: unknown controls stay unknown"
+          "Combine token overview, Solana mint/freeze authority resolution and top-10 wallet distribution",
+          "Classify closed OHLCV candles into 11 chart patterns with a 0-100 heuristic pattern score",
+          "Support --skip-kline to drop the 100 CU candle request and run contract + ownership checks in 78 CU",
+          "Keep missing honeypot, LP-lock and authority fields explicitly unknown with compositeSafetyScore = null"
         ],
         "just_say_to_your_agent": [
           "Check the contract controls and holder concentration of <TOKEN_ADDRESS>",
@@ -2734,10 +2741,10 @@
       "id": "skill-rugcheck-audit",
       "title": "RugCheck Audit",
       "category": "token",
-      "description": "Review a Solana token’s rug risk — contract controls, holder concentration, labeled holder groups and liquidity history — with every unverified check listed instead of assumed safe.",
+      "description": "Review a Solana token's rug-risk evidence across contract controls, top-20 holders, labeled holder cohorts and measured 4h liquidity history, listing unverified checks explicitly.",
       "usage": {
         "input": "A Solana token address. Supported chains in this CLI: solana.",
-        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- A fast yes/no safety gate before buying or listing a token; auto-blocking risky tokens in wallets, DEX listings and trading bots.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Uses Birdeye data; not a RugCheck.org integration\n- No honeypot simulation or LP-lock verification\n- A drop in USD liquidity doesn't prove an LP pull\n\n### Execution notes\n\n- Uses Birdeye, not RugCheck.org. Honeypot simulation and independent LP-lock verification are unavailable; unknown controls are not passed checks.\n- Default holder evidence is one 20-row page plus labeled cohorts. Liquidity history takes at most 100 snapshots; at least two are required for a change calculation. Cohorts can overlap.\n- USD liquidity changes do not prove LP withdrawal; price falls are never substituted for liquidity history. Liquidity-history CU uses a conservative resolution/lookback estimate, not confirmed billing.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
+        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- A fast evidence check before buying or listing a token; flagging unverified controls and liquidity drops.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Uses Birdeye data; not a RugCheck.org integration\n- No honeypot simulation or LP-lock verification\n- A drop in USD liquidity doesn't prove an LP pull\n\n### Execution notes\n\n- Uses Birdeye, not RugCheck.org. Honeypot simulation and independent LP-lock verification are unavailable; unknown controls are not passed checks.\n- Default holder evidence is one 20-row page plus labeled cohorts. Liquidity history takes at most 100 snapshots; at least two are required for a change calculation. Cohorts can overlap.\n- USD liquidity changes do not prove LP withdrawal; price falls are never substituted for liquidity history. Liquidity-history CU uses a conservative resolution/lookback estimate, not confirmed billing.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
         "preview_command": "birdeye-cli case skill-rugcheck-audit --address <SOLANA_ADDRESS> --short --estimate-cu",
         "run_command": "birdeye-cli case skill-rugcheck-audit --address <SOLANA_ADDRESS> --short",
         "result": "Birdeye observations, holder groups and historical liquidity snapshots. This is not a RugCheck.org integration; unavailable honeypot/LP-lock checks are explicit.",
@@ -2745,13 +2752,13 @@
       },
       "detail": {
         "use_cases": [
-          "A fast yes/no safety gate before buying or listing a token; auto-blocking risky tokens in wallets, DEX listings and trading bots."
+          "A fast evidence check before buying or listing a token; flagging unverified controls and liquidity drops."
         ],
         "core_capabilities": [
-          "Check contract controls from Birdeye security data",
-          "List the top 20 holders and labeled holder groups",
-          "Track liquidity in 4h snapshots across your window",
-          "List honeypot and LP-lock checks as unavailable instead of assuming them safe"
+          "Inspect Solana mint and freeze controls and top-10 token-account share from Birdeye security data",
+          "Combine a 20-wallet holder page with labeled cohort shares (dev, sniper, bundler, insider)",
+          "Measure actual USD liquidity percentage change across 4h historical liquidity snapshots (up to 100 points)",
+          "Report honeypot simulation and independent LP-lock verification as unavailable rather than safe"
         ],
         "just_say_to_your_agent": [
           "Audit <TOKEN_ADDRESS> for rug risk",
@@ -2957,7 +2964,7 @@
       "id": "skill-kline-pattern",
       "title": "Token Kline Pattern",
       "category": "token",
-      "description": "Read a Solana token’s candlestick chart at a chosen resolution and window, detect the price pattern, score it 0–100 and mark observed support and resistance levels.",
+      "description": "Read a Solana token's closed OHLCV candlesticks at a chosen resolution and window, classify 1 of 11 price patterns, compute a 0-100 heuristic score and report observed support and resistance.",
       "usage": {
         "input": "A Solana token address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Timing entries and exits around key price levels; adding chart signals to trading agents and alert bots.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Candles from 1m to 1D; needs at least 8 closed candles\n- Support and resistance are observed levels, not forecasts\n- The score is a heuristic, not a backtest\n\n### Execution notes\n\n- Supports 1m, 5m, 15m, 30m, 1H, 4H and 1D candles over a maximum 5000-interval request window. Intervals are case-sensitive; closed valid candles only, with at least eight required.\n- Reports invalid candles and gaps; a missing volume baseline receives no volume adjustment. Observed support/resistance are sample extrema, not forecasts.\n- The pattern score is a heuristic, not a backtest or prediction. OHLCV CU reserves the largest documented tier; actual billing may differ.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -2971,10 +2978,11 @@
           "Timing entries and exits around key price levels; adding chart signals to trading agents and alert bots."
         ],
         "core_capabilities": [
-          "11 patterns, such as uptrend channel, breakdown, slow bleed and basing at lows",
-          "0–100 score with each adjustment listed, plus observed support and resistance",
-          "Trend, slope, volatility, drawdown, volume and recovery measurements",
-          "Uses closed candles only and needs at least 8 of them"
+          "Filter out incomplete open candles, malformed OHLCV bars and duplicate timestamps before calculation",
+          "Require at least 8 valid closed candles and enforce the 5,000-interval OHLCV V3 window limit",
+          "Evaluate 11 ordered first-match candlestick patterns from trend, slope, volatility, drawdown, recovery and volume ratio",
+          "Compute a 0-100 heuristic score (50 + pattern delta + risk penalties) with every adjustment itemized",
+          "Report window support (min low), resistance (max high), invalid candle count and timestamp gap count"
         ],
         "just_say_to_your_agent": [
           "What chart pattern is <TOKEN_ADDRESS> in on the 1-hour chart this week?",
@@ -3146,7 +3154,7 @@
       "id": "skill-wallet-score",
       "title": "Wallet Score",
       "category": "wallet",
-      "description": "Score any Solana wallet 0–100 on profitability, consistency, trade quality and activity, showing PnL, win rate and the breakdown behind each component.",
+      "description": "Score any Solana wallet 0-100 on profitability (35%), consistency (35%), trade quality (20%) and activity (10%) across matched 30d and 90d PnL windows, with sustainability caps.",
       "usage": {
         "input": "A Solana wallet address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Vetting a wallet before copy-trading; ranking wallets.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Scored on fixed 30d and 90d PnL windows only\n- Reads up to 100 positions, not the full portfolio\n- Not a forecast of copy-trading returns\n\n### Execution notes\n\n- Alpha requires matching 30d/90d duration-only PnL and a 30d position page using the same accounting method. Other duration inputs are rejected; incompatible overrides or skipped/missing positions make the score unavailable.\n- Positions and holdings are one page of up to 100 each by default, not the full portfolio. The 24h summary is additional context, not a replacement for the required scoring windows.\n- First funding is provenance, not proven wallet age. The alpha score is a research heuristic, not expected copy-trading ROI; provider history can be incomplete.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -3160,10 +3168,11 @@
           "Vetting a wallet before copy-trading; ranking wallets."
         ],
         "core_capabilities": [
-          "0–100 alpha score from 4 components: profitability 35%, consistency 35%, quality 20%, activity 10%",
-          "Scores fixed 30d and 90d PnL windows plus 30d positions; 24h PnL is context only",
-          "Shows each component's score and the inputs behind it",
-          "Returns no score when required data is missing"
+          "Compute a 0-100 Wallet Alpha score (v3.2) from Profitability (35%), Consistency (35%), Quality (20%) and Activity (10%)",
+          "Enforce matching wallet, accounting method (wac or net_cash) and duration_only 30d/90d PnL scopes",
+          "Apply strict sustainability caps when 30d realized PnL <= 0 (cap 39), 90d <= 0 (cap 49), or prior 60d lost > $100 (cap 69)",
+          "Return alphaScore = null instead of zero-filling when required PnL or position inputs are missing",
+          "Allow --skip-portfolio and --skip-first-funded to save 70 CU without affecting the alpha calculation"
         ],
         "just_say_to_your_agent": [
           "Score wallet <WALLET_ADDRESS> on Solana",
@@ -3317,7 +3326,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl90",
@@ -3328,7 +3337,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl24",
@@ -3339,7 +3348,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-details",
@@ -3365,7 +3374,7 @@
                   "offset": 0,
                   "sort_type": "desc"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "first-funded",
@@ -3376,7 +3385,7 @@
                 "cost": 40
               }
             ],
-            "estimatedCu": 150,
+            "estimatedCu": 190,
             "maxRequests": 6,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [
@@ -3389,7 +3398,7 @@
             "format": "text",
             "kind": "illustrative",
             "description": "Illustrative example supplied for documentation; not a live API response or a verified market snapshot.",
-            "output": "wallet FtFt…kJPQ · Wallet Score\nAlpha score 52.8 / 100 from 100 positions\nprofitability   consistency   quality   activity\n     0             91            70         70"
+            "output": "wallet FtFt...kJPQ · Wallet Score\nAlpha score 52.8 / 100 from 100 positions\nprofitability   consistency   quality   activity\n     0             91            70         70"
           }
         }
       }
@@ -3398,7 +3407,7 @@
       "id": "skill-wallet-style",
       "title": "Wallet Style",
       "category": "wallet",
-      "description": "Tag a Solana wallet’s trading style from trade frequency and PnL profile, with a style label and the numbers behind it.",
+      "description": "Classify a Solana wallet's trading style on a 4x5 trade-frequency by realized-PnL matrix over 7d or 30d, reporting daily trade pace, realized ROI, win rate and heavy-loss position share.",
       "usage": {
         "input": "A Solana wallet address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Knowing how a wallet trades before following it; segmenting users in wallet apps.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- 7d or 30d windows only\n- Reads up to 100 positions per run\n\n### Execution notes\n\n- Style classification supports 7d or 30d only, with matching summary and position scopes. Missing, empty, incompatible or skipped positions can make classification unavailable.\n- The default position and optional transaction requests each return up to 100 rows. Loss share describes fetched positions; it is not a full wallet census.\n- Frequency and PnL do not establish holding time, intent or trader identity. First funding does not establish wallet age; the result is not a return forecast.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -3412,10 +3421,10 @@
           "Knowing how a wallet trades before following it; segmenting users in wallet apps."
         ],
         "core_capabilities": [
-          "Style label from trade frequency (Rare, Regular, Frequent, Machine) and result (Heavy loss to Strong profit)",
-          "Trades per day, realized ROI and win rate",
-          "Share of tokens closed at a loss",
-          "7-day or 30-day window"
+          "Pair a 4-tier trade-frequency label (Rare, Regular, Frequent, Machine) with a 5-tier PnL outcome (Strong profit to Heavy loss)",
+          "Enforce matching 7d or 30d duration_only scopes across PnL summary and per-token position details",
+          "Measure heavy-loss position share across the fetched page using a -50% realized return threshold",
+          "Allow --skip-first-funded and --skip-transactions to cut CU from 150 down to 60 without losing the style label"
         ],
         "just_say_to_your_agent": [
           "What kind of trader is <WALLET_ADDRESS>?",
@@ -3568,7 +3577,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-details",
@@ -3604,7 +3613,7 @@
                 "cost": 50
               }
             ],
-            "estimatedCu": 140,
+            "estimatedCu": 150,
             "maxRequests": 4,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [
@@ -3625,7 +3634,7 @@
       "id": "skill-wallet-analysis",
       "title": "Wallet Analysis",
       "category": "wallet",
-      "description": "Deep-dive a Solana wallet’s portfolio and performance — holdings, realized and unrealized PnL, ROI, win rate and per-token PnL from 24h to all-time — plus the wallet that first funded it.",
+      "description": "Inspect a Solana wallet's portfolio and performance across up to five PnL windows (24h, 7d, 30d, 90d and all-time), alongside per-token positions, current holdings, transactions and first funding.",
       "usage": {
         "input": "A Solana wallet address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Portfolio view in wallet apps; due diligence on a wallet.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Windows 24h, 7d, 30d, 90d and all; they overlap\n- Up to 100 holdings, positions and transactions each\n\n### Execution notes\n\n- Select up to five distinct summary windows from 24h, 7d, 30d, 90d and all. These overlap and must not be added. Per-token positions use the separate duration input, default 30d.\n- Default holdings, positions and transactions each cover one page of up to 100 rows; low-liquidity assets and provider history may be missing. --skip-* flags remove evidence, not just output.\n- Net worth is not PnL, first funding is not proven age, and observed PnL is not copy-trade ROI. Preserve the accounting method and requested windows in comparisons.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -3639,10 +3648,10 @@
           "Portfolio view in wallet apps; due diligence on a wallet."
         ],
         "core_capabilities": [
-          "Realized and unrealized PnL for 24h, 7d, 30d, 90d and all time, each shown separately",
-          "Per-token PnL",
-          "Current holdings",
-          "Recent transactions and the wallet's first funding transaction"
+          "Compare realized and unrealized PnL, cashflows, trade counts and win rates across 1 to 5 distinct windows (24h, 7d, 30d, 90d, all)",
+          "Keep overlapping PnL windows strictly separate so overlapping profits or losses are never summed",
+          "Fetch up to 100 per-token PnL positions, 100 current holdings, 100 transactions and first-funding provenance",
+          "Support --intervals and four --skip-* flags to trim cost from 300 CU down to as low as 30 CU"
         ],
         "just_say_to_your_agent": [
           "Analyze wallet <WALLET_ADDRESS>",
@@ -3813,7 +3822,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-7d",
@@ -3824,7 +3833,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-30d",
@@ -3835,7 +3844,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-90d",
@@ -3846,7 +3855,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-all",
@@ -3857,7 +3866,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-details",
@@ -3883,7 +3892,7 @@
                   "offset": 0,
                   "sort_type": "desc"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "first-funded",
@@ -3904,7 +3913,7 @@
                 "cost": 50
               }
             ],
-            "estimatedCu": 240,
+            "estimatedCu": 300,
             "maxRequests": 9,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [
@@ -3925,7 +3934,7 @@
       "id": "skill-smart-money-profile",
       "title": "Smart Money Profile",
       "category": "wallet",
-      "description": "Profile a Solana wallet in one run — 7-day and 30-day PnL, win rate, positions, holdings, swaps and net-worth history.",
+      "description": "Profile a Solana wallet across 7-day and 30-day PnL, per-token positions, current holdings, recent swaps, first-funding provenance and 30 daily net-worth snapshots.",
       "usage": {
         "input": "A Solana wallet address. Supported chains in this CLI: solana.",
         "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Checking a wallet found in Smart Wallets or a KOL feed before copy-trading; building trader profile pages in wallet apps and communities.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- One wallet per run; up to 100 positions, holdings and trades\n- Net-worth change includes deposits and withdrawals\n\n### Execution notes\n\n- Profiles one supplied wallet using overlapping 7d/30d summaries. Position duration and the trade time cursor are separate inputs; do not merge incompatible scopes.\n- Default positions, holdings and trades each cover at most 100 rows, and net-worth history requests 30 daily snapshots. Trades are swaps, not complete transfer history.\n- Net-worth changes include deposits and withdrawals; neither those changes nor the smart-money label establish trading ROI or future returns. First funding is provenance only.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
@@ -3939,10 +3948,10 @@
           "Checking a wallet found in Smart Wallets or a KOL feed before copy-trading; building trader profile pages in wallet apps and communities."
         ],
         "core_capabilities": [
-          "7-day and 30-day PnL side by side",
-          "Per-token positions and current holdings",
-          "Swaps within your chosen time range",
-          "Daily net-worth history and the first funding transaction"
+          "Compare 7d and 30d duration_only PnL summaries side by side under a consistent accounting method",
+          "Combine up to 100 per-token PnL rows, 100 current holdings and up to 100 recent trader swaps before --to",
+          "Track 30 daily net-worth snapshots while distinguishing transfer-affected net worth from trading ROI",
+          "Support four --skip-* flags to drop optional evidence steps and reduce CU from 222 down to 110"
         ],
         "just_say_to_your_agent": [
           "Build a profile of wallet <WALLET_ADDRESS>",
@@ -4113,7 +4122,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl30",
@@ -4124,7 +4133,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "pnl-details",
@@ -4150,7 +4159,7 @@
                   "offset": 0,
                   "sort_type": "desc"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "first-funded",
@@ -4171,7 +4180,7 @@
                   "limit": 100,
                   "offset": 0
                 },
-                "cost": 10
+                "cost": 12
               },
               {
                 "id": "net-worth-history",
@@ -4187,7 +4196,7 @@
                 "cost": 50
               }
             ],
-            "estimatedCu": 190,
+            "estimatedCu": 222,
             "maxRequests": 7,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [
@@ -4209,10 +4218,10 @@
       "id": "skill-smart-money-leaderboard",
       "title": "Smart Money Leaderboard",
       "category": "wallet",
-      "description": "Rank up to 10 Solana wallets side by side on 7-day and 30-day PnL and win rate, to see which one performs best.",
+      "description": "Rank 1 to 10 supplied Solana wallets side by side on 30-day realized PnL percentile, 30-day win rate, unique token breadth and 7d-vs-30d win-rate momentum.",
       "usage": {
         "input": "One to ten Solana wallet addresses, separated by commas. Supported chains in this CLI: solana.",
-        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Choosing which wallet to copy among candidates; building trader leaderboards for communities and wallet apps.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Compares 1–10 wallets you supply; doesn't find top wallets\n- Ranks within your list only; 70 CU per wallet\n\n### Execution notes\n\n- Accepts 1–10 explicitly supplied Solana wallets, deduplicated before calls. This is a relative comparison of that list, not discovery of all top wallets.\n- Ranking requires matching 7d/30d duration-only summaries and complete comparison metrics; missing inputs remain unranked. Per-token evidence is one page of up to 100 rows per wallet by default.\n- Higher PnL improves relative rank, but the score is not absolute alpha or copy-trading ROI. Scores can change when the comparison set changes.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
+        "instructions": "Install birdeye-cli and configure your Birdeye API key. Replace placeholders with your inputs, preview the cost, then run with your chosen budget using --max-cu.\n\nUse cases:\n- Choosing which wallet to copy among candidates; building trader leaderboards for communities and wallet apps.\n\n## Supported chains and limitations\n\nSupported chains in this CLI: `solana`. Broader upstream API support does not enable additional chains for this skill.\n\n- Compares 1-10 wallets you supply; doesn't find top wallets\n- Ranks within your list only; 90 CU per wallet\n\n### Execution notes\n\n- Accepts 1–10 explicitly supplied Solana wallets, deduplicated before calls. This is a relative comparison of that list, not discovery of all top wallets.\n- Ranking requires matching 7d/30d duration-only summaries and complete comparison metrics; missing inputs remain unranked. Per-token evidence is one page of up to 100 rows per wallet by default.\n- Higher PnL improves relative rank, but the score is not absolute alpha or copy-trading ROI. Scores can change when the comparison set changes.\n\nLive requests require a Birdeye key with access to every requested endpoint; coverage may be incomplete. Plans fetch bounded pages, not complete populations. CU estimates exclude retries and are not confirmed billing. Skills perform research, not trading, continuous monitoring or copy-trade backtesting.",
         "preview_command": "birdeye-cli case skill-smart-money-leaderboard --wallets <WALLET_1,WALLET_2> --short --estimate-cu",
         "run_command": "birdeye-cli case skill-smart-money-leaderboard --wallets <WALLET_1,WALLET_2> --short",
         "result": "7d/30d performance and per-token evidence per wallet, ranked with higher PnL scoring higher. Missing metrics remain unranked.",
@@ -4223,10 +4232,10 @@
           "Choosing which wallet to copy among candidates; building trader leaderboards for communities and wallet apps."
         ],
         "core_capabilities": [
-          "Rank up to 10 wallets you supply",
-          "7-day and 30-day PnL and win rate, with per-token evidence for each wallet",
-          "Same PnL windows and accounting method for every wallet",
-          "Duplicate addresses are removed; wallets with missing data stay unranked"
+          "Deduplicate 1 to 10 supplied Solana wallet addresses before planning (90 CU per unique wallet)",
+          "Score eligible wallets on 30d win rate (40%), 30d PnL tie-averaged percentile (40%), token breadth (10%) and 7d-30d momentum (10%)",
+          "Enforce identical accounting method (wac or net_cash) and duration_only 7d/30d scopes across every wallet",
+          "Keep wallets with missing or mismatched comparison metrics unranked (rank: null) at the bottom rather than fabricating zeros"
         ],
         "just_say_to_your_agent": [
           "Rank these wallets by PnL: <WALLET_1>, <WALLET_2>, <WALLET_3>",
@@ -4237,8 +4246,8 @@
           "solana"
         ],
         "limitations": [
-          "Compares 1–10 wallets you supply; doesn't find top wallets",
-          "Ranks within your list only; 70 CU per wallet"
+          "Compares 1-10 wallets you supply; doesn't find top wallets",
+          "Ranks within your list only; 90 CU per wallet"
         ],
         "cli_parameters": [
           {
@@ -4363,7 +4372,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "wallet-1-30d",
@@ -4374,7 +4383,7 @@
                   "position_scope": "duration_only",
                   "pnl_method": "wac"
                 },
-                "cost": 20
+                "cost": 30
               },
               {
                 "id": "wallet-1-positions",
@@ -4392,7 +4401,7 @@
                 "cost": 30
               }
             ],
-            "estimatedCu": 70,
+            "estimatedCu": 90,
             "maxRequests": 3,
             "pricingVersion": "bds-2026-10-28-token-data-v1",
             "notes": [

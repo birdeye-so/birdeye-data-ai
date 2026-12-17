@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Review contract, holder and actual liquidity-history evidence for potential risk.",
   produces:
     "Birdeye observations, holder groups and historical liquidity snapshots. This is not a RugCheck.org integration; unavailable honeypot/LP-lock checks are explicit.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-rugcheck-audit/references/details.md",
   limitations: [
     "Uses Birdeye, not RugCheck.org. Honeypot simulation and independent LP-lock verification are unavailable; unknown controls are not passed checks.",
     "Default holder evidence is one 20-row page plus labeled cohorts. Liquidity history takes at most 100 snapshots; at least two are required for a change calculation. Cohorts can overlap.",

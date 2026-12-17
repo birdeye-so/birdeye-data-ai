@@ -14,7 +14,7 @@
 # 1. Preview the plan and CU (free, no API calls)
 birdeye-cli case skill-wallet-analysis --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --estimate-cu --short
 # 2. Run within a budget
-birdeye-cli case skill-wallet-analysis --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --max-cu 240 --short
+birdeye-cli case skill-wallet-analysis --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --max-cu 300 --short
 # Same through the bundled script (estimate only unless --max-cu is given)
 node scripts/run.mjs --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT
 ```

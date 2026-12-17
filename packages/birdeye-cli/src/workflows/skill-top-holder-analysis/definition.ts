@@ -3,6 +3,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-top-holder-analysis",
+  source: "skills/skill-top-holder-analysis/references/details.md",
   title: "Top Holder Analysis",
   purpose:
     "Inspect the largest holders of a Solana token and their share of supply. Use to investigate ownership concentration and labeled holder groups.",

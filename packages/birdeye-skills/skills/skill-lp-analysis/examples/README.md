@@ -14,7 +14,7 @@
 # 1. Preview the plan and CU (free, no API calls)
 birdeye-cli case skill-lp-analysis --address So11111111111111111111111111111111111111112 --estimate-cu --short
 # 2. Run within a budget
-birdeye-cli case skill-lp-analysis --address So11111111111111111111111111111111111111112 --max-cu 70 --short
+birdeye-cli case skill-lp-analysis --address So11111111111111111111111111111111111111112 --max-cu 79 --short
 # Same through the bundled script (estimate only unless --max-cu is given)
 node scripts/run.mjs --address So11111111111111111111111111111111111111112
 ```

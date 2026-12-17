@@ -67,7 +67,10 @@ test("bundled API catalog exposes current skills with complete detail content", 
     assert.equal(skill.description, content[skill.id].description);
     for (const useCase of content[skill.id].use_cases)
       assert.ok(skill.usage.instructions.includes(useCase));
-    const markdown = await readFile(`../birdeye-skills/skills/${skill.id}/SKILL.md`, "utf8");
+    const markdown = await readFile(
+      `../birdeye-skills/skills/${skill.id}/SKILL.md`,
+      "utf8",
+    );
     assert.ok(markdown.includes(content[skill.id].description));
     for (const limit of content[skill.id].limitations)
       assert.ok(markdown.includes(limit));
@@ -146,7 +149,9 @@ test("skill API filters catalog, persists independent counters, and rejects inva
   const previousDb = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
-  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve(
+    "../../apps/skills-api/catalog.json",
+  );
   try {
     const { listSkills: GET, recordSkillAction } = await bundle(
       "../../apps/skills-api/src/api.ts",
@@ -338,7 +343,9 @@ test("standalone HTTP server exposes routes, CORS preflight, and bounded request
   const directory = await mkdtemp(resolve(tmpdir(), "skill-http-"));
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   const previousDb = process.env.SKILL_STATS_DB_PATH;
-  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve(
+    "../../apps/skills-api/catalog.json",
+  );
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
   let server;
   try {
@@ -639,7 +646,9 @@ test("API and both demo hosts share canonical identities for all current skills 
   const previousDb = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
-  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve(
+    "../../apps/skills-api/catalog.json",
+  );
   let server, preview;
   try {
     const { createSkillServer } = await bundle(
@@ -766,7 +775,9 @@ test("demo host configuration normalizes origins, overrides environment and igno
       (key) => [key, process.env[key]],
     ),
   );
-  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve(
+    "../../apps/skills-api/catalog.json",
+  );
   process.env.SKILL_STATS_DB_PATH = resolve(directory, "stats.sqlite");
   try {
     const { createSkillServer } = await bundle(

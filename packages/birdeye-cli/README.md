@@ -15,7 +15,7 @@ git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/pa
 birdeye-cli --version
 ```
 
-`npm pack` builds the CLI and creates a tarball, which is then installed globally, so the install keeps working if you move or delete the clone. To run without installing, use `node dist/index.js` from this folder after `npm run build`. Updates, uninstalling, backups, PATH issues and a [中文安装指南](../../docs/installation.md#中文安装指南): [docs/installation.md](../../docs/installation.md).
+`npm pack` builds the CLI and creates a tarball, which is then installed globally, so the install keeps working if you move or delete the clone. To run without installing, use `node dist/index.js` from this folder after `npm run build`. Updates, uninstalling, backups and PATH issues: [docs/installation.md](../../docs/installation.md).
 
 ## First run
 
@@ -35,7 +35,7 @@ birdeye-cli usage show --short  # CU spent so far
 | `market <command>` | Rankings and candles: `trending`, `ohlcv`, `new-listings`, `smart-money`, `pair-overview` |
 | `portfolio <command>` | One wallet: `holdings`, `pnl-summary`, `pnl-details`, `trades`, `net-worth-history`, `first-funded` |
 | `cases` / `case <skill>` | List and run multi-step research skills (see below) |
-| `price-surge` | Screen tokens surging in price within a market-cap band ([guide](../../docs/workflows/price-surge.md)) |
+| `price-surge` | Screen tokens surging in price within a market-cap band ([guide](../birdeye-skills/skills/skill-price-surge/SKILL.md)) |
 | `capabilities`, `chains` | Every raw operation with its chains, inputs and CU; implemented chains |
 | `history`, `workflow` | Reopen saved runs without API calls; group calls under one budget |
 | `knowledge` | Search the bundled Birdeye docs offline (0 CU) |
@@ -63,7 +63,7 @@ birdeye-cli case skill-token-dd-score --address <token-address> --estimate-cu --
 birdeye-cli case skill-token-dd-score --address <token-address> --max-cu 200 --short
 ```
 
-To let a coding agent use them, install the published skills from [birdeye-skills](../birdeye-skills/README.md). Chain scope and limits per skill: [docs/workflows/skill-support.md](../../docs/workflows/skill-support.md). Skills are generated from `src/workflows/` straight into [`../birdeye-skills/skills`](../birdeye-skills/skills), their only copy; the CLI package does not ship them. `npm run build` bundles the Birdeye docs snapshot from [`spec/pricing/`](../../spec/pricing/) plus the CLI guides and skills into `knowledge/birdeye` for `birdeye-cli knowledge`.
+To let a coding agent use them, install the published skills from [birdeye-skills](../birdeye-skills/README.md). Chain scope and limits per skill: [docs/skill-support.md](../../docs/skill-support.md). Skills are generated from `src/workflows/` and `scripts/lib/skill-specs/` straight into [`../birdeye-skills/skills`](../birdeye-skills/skills), their only copy; the CLI package does not ship them directly. `npm run build` bundles the Birdeye docs snapshot from [`spec/pricing/`](../../spec/pricing/) plus the CLI guides and skills into `knowledge/birdeye` for `birdeye-cli knowledge`.
 
 ## Local web interface
 
@@ -81,7 +81,7 @@ The CLI also ships `birdeye-api`, a small HTTP server **you run yourself** that 
 birdeye-api --port 8788 --max-cu 320
 ```
 
-Each request carries the caller's own Birdeye key in `X-API-KEY`; the server stores no key. Responses include raw evidence, computed results and CU used. Inputs, chains and limits: [docs/workflows/internal-api.md](../../docs/workflows/internal-api.md).
+Each request carries the caller's own Birdeye key in `X-API-KEY`; the server stores no key. Responses include raw evidence, computed results and CU used. Inputs, chains and limits: [docs/internal-api.md](../../docs/internal-api.md).
 
 ## Configuration
 
@@ -114,9 +114,10 @@ More errors: [Usage → Common errors](../../docs/usage.md#common-errors).
 
 | Topic | Guide |
 | --- | --- |
-| Install, update, back up, uninstall (English and 中文) | [docs/installation.md](../../docs/installation.md) |
+| Install, update, back up, uninstall | [docs/installation.md](../../docs/installation.md) |
 | Commands, output, AI chat, common errors | [docs/usage.md](../../docs/usage.md) |
-| Research recipes, imports and skill details | [docs/workflows/README.md](../../docs/workflows/README.md) |
+| Skill chain support and limits | [docs/skill-support.md](../../docs/skill-support.md) |
+| Standalone HTTP research API | [docs/internal-api.md](../../docs/internal-api.md) |
 | How skills execute | [docs/architecture.md](../../docs/architecture.md) |
 | Browser-only demo build | [docs/browser-demo.md](../../docs/browser-demo.md) |
 | Product landing site (Next.js) | [apps/landing/README.md](../../apps/landing/README.md) |

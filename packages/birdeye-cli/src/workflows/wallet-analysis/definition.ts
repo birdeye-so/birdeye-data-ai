@@ -13,7 +13,7 @@ export default defineWorkflow({
     "Understand what a wallet holds, how its positions performed and what it traded in the chosen period.",
   produces:
     "Observed holdings, PnL and a page of trades. Full depth adds per-token PnL and token screening.",
-  source: "docs/workflows/workflow-wallet-analysis.md",
+  source: "docs/skill-support.md",
   window: "duration",
   planNotes: [
     "By default, trades fetch one page before to; from is not a lower bound for this endpoint. The page may include older trades and is not complete window coverage.",

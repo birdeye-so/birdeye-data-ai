@@ -13,7 +13,7 @@ export default defineWorkflow({
     "See how a wallet's observed asset value is distributed across the holdings page you fetch.",
   produces:
     "Asset values and relative weights for that page. Balances do not measure investment returns.",
-  source: "docs/workflows/README.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a, add } = context;

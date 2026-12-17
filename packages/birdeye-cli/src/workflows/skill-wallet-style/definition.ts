@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Describe how often a wallet trades and how profitable those trades were over a fixed period.",
   produces:
     "Frequency × PnL classification with sample size and per-token loss share. Transaction and first-funding evidence are optional.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-wallet-style/references/details.md",
   limitations: [
     "Style classification supports 7d or 30d only, with matching summary and position scopes. Missing, empty, incompatible or skipped positions can make classification unavailable.",
     "The default position and optional transaction requests each return up to 100 rows. Loss share describes fetched positions; it is not a full wallet census.",

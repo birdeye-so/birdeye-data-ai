@@ -3,6 +3,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-token-stats",
+  source: "skills/skill-token-stats/references/details.md",
   title: "Token Stats",
   window: "rolling",
   purpose:

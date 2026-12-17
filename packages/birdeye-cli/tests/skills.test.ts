@@ -379,7 +379,7 @@ test("leaderboard subjects deduplicate, placeholders cannot run and skip switche
     wallets: [wallet, wallet, second],
   });
   assert.equal(plan.maxRequests, 6);
-  assert.equal(plan.estimatedCu, 140);
+  assert.equal(plan.estimatedCu, 180);
   const preview = previewCase({ kind: "skill-smart-money-leaderboard" });
   assert.equal(preview.needsAddress, true);
   assert.equal(preview.input.wallets, undefined);
@@ -398,7 +398,7 @@ test("leaderboard subjects deduplicate, placeholders cannot run and skip switche
       skipFirstFunded: true,
       skipTransactions: true,
     }).estimatedCu,
-    50,
+    60,
   );
   assert.throws(() =>
     planCase({
