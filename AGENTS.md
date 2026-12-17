@@ -60,11 +60,11 @@ Solana token example: `So11111111111111111111111111111111111111112` (wrapped SOL
 | --- | --- | --- | --- | --- |
 | Current price | `GET /defi/price?address=<token>` | `birdeye-cli token price <token>` | 3 | Standard |
 | Token overview (price, market cap, liquidity, volume) | `GET /defi/token_overview?address=<token>` | `birdeye-cli token overview <token>` | 18 | Standard |
-| Find a token by name or symbol | `GET /defi/v3/search?keyword=<text>` | `birdeye-cli token search <text>` | 3 | Lite |
-| Trending tokens (Birdeye rank) | `GET /defi/token_trending?sort_by=rank&sort_type=asc&interval=24h&limit=20` | `birdeye-cli market trending` | 25 | Standard |
+| Find a token by name or symbol | `GET /defi/v3/search?keyword=<text>` | `birdeye-cli token search <text>` | 25 | Lite |
+| Trending tokens (Birdeye rank) | `GET /defi/token_trending?sort_by=rank&sort_type=asc&interval=24h&limit=20` | `birdeye-cli market trending` | 30 | Standard |
 | Contract security flags | `GET /defi/token_security?address=<token>` | `birdeye-cli token security <token>` | 30 | Lite |
 | Top holders | `GET /defi/v3/token/holder?address=<token>` | `birdeye-cli token holders <token>` | 30 | Standard |
-| Wallet PnL summary | `GET /wallet/v2/pnl/summary?wallet=<wallet>` | `birdeye-cli portfolio pnl-summary <wallet>` | 20 | Standard |
+| Wallet PnL summary | `GET /wallet/v2/pnl/summary?wallet=<wallet>` | `birdeye-cli portfolio pnl-summary <wallet>` | 30 | Standard |
 | CU used and remaining this cycle | `GET /utils/v1/credits` | `birdeye-cli usage credits` | 1 | Standard |
 
 Parameters for any route: open its row in `spec/README.md`, which links the docs page. Run `birdeye-cli <group> <command> --help` for CLI flags.
@@ -80,7 +80,7 @@ Use a skill when the question needs several calls plus judgement. Always run `--
 | "Is this token risky? Give me a score" | `skill-token-dd-score` (0–100, A+ to F). `--dd-mode standard` = 2 calls; `advanced` (default) = 7 calls | 51 / 181 |
 | "Full rug review" (controls, holder groups, liquidity history) | `skill-rugcheck-audit` | 258 |
 | "Contract controls plus chart pattern, no score" | `skill-contract-dd` | 178 |
-| "Analyze / score this wallet" | `skill-wallet-analysis`, `skill-wallet-score` | 240 / 150 |
+| "Analyze / score this wallet" | `skill-wallet-analysis`, `skill-wallet-score` | 300 / 190 |
 
 Est. CU is for default options; always run `--estimate-cu` with the real inputs. Every skill's `SKILL.md` lists its API calls, CU per call and lowest plan, and links shared references: `references/preflight.md` (checks before running), `errors.md`, `presentation.md` and `glossary.md`. `token-duediligence` is a compatibility alias of `skill-token-dd-score`; use the latter. Most skills are Solana-only (`skill-price-surge` also covers BSC, Base, Ethereum, Robinhood). Full list: [`packages/birdeye-skills/README.md`](packages/birdeye-skills/README.md).
 
@@ -133,7 +133,7 @@ More CLI errors: [`docs/usage.md#common-errors`](docs/usage.md#common-errors). H
 ## Working in this repo
 
 - `spec/` is the single source: pinned OpenAPI (`spec/openapi/`, refresh with `npm run spec:update`), the Birdeye docs snapshot (`spec/pricing/`: CU table, plans, WebSocket pages; refresh with `npm --prefix packages/birdeye-cli run knowledge:sync`), hand-written `links.json` and `packages.json`, and the generated `endpoints.json`, `websockets.json`, `skills.json`. `scripts/sync.mjs` reads it plus the built CLI (`packages/birdeye-cli/dist`) and generates `docs/api/`, `docs/websocket/`, each skill's `README.md`, `examples/`, `scripts/`, shared `references/` and the cost section of its `SKILL.md`, `llms.txt`, `llms-full.txt` and the `<!-- BEGIN GENERATED:… -->` blocks. Edit the inputs, then run `npm run sync`. CI fails on drift via `npm run check`. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Skill text originates in `packages/birdeye-cli/src/workflows/*` and `packages/birdeye-skills/content/skill-content.json`: run `npm --prefix packages/birdeye-cli run skills:sync` (writes `SKILL.md`, `skill.json` and `references/details.md` into `packages/birdeye-skills/skills/`, the only copy of the skills), then `npm run sync`. CLI guides (`installation.md`, `usage.md`, `architecture.md`, `workflows/`) live in the root `docs/`; the landing page and Skills API live in `apps/`.
+- Skill text originates in `packages/birdeye-cli/src/workflows/*`, `packages/birdeye-cli/scripts/lib/skill-specs/*` and `packages/birdeye-skills/content/skill-content.json`: run `npm --prefix packages/birdeye-cli run skills:sync` (writes `SKILL.md`, `skill.json` and `references/details.md` into `packages/birdeye-skills/skills/`, the only copy of the skills, plus `docs/skill-support.md`), then `npm run sync`. CLI guides (`installation.md`, `usage.md`, `architecture.md`, `skill-support.md`, `internal-api.md`, `browser-demo.md`, `releasing.md`) live in the root `docs/`; the landing page and Skills API live in `apps/`.
 - CLI changes need an entry in the root [`CHANGELOG.md`](CHANGELOG.md). Terms used across the repo: [`docs/glossary.md`](docs/glossary.md).
 
 ## Birdeye Data links

@@ -14,7 +14,7 @@
 # 1. Preview the plan and CU (free, no API calls)
 birdeye-cli case skill-smart-money-leaderboard --wallets 4mwReoK1x668B6KuuSAbGm2tUQULSTHGgTpCa2jUMXtD,3aLF8VXyUbEPSFyqSoQrsq6TdgKXgLmwJprE2yTfdNA2 --estimate-cu --short
 # 2. Run within a budget
-birdeye-cli case skill-smart-money-leaderboard --wallets 4mwReoK1x668B6KuuSAbGm2tUQULSTHGgTpCa2jUMXtD,3aLF8VXyUbEPSFyqSoQrsq6TdgKXgLmwJprE2yTfdNA2 --max-cu 140 --short
+birdeye-cli case skill-smart-money-leaderboard --wallets 4mwReoK1x668B6KuuSAbGm2tUQULSTHGgTpCa2jUMXtD,3aLF8VXyUbEPSFyqSoQrsq6TdgKXgLmwJprE2yTfdNA2 --max-cu 180 --short
 # Same through the bundled script (estimate only unless --max-cu is given)
 node scripts/run.mjs --wallets 4mwReoK1x668B6KuuSAbGm2tUQULSTHGgTpCa2jUMXtD,3aLF8VXyUbEPSFyqSoQrsq6TdgKXgLmwJprE2yTfdNA2
 ```

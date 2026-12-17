@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Build an on-chain evidence report about a token's market, ownership and price behavior.",
   produces:
     "Token and pool snapshots, holder groups, price candles and trading activity. Team, funding and social claims are outside this report.",
-  source: "docs/workflows/workflow-project-deep-report.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a, add, notes } = context;

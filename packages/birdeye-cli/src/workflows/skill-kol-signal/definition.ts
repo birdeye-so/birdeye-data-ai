@@ -7,6 +7,7 @@ import {
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-kol-signal",
+  source: "skills/skill-kol-signal/references/details.md",
   title: "KOL Buy/Sell Signal",
   category: "wallet",
   purpose:

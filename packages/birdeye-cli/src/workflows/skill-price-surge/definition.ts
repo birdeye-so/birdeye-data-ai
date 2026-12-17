@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Find surging tokens within a market-cap band and screen liquidity, trading and optional security risks.",
   produces:
     "Ranked candidates, every exclusion reason, bounded advanced evidence, raw source data and CU usage. Unknown risk fields stay null.",
-  source: "docs/workflows/price-surge.md",
+  source: "skills/skill-price-surge/references/details.md",
   window: "windowDays",
   tokenPolicy: "unsupported",
   supportedChains: surgeChains,

@@ -254,11 +254,11 @@ test("custom workflow execution uses bounded deduplicated dependencies, accounti
         });
       },
     });
-    const result = await runImported(runner, ledger.createRun(61), record);
+    const result = await runImported(runner, ledger.createRun(66), record);
     assert.equal(calls, 3);
     assert.equal(result.data.sources.length, 3);
-    assert.equal(result.meta.cu.estimated, 61);
-    const partial = await runImported(runner, ledger.createRun(25), record);
+    assert.equal(result.meta.cu.estimated, 66);
+    const partial = await runImported(runner, ledger.createRun(30), record);
     assert.equal(calls, 4);
     assert.equal(partial.meta.coverage, "partial");
     assert.equal(partial.data.sources.length, 1);

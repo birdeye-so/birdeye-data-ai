@@ -11,14 +11,14 @@ Most listings in this repo are **generated**, so each fact is written once:
 | A Birdeye link (docs, dashboard, community) | `spec/links.json` | `npm run sync` |
 | A package description or install command | `spec/packages.json` | `npm run sync` |
 | Endpoints, parameters, responses (Birdeye shipped API changes) | nothing by hand: refresh `spec/openapi/` and the docs snapshot in `spec/pricing/` | `npm run spec:update`, `npm --prefix packages/birdeye-cli run knowledge:sync`, then `npm run sync` and review the diff |
-| Rules every skill shares (preflight, errors, presentation, glossary) | `packages/birdeye-skills/skills/_shared/*.md` | `npm run sync` (copies them into each skill's `references/`) |
-| A guide (getting started, cost and credits, installation, usage, glossary) | `docs/*.md`, `docs/workflows/*.md` | nothing (`docs/workflows/` feeds skill references: `npm --prefix packages/birdeye-cli run skills:sync`, then `npm run sync`) |
-| A skill's text, inputs or limits | `packages/birdeye-cli/src/workflows/*`, `packages/birdeye-skills/content/skill-content.json` | `npm --prefix packages/birdeye-cli run skills:sync` (writes `SKILL.md`, `skill.json`, `references/details.md` into `packages/birdeye-skills/skills/`), then `npm run sync` |
+| Rules every skill shares (preflight, errors, presentation, glossary) | `packages/birdeye-skills/skills/_shared/*.md` | `npm --prefix packages/birdeye-cli run skills:sync`, then `npm run sync` (copies them into each skill's `references/`) |
+| A guide (getting started, cost and credits, installation, usage, internal API, glossary) | `docs/*.md` (except generated `docs/skill-support.md`) | `npm --prefix packages/birdeye-cli run catalog:sync`, then `npm run sync` (`docs/internal-api.md` feeds skill references and website catalogs) |
+| A skill's text, formulas, inputs or limits | `packages/birdeye-cli/src/workflows/*`, `packages/birdeye-cli/scripts/lib/skill-specs/*`, `packages/birdeye-skills/content/skill-content.json` | `npm --prefix packages/birdeye-cli run catalog:sync` (writes `SKILL.md`, `skill.json`, `references/details.md` into `packages/birdeye-skills/skills/`, `docs/skill-support.md`, and app catalogs), then `npm run sync` |
 | CLI behavior | `packages/birdeye-cli/` ([CLI development](#cli-development)) | its tests, then `npm run sync` |
 | The landing page or Skills API | `apps/landing/`, `apps/skills-api/` | `npm --prefix packages/birdeye-cli run catalog:sync` |
 | Hand-written prose in a README or `AGENTS.md` | the file, outside `<!-- BEGIN GENERATED -->` blocks | `npm run sync` |
 
-Do not edit `spec/*.json` (except `links.json`, `packages.json`), `spec/README.md`, `docs/api/`, `docs/websocket/`, `packages/birdeye-skills/skills/` (skill sources come from `skills:sync`; `_shared/` is hand-written), `llms.txt`, `llms-full.txt` or any generated block by hand: `npm run sync` overwrites them and CI (`npm run check`) fails when they drift.
+Do not edit `spec/*.json` (except `links.json`, `packages.json`), `spec/README.md`, `docs/api/`, `docs/websocket/`, `docs/skill-support.md`, `packages/birdeye-skills/skills/` (skill sources come from `skills:sync`; `_shared/` is hand-written), `llms.txt`, `llms-full.txt` or any generated block by hand: `npm run sync` overwrites them and CI (`npm run check`) fails when they drift.
 
 ## Local checks
 

@@ -58,8 +58,9 @@ try {
     // Docs and skills live at the repository root; the package carries them in its knowledge base.
     "knowledge/birdeye/cli/docs/installation.md",
     "knowledge/birdeye/cli/docs/usage.md",
-    "knowledge/birdeye/cli/docs/workflows/price-surge.md",
-    "knowledge/birdeye/cli/docs/workflows/internal-api.md",
+    "knowledge/birdeye/cli/docs/browser-demo.md",
+    "knowledge/birdeye/cli/docs/internal-api.md",
+    "knowledge/birdeye/cli/docs/skill-support.md",
     "dist/internal-api/index.js",
     "dist/internal-api/server.js",
     "dist/internal-api/service.js",

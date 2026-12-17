@@ -24,10 +24,10 @@ node scripts/run.mjs --address So11111111111111111111111111111111111111112
 > Illustrative example supplied for documentation; not a live API response or a verified market snapshot.
 
 ```text
-PUMP (pumpCm…Dfn) · 2,167 smart traders hold 0.33% of supply
+PUMP (pumpCm...Dfn) · 2,167 smart traders hold 0.33% of supply
 wallet                                        supply   position PnL
 GNRgBxkRFnyLYUTX8DSs3SM3Wm4jYSHQn6JQQVXapoRc  0.025%   +$404.31K
 ECUa5EfrNgNPAp4SsjZyf6qhS1rvQE14wvLBurYBctfw  0.025%   +$553.18K
 HYcLuHtcXYFQNYzTsh3gfBYdDtgULdcAQUdHbB5J31h8  0.024%    -$32.42K
-Last 24h: bought $2.00M, sold $951.45K, net +$1.04M → buy-dominant
+Last 24h: bought $2.00M, sold $951.45K, net +$1.04M -> buy-dominant
 ```

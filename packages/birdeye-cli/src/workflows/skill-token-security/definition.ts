@@ -3,6 +3,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-token-security",
+  source: "skills/skill-token-security/references/details.md",
   title: "Token Security Check",
   purpose:
     "Inspect a Solana token's contract controls and reported security flags. Use for a focused checklist before deeper token research.",

@@ -61,2030 +61,2030 @@
     {
       "id": "docs/agents/birdeye-mcp.md",
       "title": "Birdeye MCP",
-      "source": "https://docs.birdeye.so/agents/birdeye-mcp",
+      "source": "https://data.birdeye.so/docs/agents/birdeye-mcp",
       "sha256": "d124d99a373a80e32166528c76f7584585a35c5f01d57951e1af5a018176d4a4",
       "sourceSha256": "d124d99a373a80e32166528c76f7584585a35c5f01d57951e1af5a018176d4a4"
     },
     {
       "id": "docs/agents/data-skills.md",
       "title": "Data Skills: Ask Trader Questions",
-      "source": "https://docs.birdeye.so/agents/data-skills",
+      "source": "https://data.birdeye.so/docs/agents/data-skills",
       "sha256": "d4778627dd212a65b2155c5fab73eb487d04549502b827a102958a220fdbbe92",
       "sourceSha256": "d4778627dd212a65b2155c5fab73eb487d04549502b827a102958a220fdbbe92"
     },
     {
       "id": "docs/agents/overview.md",
       "title": "Birdeye Data for AI Agents",
-      "source": "https://docs.birdeye.so/agents/overview",
+      "source": "https://data.birdeye.so/docs/agents/overview",
       "sha256": "62584d409c2536866041b2e98113fc2691b76b49c0b57343bb6ac4073a459f71",
       "sourceSha256": "62584d409c2536866041b2e98113fc2691b76b49c0b57343bb6ac4073a459f71"
     },
     {
       "id": "docs/agents/tool-catalog.md",
       "title": "Tool Catalog",
-      "source": "https://docs.birdeye.so/agents/tool-catalog",
+      "source": "https://data.birdeye.so/docs/agents/tool-catalog",
       "sha256": "fa103bdea3acf7b4553a36fc7a42f3e61733e9ff12b248ac43ba6ba7db0bf3cf",
       "sourceSha256": "fa103bdea3acf7b4553a36fc7a42f3e61733e9ff12b248ac43ba6ba7db0bf3cf"
     },
     {
       "id": "docs/agents/x402-agentic-payments.md",
       "title": "x402 and Agentic Payments",
-      "source": "https://docs.birdeye.so/agents/x402-agentic-payments",
+      "source": "https://data.birdeye.so/docs/agents/x402-agentic-payments",
       "sha256": "691edb4e9041b25c7b992f5f4e4f145c1fe2953f1295e2cfb77c49c3d7073e53",
       "sourceSha256": "691edb4e9041b25c7b992f5f4e4f145c1fe2953f1295e2cfb77c49c3d7073e53"
     },
     {
       "id": "docs/authentication.md",
       "title": "Authentication",
-      "source": "https://docs.birdeye.so/authentication",
+      "source": "https://data.birdeye.so/docs/authentication",
       "sha256": "04dd7e42cb8328ef3820e806fac0682141c192c1618b80e0c8d6413df4a1bcc6",
       "sourceSha256": "04dd7e42cb8328ef3820e806fac0682141c192c1618b80e0c8d6413df4a1bcc6"
     },
     {
       "id": "docs/blockchain-api/account/get-blockchain-v1-account-detail.md",
       "title": "Blockchain - Account Detail",
-      "source": "https://docs.birdeye.so/blockchain-api/account/get-blockchain-v1-account-detail",
+      "source": "https://data.birdeye.so/docs/blockchain-api/account/get-blockchain-v1-account-detail",
       "sha256": "53bae9f83c5ff0f259de943dbb164686f2139d9605396a3c40c32c0ec29dfb78",
       "sourceSha256": "7242f07db1224cef099875abc428dce8f976c3f4885cc1774cb2237a7353d4c0"
     },
     {
       "id": "docs/blockchain-api/account/get-blockchain-v1-account-token-accounts.md",
       "title": "Blockchain - Token Accounts",
-      "source": "https://docs.birdeye.so/blockchain-api/account/get-blockchain-v1-account-token-accounts",
+      "source": "https://data.birdeye.so/docs/blockchain-api/account/get-blockchain-v1-account-token-accounts",
       "sha256": "7c7aa47b7c78372e2ac7728f43d42b7695a1b9c6708cebc5fe51f9972d98e90a",
       "sourceSha256": "5fd4f4aee3a375545cd5a8000b8e0e5689eb522dc77606f93bd96f53235d561f"
     },
     {
       "id": "docs/blockchain-api/account/post-blockchain-v1-account-detail-multiple.md",
       "title": "Blockchain - Multiple Account Details",
-      "source": "https://docs.birdeye.so/blockchain-api/account/post-blockchain-v1-account-detail-multiple",
+      "source": "https://data.birdeye.so/docs/blockchain-api/account/post-blockchain-v1-account-detail-multiple",
       "sha256": "625fbda93243c931be6d2080ffdbe70672f5581c1624f859148729939f62176b",
       "sourceSha256": "1e23814fa9fb36feb178dab80aaa3740f829961bda673e438d6ab7de658c620e"
     },
     {
       "id": "docs/blockchain-api/token/get-blockchain-v1-token-metadata.md",
       "title": "Blockchain - Token Metadata",
-      "source": "https://docs.birdeye.so/blockchain-api/token/get-blockchain-v1-token-metadata",
+      "source": "https://data.birdeye.so/docs/blockchain-api/token/get-blockchain-v1-token-metadata",
       "sha256": "9a9cd9142bbb239500d267c6e51288a0c190268aa02bc1d7b34c936a6469b65d",
       "sourceSha256": "c2ab22e87fa740635eb8b2747be8dd98e44dd54c106b13ed7722cd8a24f58218"
     },
     {
       "id": "docs/blockchain-api/token/post-blockchain-v1-token-metadata-multiple.md",
       "title": "Blockchain - Multiple Token Metadata",
-      "source": "https://docs.birdeye.so/blockchain-api/token/post-blockchain-v1-token-metadata-multiple",
+      "source": "https://data.birdeye.so/docs/blockchain-api/token/post-blockchain-v1-token-metadata-multiple",
       "sha256": "811009d9b1d95f378cfe228a259119e5a912ca8cfab71b99f22cf5e6101e27bd",
       "sourceSha256": "746525c6b538bcebd31e6e97afdd12756de400df02d730511c7e0bfaddea3ae7"
     },
     {
       "id": "docs/blockchain-api/transaction/get-blockchain-v1-transaction-detail.md",
       "title": "Blockchain - Transaction Detail",
-      "source": "https://docs.birdeye.so/blockchain-api/transaction/get-blockchain-v1-transaction-detail",
+      "source": "https://data.birdeye.so/docs/blockchain-api/transaction/get-blockchain-v1-transaction-detail",
       "sha256": "b56cab19e20a3d83c545453f477eefc13100ecaf376d7d7acaa7d9f05c8b05ff",
       "sourceSha256": "dd0843065348c9b583fb2d4342a54339e449ec4596fa0b70d4c83d1c09b387ac"
     },
     {
       "id": "docs/changelog.md",
       "title": "Changelog",
-      "source": "https://docs.birdeye.so/changelog",
+      "source": "https://data.birdeye.so/docs/changelog",
       "sha256": "ed8fcaf0f72b9ac17b46afeaea546debb3b78ce4fb61d44c0d0198b58f4f0325",
       "sourceSha256": "ed8fcaf0f72b9ac17b46afeaea546debb3b78ce4fb61d44c0d0198b58f4f0325"
     },
     {
       "id": "docs/changelog/20250529-introducing-wallet-balance-change-api-on-solana.md",
       "title": "2025.05.25 - Wallet Balance Change API",
-      "source": "https://docs.birdeye.so/changelog/20250529-introducing-wallet-balance-change-api-on-solana",
+      "source": "https://data.birdeye.so/docs/changelog/20250529-introducing-wallet-balance-change-api-on-solana",
       "sha256": "e5517145ad594f69492e0ec0a6bf7a4cf282df6299e3ce75dc891abb3c38dc68",
       "sourceSha256": "e5517145ad594f69492e0ec0a6bf7a4cf282df6299e3ce75dc891abb3c38dc68"
     },
     {
       "id": "docs/changelog/20250625-new-endpoints-for-token-price-stats.md",
       "title": "2025.06.25 - Token Price Stats Endpoints",
-      "source": "https://docs.birdeye.so/changelog/20250625-new-endpoints-for-token-price-stats",
+      "source": "https://data.birdeye.so/docs/changelog/20250625-new-endpoints-for-token-price-stats",
       "sha256": "62d22d719a87e94d911b421fc476c974423309340477fe7e5ec035c89d73150c",
       "sourceSha256": "62d22d719a87e94d911b421fc476c974423309340477fe7e5ec035c89d73150c"
     },
     {
       "id": "docs/changelog/20250625-token-list-v3-and-v3-scroll-now-available-on-base.md",
       "title": "2025.06.25 - Token List V3 on Base",
-      "source": "https://docs.birdeye.so/changelog/20250625-token-list-v3-and-v3-scroll-now-available-on-base",
+      "source": "https://data.birdeye.so/docs/changelog/20250625-token-list-v3-and-v3-scroll-now-available-on-base",
       "sha256": "1f240010635e5de5bf98e8d43033bb69ba8b1b8640a1aa4be60f8084f92adb58",
       "sourceSha256": "1f240010635e5de5bf98e8d43033bb69ba8b1b8640a1aa4be60f8084f92adb58"
     },
     {
       "id": "docs/changelog/20250702-support-for-scaled-ui-amounts-in-solana-token-2022.md",
       "title": "2025.07.02 - Scaled UI Amounts, Token-2022",
-      "source": "https://docs.birdeye.so/changelog/20250702-support-for-scaled-ui-amounts-in-solana-token-2022",
+      "source": "https://data.birdeye.so/docs/changelog/20250702-support-for-scaled-ui-amounts-in-solana-token-2022",
       "sha256": "e9be618f9e26186e5bc55f07270d58815d7b1255afb4a18e3a3af99726616ac3",
       "sourceSha256": "e9be618f9e26186e5bc55f07270d58815d7b1255afb4a18e3a3af99726616ac3"
     },
     {
       "id": "docs/changelog/20250710-websocket-intervals-token-holder-lookup-and-wallet-net-worth.md",
       "title": "2025.07.10 - WebSocket Intervals & Net Worth",
-      "source": "https://docs.birdeye.so/changelog/20250710-websocket-intervals-token-holder-lookup-and-wallet-net-worth",
+      "source": "https://data.birdeye.so/docs/changelog/20250710-websocket-intervals-token-holder-lookup-and-wallet-net-worth",
       "sha256": "e91b72f03f0e03e3a7483e9189d6c1cc6369bcacd0dfe91d22a571159219a9f4",
       "sourceSha256": "e91b72f03f0e03e3a7483e9189d6c1cc6369bcacd0dfe91d22a571159219a9f4"
     },
     {
       "id": "docs/changelog/20250717-enhanced-free-access-performance-improvements-and-evm-data-accuracy.md",
       "title": "2025.07.17 - Free Access & EVM Accuracy",
-      "source": "https://docs.birdeye.so/changelog/20250717-enhanced-free-access-performance-improvements-and-evm-data-accuracy",
+      "source": "https://data.birdeye.so/docs/changelog/20250717-enhanced-free-access-performance-improvements-and-evm-data-accuracy",
       "sha256": "d876f597bc509093c3aebfdc50aa72bff3a13dc480dab9117dfebc6d9f5c7645",
       "sourceSha256": "d876f597bc509093c3aebfdc50aa72bff3a13dc480dab9117dfebc6d9f5c7645"
     },
     {
       "id": "docs/changelog/20250721-subscribe-token-stats-websocket-method-released.md",
       "title": "2025.07.21 - SUBSCRIBE_TOKEN_STATS Released",
-      "source": "https://docs.birdeye.so/changelog/20250721-subscribe-token-stats-websocket-method-released",
+      "source": "https://data.birdeye.so/docs/changelog/20250721-subscribe-token-stats-websocket-method-released",
       "sha256": "16c1e32f613ab1824663dcce3e48e4afec01b20fb474df47a95bd0c3f9a9e885",
       "sourceSha256": "16c1e32f613ab1824663dcce3e48e4afec01b20fb474df47a95bd0c3f9a9e885"
     },
     {
       "id": "docs/changelog/20250723-meme-token-apis-ohlcv-enhancements-cjk-search-fix.md",
       "title": "2025.07.23 - Meme APIs, OHLCV & CJK Search",
-      "source": "https://docs.birdeye.so/changelog/20250723-meme-token-apis-ohlcv-enhancements-cjk-search-fix",
+      "source": "https://data.birdeye.so/docs/changelog/20250723-meme-token-apis-ohlcv-enhancements-cjk-search-fix",
       "sha256": "924bedcdb4750e45d193dabd9b310357986e33a6a04599b0747a1e0bcb9ed368",
       "sourceSha256": "924bedcdb4750e45d193dabd9b310357986e33a6a04599b0747a1e0bcb9ed368"
     },
     {
       "id": "docs/changelog/20250812-wallet-net-worth-apis-release.md",
       "title": "2025.08.12 -  Wallet Net Worth APIs Release",
-      "source": "https://docs.birdeye.so/changelog/20250812-wallet-net-worth-apis-release",
+      "source": "https://data.birdeye.so/docs/changelog/20250812-wallet-net-worth-apis-release",
       "sha256": "22e76a1933c2b0923cc0d8d48579e65dff4db7828a4c5e92d73e59cbe724b51e",
       "sourceSha256": "22e76a1933c2b0923cc0d8d48579e65dff4db7828a4c5e92d73e59cbe724b51e"
     },
     {
       "id": "docs/changelog/20250826-release-wallet-pnl-api.md",
       "title": "2025.08.26 - Release Wallet PnL API",
-      "source": "https://docs.birdeye.so/changelog/20250826-release-wallet-pnl-api",
+      "source": "https://data.birdeye.so/docs/changelog/20250826-release-wallet-pnl-api",
       "sha256": "ef56a80f465786fab036ee3eedc82c6e2757d85b27b58e00497d75e71cc56b1e",
       "sourceSha256": "ef56a80f465786fab036ee3eedc82c6e2757d85b27b58e00497d75e71cc56b1e"
     },
     {
       "id": "docs/changelog/20250828-release-wallet-token-balance-v2.md",
       "title": "2025.08.28 - Release Wallet Token Balance V2",
-      "source": "https://docs.birdeye.so/changelog/20250828-release-wallet-token-balance-v2",
+      "source": "https://data.birdeye.so/docs/changelog/20250828-release-wallet-token-balance-v2",
       "sha256": "5de96e6fdf2cadcabb98d500d0d3aef19da1e323359ac07c2bdcc0028e550e92",
       "sourceSha256": "5de96e6fdf2cadcabb98d500d0d3aef19da1e323359ac07c2bdcc0028e550e92"
     },
     {
       "id": "docs/changelog/20250910-release-wallet-pnl-per-wallet.md",
       "title": "2025.09.10 - Release Wallet PnL (Per Wallet)",
-      "source": "https://docs.birdeye.so/changelog/20250910-release-wallet-pnl-per-wallet",
+      "source": "https://data.birdeye.so/docs/changelog/20250910-release-wallet-pnl-per-wallet",
       "sha256": "86538eece555eea9fd5b708b422e50a7da8e8467b0441932c70b32980411890d",
       "sourceSha256": "86538eece555eea9fd5b708b422e50a7da8e8467b0441932c70b32980411890d"
     },
     {
       "id": "docs/changelog/20250911-release-wallet-first-tx-funded-on-solana.md",
       "title": "2025.09.11 - Wallet First Tx Funded API",
-      "source": "https://docs.birdeye.so/changelog/20250911-release-wallet-first-tx-funded-on-solana",
+      "source": "https://data.birdeye.so/docs/changelog/20250911-release-wallet-first-tx-funded-on-solana",
       "sha256": "b368ba0f7f61ad04da222d63662bbc10d519acdca9a68031b07c4abb019c31a8",
       "sourceSha256": "b368ba0f7f61ad04da222d63662bbc10d519acdca9a68031b07c4abb019c31a8"
     },
     {
       "id": "docs/changelog/20251013-release-credits-usage.md",
       "title": "2025.10.13 - Release Credits Usage",
-      "source": "https://docs.birdeye.so/changelog/20251013-release-credits-usage",
+      "source": "https://data.birdeye.so/docs/changelog/20251013-release-credits-usage",
       "sha256": "715401acb306ca942547a891221b47c56bf9a2c42cb32aff19c33c0e1e946e7c",
       "sourceSha256": "715401acb306ca942547a891221b47c56bf9a2c42cb32aff19c33c0e1e946e7c"
     },
     {
       "id": "docs/changelog/20251015-release-txs-filtered-by-volume.md",
       "title": "2025.10.15 - Release Txs filtered by volume",
-      "source": "https://docs.birdeye.so/changelog/20251015-release-txs-filtered-by-volume",
+      "source": "https://data.birdeye.so/docs/changelog/20251015-release-txs-filtered-by-volume",
       "sha256": "ee0d7c8e22e01380885635c28f582f23c7326256c8a8c6f3cc3c5dd12b3251f8",
       "sourceSha256": "ee0d7c8e22e01380885635c28f582f23c7326256c8a8c6f3cc3c5dd12b3251f8"
     },
     {
       "id": "docs/changelog/20251020-release-evm-token-stats-websocket.md",
       "title": "2025.10.20 - Token Stats WebSocket on EVM",
-      "source": "https://docs.birdeye.so/changelog/20251020-release-evm-token-stats-websocket",
+      "source": "https://data.birdeye.so/docs/changelog/20251020-release-evm-token-stats-websocket",
       "sha256": "88a8aee531b3de4501c55fd36ace651cc75491212e36351633fbbcde1d4608f7",
       "sourceSha256": "88a8aee531b3de4501c55fd36ace651cc75491212e36351633fbbcde1d4608f7"
     },
     {
       "id": "docs/changelog/20251024-release-wallet-pnl-api.md",
       "title": "2025.10.24 - Release Wallet PnL API",
-      "source": "https://docs.birdeye.so/changelog/20251024-release-wallet-pnl-api",
+      "source": "https://data.birdeye.so/docs/changelog/20251024-release-wallet-pnl-api",
       "sha256": "64344650841b8916b777f8e11cb11f56984a3ceaac806b6a285fb99a73520f95",
       "sourceSha256": "64344650841b8916b777f8e11cb11f56984a3ceaac806b6a285fb99a73520f95"
     },
     {
       "id": "docs/changelog/20251030-release-wallet-net-worth-summary-in-batch.md",
       "title": "2025.10.30 - Net Worth Summary in Batch",
-      "source": "https://docs.birdeye.so/changelog/20251030-release-wallet-net-worth-summary-in-batch",
+      "source": "https://data.birdeye.so/docs/changelog/20251030-release-wallet-net-worth-summary-in-batch",
       "sha256": "615ff361a4f2150008a9a1c162193720d6e82aa0c6842a857ad3d44271e53388",
       "sourceSha256": "615ff361a4f2150008a9a1c162193720d6e82aa0c6842a857ad3d44271e53388"
     },
     {
       "id": "docs/changelog/20251104-release-wallet-pnl-details.md",
       "title": "2025.11.04 - Release Wallet PnL Details",
-      "source": "https://docs.birdeye.so/changelog/20251104-release-wallet-pnl-details",
+      "source": "https://data.birdeye.so/docs/changelog/20251104-release-wallet-pnl-details",
       "sha256": "ad1c6b351c1d0dcdae3575a8ecb1fecaaa7b23caa904a231983712b856fb1a3a",
       "sourceSha256": "ad1c6b351c1d0dcdae3575a8ecb1fecaaa7b23caa904a231983712b856fb1a3a"
     },
     {
       "id": "docs/changelog/20251124-release-monad-mainnet.md",
       "title": "2025.11.24 - Monad Mainnet Day-1 Support",
-      "source": "https://docs.birdeye.so/changelog/20251124-release-monad-mainnet",
+      "source": "https://data.birdeye.so/docs/changelog/20251124-release-monad-mainnet",
       "sha256": "f418ae32c5b815f2ef8af3fd138e405c1dcdc11f0e94e6444a1f77b852af624c",
       "sourceSha256": "f418ae32c5b815f2ef8af3fd138e405c1dcdc11f0e94e6444a1f77b852af624c"
     },
     {
       "id": "docs/changelog/20251210-release-support-for-meme-on-bsc-monad.md",
       "title": "2025.12.10 - Meme Support on BSC, Monad",
-      "source": "https://docs.birdeye.so/changelog/20251210-release-support-for-meme-on-bsc-monad",
+      "source": "https://data.birdeye.so/docs/changelog/20251210-release-support-for-meme-on-bsc-monad",
       "sha256": "eb8169da910ccdd695400da4f2b85c45a068b767befab5b649b9e293fed39878",
       "sourceSha256": "eb8169da910ccdd695400da4f2b85c45a068b767befab5b649b9e293fed39878"
     },
     {
       "id": "docs/changelog/20251212-release-transfer-apis-on-solana.md",
       "title": "2025.12.12 - Release transfer APIs on Solana",
-      "source": "https://docs.birdeye.so/changelog/20251212-release-transfer-apis-on-solana",
+      "source": "https://data.birdeye.so/docs/changelog/20251212-release-transfer-apis-on-solana",
       "sha256": "e822002bc964791c9ef8431ed8976550fea73c98aa164367c5f15f48f405efe2",
       "sourceSha256": "e822002bc964791c9ef8431ed8976550fea73c98aa164367c5f15f48f405efe2"
     },
     {
       "id": "docs/changelog/20251217-release-7d-and-30d-intervals-for-token-list-and-all-time-trades-apis.md",
       "title": "2025.12.17 - 7d and 30d Token List Intervals",
-      "source": "https://docs.birdeye.so/changelog/20251217-release-7d-and-30d-intervals-for-token-list-and-all-time-trades-apis",
+      "source": "https://data.birdeye.so/docs/changelog/20251217-release-7d-and-30d-intervals-for-token-list-and-all-time-trades-apis",
       "sha256": "eb2ae4b67127073776f00b0fefbe43758603facad765782e4f9e3d9989d11866",
       "sourceSha256": "eb2ae4b67127073776f00b0fefbe43758603facad765782e4f9e3d9989d11866"
     },
     {
       "id": "docs/changelog/20251219-release-support-for-monad-flap-and-something.md",
       "title": "2025.12.19 - Monad Flap Support",
-      "source": "https://docs.birdeye.so/changelog/20251219-release-support-for-monad-flap-and-something",
+      "source": "https://data.birdeye.so/docs/changelog/20251219-release-support-for-monad-flap-and-something",
       "sha256": "b50ebc31150e1b70dfb96de740579ee1065cc56c5e5d78a264a316e613a2ce0a",
       "sourceSha256": "b50ebc31150e1b70dfb96de740579ee1065cc56c5e5d78a264a316e613a2ce0a"
     },
     {
       "id": "docs/changelog/20260107-release-aptos-support.md",
       "title": "2026.01.07 - Release Aptos support",
-      "source": "https://docs.birdeye.so/changelog/20260107-release-aptos-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260107-release-aptos-support",
       "sha256": "52d1598f849b88629f1766f2688d5ad362b0d942ad891d3a82d97a1728f932c2",
       "sourceSha256": "52d1598f849b88629f1766f2688d5ad362b0d942ad891d3a82d97a1728f932c2"
     },
     {
       "id": "docs/changelog/20260112-release-fogo-support.md",
       "title": "2026.01.12 - Release Fogo APIs support",
-      "source": "https://docs.birdeye.so/changelog/20260112-release-fogo-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260112-release-fogo-support",
       "sha256": "8f599f57afc50f7139318ba5466c68f7c08454402bcfe2ea23de8c98308305d9",
       "sourceSha256": "8f599f57afc50f7139318ba5466c68f7c08454402bcfe2ea23de8c98308305d9"
     },
     {
       "id": "docs/changelog/20260114-release-fogo-websocket-support.md",
       "title": "2026.01.14 - Release Fogo WebSocket support",
-      "source": "https://docs.birdeye.so/changelog/20260114-release-fogo-websocket-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260114-release-fogo-websocket-support",
       "sha256": "d341ca00f4248ffebba93c5b07c28ada4db25cd7df916ff9efb8d8d034e56ba0",
       "sourceSha256": "d341ca00f4248ffebba93c5b07c28ada4db25cd7df916ff9efb8d8d034e56ba0"
     },
     {
       "id": "docs/changelog/20260120-release-token-holder-distribution-on-solana.md",
       "title": "2026.01.20 - Holder Distribution on Solana",
-      "source": "https://docs.birdeye.so/changelog/20260120-release-token-holder-distribution-on-solana",
+      "source": "https://data.birdeye.so/docs/changelog/20260120-release-token-holder-distribution-on-solana",
       "sha256": "7c5e6f254288f252b992f25dacdb6fadc9e03599b6b5e296861ad584ba386791",
       "sourceSha256": "7c5e6f254288f252b992f25dacdb6fadc9e03599b6b5e296861ad584ba386791"
     },
     {
       "id": "docs/changelog/20260121-release-lfj-token-mill-support-on-monad.md",
       "title": "2026.01.21 - LFJ Token Mill on Monad",
-      "source": "https://docs.birdeye.so/changelog/20260121-release-lfj-token-mill-support-on-monad",
+      "source": "https://data.birdeye.so/docs/changelog/20260121-release-lfj-token-mill-support-on-monad",
       "sha256": "2fcee2d073fa18166b6a23daa8eec875ae939275981177f5bad5142aca60406a",
       "sourceSha256": "2fcee2d073fa18166b6a23daa8eec875ae939275981177f5bad5142aca60406a"
     },
     {
       "id": "docs/changelog/20260123-release-mantle-support.md",
       "title": "2026.01.23 - Release Mantle support",
-      "source": "https://docs.birdeye.so/changelog/20260123-release-mantle-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260123-release-mantle-support",
       "sha256": "bc47a7795557173ad2ade966c22b4428ea7fefd36ba9e59d497b38c28a814f0f",
       "sourceSha256": "bc47a7795557173ad2ade966c22b4428ea7fefd36ba9e59d497b38c28a814f0f"
     },
     {
       "id": "docs/changelog/20260130-release-hyperevm-support-dynamic-intervals-stats.md",
       "title": "2026.01.30 - HyperEVM & Dynamic Intervals",
-      "source": "https://docs.birdeye.so/changelog/20260130-release-hyperevm-support-dynamic-intervals-stats",
+      "source": "https://data.birdeye.so/docs/changelog/20260130-release-hyperevm-support-dynamic-intervals-stats",
       "sha256": "16814b1f6e8063eda70f722dd57d5c80bb8c7b67773412bac30a400f88912891",
       "sourceSha256": "16814b1f6e8063eda70f722dd57d5c80bb8c7b67773412bac30a400f88912891"
     },
     {
       "id": "docs/changelog/20260206-release-megaeth-support-smart-money-api.md",
       "title": "2026.02.06 - MegaETH & Smart Money API",
-      "source": "https://docs.birdeye.so/changelog/20260206-release-megaeth-support-smart-money-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260206-release-megaeth-support-smart-money-api",
       "sha256": "31a9bfed0836bd83191319833c2b97c559d55feff25f4f4b9ffbdc6716a8a24f",
       "sourceSha256": "31a9bfed0836bd83191319833c2b97c559d55feff25f4f4b9ffbdc6716a8a24f"
     },
     {
       "id": "docs/changelog/20260210-release-extra-intervals-for-token-meme-list.md",
       "title": "2026.02.10 - Extra Token & Meme Intervals",
-      "source": "https://docs.birdeye.so/changelog/20260210-release-extra-intervals-for-token-meme-list",
+      "source": "https://data.birdeye.so/docs/changelog/20260210-release-extra-intervals-for-token-meme-list",
       "sha256": "14d9e1b3db5887d26ff0d399c29db2c14836300c7ceaca5d6e408f7c3f2335f3",
       "sourceSha256": "14d9e1b3db5887d26ff0d399c29db2c14836300c7ceaca5d6e408f7c3f2335f3"
     },
     {
       "id": "docs/changelog/20260224-release-base-support-for-token-creation-info-api.md",
       "title": "2026.02.24 - Base Token Creation Info API",
-      "source": "https://docs.birdeye.so/changelog/20260224-release-base-support-for-token-creation-info-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260224-release-base-support-for-token-creation-info-api",
       "sha256": "f69bd62fedf0a86377726f134b227a0310be398db072fa8cd332a485fe0bd8d4",
       "sourceSha256": "f69bd62fedf0a86377726f134b227a0310be398db072fa8cd332a485fe0bd8d4"
     },
     {
       "id": "docs/changelog/20260320-release-websocket-meme-stats-tokenlist-scroll-enhancement.md",
       "title": "2026.03.20 - Meme Stats WebSocket & Scroll",
-      "source": "https://docs.birdeye.so/changelog/20260320-release-websocket-meme-stats-tokenlist-scroll-enhancement",
+      "source": "https://data.birdeye.so/docs/changelog/20260320-release-websocket-meme-stats-tokenlist-scroll-enhancement",
       "sha256": "af54ce128f8245ffee4caa3714075b3db452061df14eeedfa2befe8bc5538574",
       "sourceSha256": "af54ce128f8245ffee4caa3714075b3db452061df14eeedfa2befe8bc5538574"
     },
     {
       "id": "docs/changelog/20260330-release-base-support-for-pnl-apis-and-weeklymonthly-ohlcv-fix.md",
       "title": "2026.03.30 - Base PnL APIs, OHLCV Fix",
-      "source": "https://docs.birdeye.so/changelog/20260330-release-base-support-for-pnl-apis-and-weeklymonthly-ohlcv-fix",
+      "source": "https://data.birdeye.so/docs/changelog/20260330-release-base-support-for-pnl-apis-and-weeklymonthly-ohlcv-fix",
       "sha256": "4f7839cf4cc4649f9a1fb5e71b6401b5048a9ca7585e681e9abbdb08040dd9d4",
       "sourceSha256": "4f7839cf4cc4649f9a1fb5e71b6401b5048a9ca7585e681e9abbdb08040dd9d4"
     },
     {
       "id": "docs/changelog/20260401-bsc-support-for-token-creation-info-and-historical-price-unix-improvements.md",
       "title": "2026.04.01 - BSC Creation Info & Price Unix",
-      "source": "https://docs.birdeye.so/changelog/20260401-bsc-support-for-token-creation-info-and-historical-price-unix-improvements",
+      "source": "https://data.birdeye.so/docs/changelog/20260401-bsc-support-for-token-creation-info-and-historical-price-unix-improvements",
       "sha256": "12fbf1c08e0434918a4ba2c022d0edb80dc71837ec545a41e97eec19df6d8783",
       "sourceSha256": "12fbf1c08e0434918a4ba2c022d0edb80dc71837ec545a41e97eec19df6d8783"
     },
     {
       "id": "docs/changelog/20260408-release-x402-payment-support.md",
       "title": "2026.04.16 - Release x402 Payment Support",
-      "source": "https://docs.birdeye.so/changelog/20260408-release-x402-payment-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260408-release-x402-payment-support",
       "sha256": "d75b6f0beb94c8f3fc010f50e376264f5581490627693869dd35506309061dc2",
       "sourceSha256": "d75b6f0beb94c8f3fc010f50e376264f5581490627693869dd35506309061dc2"
     },
     {
       "id": "docs/changelog/20260417-release-token-holder-profile-positions-apis.md",
       "title": "2026.04.17 - Holder Profile & Positions",
-      "source": "https://docs.birdeye.so/changelog/20260417-release-token-holder-profile-positions-apis",
+      "source": "https://data.birdeye.so/docs/changelog/20260417-release-token-holder-profile-positions-apis",
       "sha256": "12efb4d7246af8538414483a3e48bfe13560c791a6aed187626bd6b4c44d7c1b",
       "sourceSha256": "12efb4d7246af8538414483a3e48bfe13560c791a6aed187626bd6b4c44d7c1b"
     },
     {
       "id": "docs/changelog/20260417-websocket-meme-stats-data-enrichment.md",
       "title": "2026.04.17 - Meme Stats Data Enrichment",
-      "source": "https://docs.birdeye.so/changelog/20260417-websocket-meme-stats-data-enrichment",
+      "source": "https://data.birdeye.so/docs/changelog/20260417-websocket-meme-stats-data-enrichment",
       "sha256": "29f4c65fae279ff40bbfb7bed29bc043f6ed83554086cc9affd6da7f1f8eb577",
       "sourceSha256": "29f4c65fae279ff40bbfb7bed29bc043f6ed83554086cc9affd6da7f1f8eb577"
     },
     {
       "id": "docs/changelog/20260418-release-top-trader-improvements-for-solana.md",
       "title": "2026.04.17 - Solana Top Trader Updates",
-      "source": "https://docs.birdeye.so/changelog/20260418-release-top-trader-improvements-for-solana",
+      "source": "https://data.birdeye.so/docs/changelog/20260418-release-top-trader-improvements-for-solana",
       "sha256": "39a1ae11b48598680d6e7b926d0db15b7b861d3dcacff56f84e82cb263fb1d25",
       "sourceSha256": "39a1ae11b48598680d6e7b926d0db15b7b861d3dcacff56f84e82cb263fb1d25"
     },
     {
       "id": "docs/changelog/20260420-release-ethereum-and-monad-support-for-token-creation-info-api.md",
       "title": "2026.04.20 - ETH & Monad Creation Info",
-      "source": "https://docs.birdeye.so/changelog/20260420-release-ethereum-and-monad-support-for-token-creation-info-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260420-release-ethereum-and-monad-support-for-token-creation-info-api",
       "sha256": "a23f97d7647699108771dc9694a0111d2f78ee0fd04b5e939c7cbda046d27868",
       "sourceSha256": "a23f97d7647699108771dc9694a0111d2f78ee0fd04b5e939c7cbda046d27868"
     },
     {
       "id": "docs/changelog/20260420-release-evm-chain-support-for-wallet-pnl-apis.md",
       "title": "2026.04.20 - EVM Support for Wallet PnL",
-      "source": "https://docs.birdeye.so/changelog/20260420-release-evm-chain-support-for-wallet-pnl-apis",
+      "source": "https://data.birdeye.so/docs/changelog/20260420-release-evm-chain-support-for-wallet-pnl-apis",
       "sha256": "6abd910628ba020b3868442d2436a0acc2b15833c2168c507c4109fc2f7da13d",
       "sourceSha256": "6abd910628ba020b3868442d2436a0acc2b15833c2168c507c4109fc2f7da13d"
     },
     {
       "id": "docs/changelog/20260504-release-token-holder-chart-api.md",
       "title": "2026.05.04 - Release Token Holder Chart API",
-      "source": "https://docs.birdeye.so/changelog/20260504-release-token-holder-chart-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260504-release-token-holder-chart-api",
       "sha256": "a667817aa7faf381d4d1a6c4104a62d34cfe3f11e99a85fcbdc766d5640a4259",
       "sourceSha256": "a667817aa7faf381d4d1a6c4104a62d34cfe3f11e99a85fcbdc766d5640a4259"
     },
     {
       "id": "docs/changelog/20260522-release-perps-data-api.md",
       "title": "2026.05.22 - Release Perps Data API",
-      "source": "https://docs.birdeye.so/changelog/20260522-release-perps-data-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260522-release-perps-data-api",
       "sha256": "31a27905b0719052f371db6a90dee9f87c6b1bb7a7069035b2ac60e60e67b26f",
       "sourceSha256": "31a27905b0719052f371db6a90dee9f87c6b1bb7a7069035b2ac60e60e67b26f"
     },
     {
       "id": "docs/changelog/20260527-release-global-fees-paids-api.md",
       "title": "2026.05.27 - Release Global Fees Paid API",
-      "source": "https://docs.birdeye.so/changelog/20260527-release-global-fees-paids-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260527-release-global-fees-paids-api",
       "sha256": "2dd7daabd2ca550bdd5dc4d2ddd376cd554f6c4282409ab9efffaf0901cdc74f",
       "sourceSha256": "2dd7daabd2ca550bdd5dc4d2ddd376cd554f6c4282409ab9efffaf0901cdc74f"
     },
     {
       "id": "docs/changelog/20260529-release-wallet-leaderboard-api.md",
       "title": "2026.05.29 - Release Wallet Leaderboard API",
-      "source": "https://docs.birdeye.so/changelog/20260529-release-wallet-leaderboard-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260529-release-wallet-leaderboard-api",
       "sha256": "470ba107ef38a9ec098174671f9af7c758cb63e464d919cd78d8830b3c7d1bb3",
       "sourceSha256": "470ba107ef38a9ec098174671f9af7c758cb63e464d919cd78d8830b3c7d1bb3"
     },
     {
       "id": "docs/changelog/20260604-release-liquidity-ohlc-pair-api.md",
       "title": "2026.06.04 - Release Liquidity OHLC Pair API",
-      "source": "https://docs.birdeye.so/changelog/20260604-release-liquidity-ohlc-pair-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260604-release-liquidity-ohlc-pair-api",
       "sha256": "15b32126169c84ba5710355ea7c8c4d6b4fbd450dbe5df221b26a9fa75c4319c",
       "sourceSha256": "15b32126169c84ba5710355ea7c8c4d6b4fbd450dbe5df221b26a9fa75c4319c"
     },
     {
       "id": "docs/changelog/20260616-add-global-fees-paid-for-token-apis.md",
       "title": "2026.06.16 - Global Fees Paid for Tokens",
-      "source": "https://docs.birdeye.so/changelog/20260616-add-global-fees-paid-for-token-apis",
+      "source": "https://data.birdeye.so/docs/changelog/20260616-add-global-fees-paid-for-token-apis",
       "sha256": "ffb0ac850d4c4fdbc06bfb39f765a055ee9fc4fd76d5a6312a357c9a436b4185",
       "sourceSha256": "ffb0ac850d4c4fdbc06bfb39f765a055ee9fc4fd76d5a6312a357c9a436b4185"
     },
     {
       "id": "docs/changelog/20260619-new-updates-for-the-token-top-traders-api.md",
       "title": "2026.06.19 - Top Traders API Updates",
-      "source": "https://docs.birdeye.so/changelog/20260619-new-updates-for-the-token-top-traders-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260619-new-updates-for-the-token-top-traders-api",
       "sha256": "93cd98ede045e1b8642b598c2bb84d4f65c470e8d14492f228fcb65bf589e8f4",
       "sourceSha256": "93cd98ede045e1b8642b598c2bb84d4f65c470e8d14492f228fcb65bf589e8f4"
     },
     {
       "id": "docs/changelog/20260622-release-tag-holdings-chart-api-and-support-position-scope-in-detail-pnl-api.md",
       "title": "2026.06.22 - Tag Holdings Chart & PnL Scope",
-      "source": "https://docs.birdeye.so/changelog/20260622-release-tag-holdings-chart-api-and-support-position-scope-in-detail-pnl-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260622-release-tag-holdings-chart-api-and-support-position-scope-in-detail-pnl-api",
       "sha256": "fd2e4b15dc719fe3f34239cbf45d0a3c35de45271c5c0e6143c8b9d7c7c060f9",
       "sourceSha256": "fd2e4b15dc719fe3f34239cbf45d0a3c35de45271c5c0e6143c8b9d7c7c060f9"
     },
     {
       "id": "docs/changelog/20260629-release-pnl-chart.md",
       "title": "2026.06.29 - Release PnL Chart API",
-      "source": "https://docs.birdeye.so/changelog/20260629-release-pnl-chart",
+      "source": "https://data.birdeye.so/docs/changelog/20260629-release-pnl-chart",
       "sha256": "6dfa2c684a7ee7d72e3c3c27e2dd489070d4d133c50ae80e0ad3c7c508d26d3c",
       "sourceSha256": "6dfa2c684a7ee7d72e3c3c27e2dd489070d4d133c50ae80e0ad3c7c508d26d3c"
     },
     {
       "id": "docs/changelog/20260702-release-token-liquidity-history-apis.md",
       "title": "2026.07.02 - Token Liquidity History APIs",
-      "source": "https://docs.birdeye.so/changelog/20260702-release-token-liquidity-history-apis",
+      "source": "https://data.birdeye.so/docs/changelog/20260702-release-token-liquidity-history-apis",
       "sha256": "4247dea1cb5c2d8fe810bba58c50a00f6a41f604b96e488c62375923289dd9da",
       "sourceSha256": "4247dea1cb5c2d8fe810bba58c50a00f6a41f604b96e488c62375923289dd9da"
     },
     {
       "id": "docs/changelog/20260707-release-first-buyers-api.md",
       "title": "2026.07.07 - Release First-Buyers API",
-      "source": "https://docs.birdeye.so/changelog/20260707-release-first-buyers-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260707-release-first-buyers-api",
       "sha256": "ec3ec16b70aa13efc03d0399625521be1909c7139257fb10f5e998032946a7da",
       "sourceSha256": "ec3ec16b70aa13efc03d0399625521be1909c7139257fb10f5e998032946a7da"
     },
     {
       "id": "docs/changelog/20260709-release-robinhood-chain-support.md",
       "title": "2026.07.09 - Release Robinhood Chain Support",
-      "source": "https://docs.birdeye.so/changelog/20260709-release-robinhood-chain-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260709-release-robinhood-chain-support",
       "sha256": "dace34ad6ca9279e618511cc10bca9dfb605d96d4276eef82e13f83185908532",
       "sourceSha256": "dace34ad6ca9279e618511cc10bca9dfb605d96d4276eef82e13f83185908532"
     },
     {
       "id": "docs/changelog/20260713-release-blockchain-data-apis-and-support-chain-robinhood-for-token-list-v3.md",
       "title": "2026.07.13 - Blockchain Data & Robinhood List",
-      "source": "https://docs.birdeye.so/changelog/20260713-release-blockchain-data-apis-and-support-chain-robinhood-for-token-list-v3",
+      "source": "https://data.birdeye.so/docs/changelog/20260713-release-blockchain-data-apis-and-support-chain-robinhood-for-token-list-v3",
       "sha256": "99c977c361c692134b8a4f8ca87d4958f7de521e25ea0c02158f1fce193dafa9",
       "sourceSha256": "99c977c361c692134b8a4f8ca87d4958f7de521e25ea0c02158f1fce193dafa9"
     },
     {
       "id": "docs/changelog/20260717-adding-robinhood-support-for-token-security-api.md",
       "title": "2026.07.17 - Robinhood Token Security API",
-      "source": "https://docs.birdeye.so/changelog/20260717-adding-robinhood-support-for-token-security-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260717-adding-robinhood-support-for-token-security-api",
       "sha256": "95b3529adacc91a0d3bdc5072f74efda24dc561cc46f76a2844926ea6c8f6387",
       "sourceSha256": "95b3529adacc91a0d3bdc5072f74efda24dc561cc46f76a2844926ea6c8f6387"
     },
     {
       "id": "docs/changelog/20260722-release-wallet-tag-tracker-api.md",
       "title": "2026.07.22 - Release Wallet Tag Tracker API",
-      "source": "https://docs.birdeye.so/changelog/20260722-release-wallet-tag-tracker-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260722-release-wallet-tag-tracker-api",
       "sha256": "7c60c1fcddc7d6c3bfe4236bb9b992cf51861bca33d1834933113e201703674f",
       "sourceSha256": "7c60c1fcddc7d6c3bfe4236bb9b992cf51861bca33d1834933113e201703674f"
     },
     {
       "id": "docs/changelog/20260723-release-wallet-identity-apis-and-solana-top-traders-improvements.md",
       "title": "2026.07.23 - Wallet Identity & Top Traders",
-      "source": "https://docs.birdeye.so/changelog/20260723-release-wallet-identity-apis-and-solana-top-traders-improvements",
+      "source": "https://data.birdeye.so/docs/changelog/20260723-release-wallet-identity-apis-and-solana-top-traders-improvements",
       "sha256": "364a255e1a561cbf500f968f19b256078c8c5a89aea887684721b88bc8257dea",
       "sourceSha256": "364a255e1a561cbf500f968f19b256078c8c5a89aea887684721b88bc8257dea"
     },
     {
       "id": "docs/changelog/20260728-release-blockchain-metrics-api-wallet-tags-tracker-details-api-and-x402-batch-endpoint-expansion.md",
       "title": "2026.07.28 - Blockchain Metrics & Wallet Tags",
-      "source": "https://docs.birdeye.so/changelog/20260728-release-blockchain-metrics-api-wallet-tags-tracker-details-api-and-x402-batch-endpoint-expansion",
+      "source": "https://data.birdeye.so/docs/changelog/20260728-release-blockchain-metrics-api-wallet-tags-tracker-details-api-and-x402-batch-endpoint-expansion",
       "sha256": "eb8a65bd54b1d5451cfaf7adc207756f12baf0c4bff734aa0241abe3f75ef38a",
       "sourceSha256": "eb8a65bd54b1d5451cfaf7adc207756f12baf0c4bff734aa0241abe3f75ef38a"
     },
     {
       "id": "docs/changelog/20260807-add-robinhood-support-to-token-creation-info-api.md",
       "title": "2026.08.07 - Robinhood Creation Info API",
-      "source": "https://docs.birdeye.so/changelog/20260807-add-robinhood-support-to-token-creation-info-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260807-add-robinhood-support-to-token-creation-info-api",
       "sha256": "e9768be513a282ca875ede14a9c37126801f660c9bd681d5182e05a5208d73eb",
       "sourceSha256": "e9768be513a282ca875ede14a9c37126801f660c9bd681d5182e05a5208d73eb"
     },
     {
       "id": "docs/changelog/20260818-release-top-traders-filters.md",
       "title": "2026.08.18 - Add Filters For Top Traders API",
-      "source": "https://docs.birdeye.so/changelog/20260818-release-top-traders-filters",
+      "source": "https://data.birdeye.so/docs/changelog/20260818-release-top-traders-filters",
       "sha256": "2d8f66d67f581f952c9e4677af0ef10f63c5a2a5f6faa9a3daab80affbe7e627",
       "sourceSha256": "2d8f66d67f581f952c9e4677af0ef10f63c5a2a5f6faa9a3daab80affbe7e627"
     },
     {
       "id": "docs/changelog/20260821-release-wallet-funded-by-api.md",
       "title": "2026.08.21 - Release API Wallet - Funded By",
-      "source": "https://docs.birdeye.so/changelog/20260821-release-wallet-funded-by-api",
+      "source": "https://data.birdeye.so/docs/changelog/20260821-release-wallet-funded-by-api",
       "sha256": "8107e526f7ee0be93dfab6368bff6f3ab06accd3051cca5d5e139d1281b3d3b1",
       "sourceSha256": "8107e526f7ee0be93dfab6368bff6f3ab06accd3051cca5d5e139d1281b3d3b1"
     },
     {
       "id": "docs/changelog/20260826-add-market-cap-for-ohlcv-endpoints.md",
       "title": "2026.08.26 - Market Cap for OHLCV",
-      "source": "https://docs.birdeye.so/changelog/20260826-add-market-cap-for-ohlcv-endpoints",
+      "source": "https://data.birdeye.so/docs/changelog/20260826-add-market-cap-for-ohlcv-endpoints",
       "sha256": "8ef9966a7dca7f346f64635d57ea931e31a1ede18fa3851987edad3d77613be6",
       "sourceSha256": "8ef9966a7dca7f346f64635d57ea931e31a1ede18fa3851987edad3d77613be6"
     },
     {
       "id": "docs/changelog/20260830-add-market-cap-chart-mode-to-websocket-ohlcv-subscriptions.md",
       "title": "2026.08.30 - Market Cap Mode in WS OHLCV",
-      "source": "https://docs.birdeye.so/changelog/20260830-add-market-cap-chart-mode-to-websocket-ohlcv-subscriptions",
+      "source": "https://data.birdeye.so/docs/changelog/20260830-add-market-cap-chart-mode-to-websocket-ohlcv-subscriptions",
       "sha256": "e6984d5a7aa750a490f63d7211f5e3aadd68438b0211331f8852b90928019416",
       "sourceSha256": "e6984d5a7aa750a490f63d7211f5e3aadd68438b0211331f8852b90928019416"
     },
     {
       "id": "docs/changelog/20260910-release-wallet-leaderboard-filters.md",
       "title": "2026.09.10 - Wallet Leaderboard Filters",
-      "source": "https://docs.birdeye.so/changelog/20260910-release-wallet-leaderboard-filters",
+      "source": "https://data.birdeye.so/docs/changelog/20260910-release-wallet-leaderboard-filters",
       "sha256": "81167aae2f88a0919347ea4e87aaa5f81c4b201c62a1808fdd44f7a1ab2684f1",
       "sourceSha256": "81167aae2f88a0919347ea4e87aaa5f81c4b201c62a1808fdd44f7a1ab2684f1"
     },
     {
       "id": "docs/changelog/20260917-release-arc-chain-support.md",
       "title": "2026.09.17 - Release Arc Chain Support",
-      "source": "https://docs.birdeye.so/changelog/20260917-release-arc-chain-support",
+      "source": "https://data.birdeye.so/docs/changelog/20260917-release-arc-chain-support",
       "sha256": "9f7bcc444ca23a50a9b2c0a95f890faed12bf4b49015e58f4095877937c2b2ec",
       "sourceSha256": "9f7bcc444ca23a50a9b2c0a95f890faed12bf4b49015e58f4095877937c2b2ec"
     },
     {
       "id": "docs/changelog/20260917-release-gainers-losers-filters.md",
       "title": "2026.09.17 - Gainers/Losers Trader Filters",
-      "source": "https://docs.birdeye.so/changelog/20260917-release-gainers-losers-filters",
+      "source": "https://data.birdeye.so/docs/changelog/20260917-release-gainers-losers-filters",
       "sha256": "9814cfec049882b3036605f880787c2cfa65d48befdeac4b2b5b0d4b51634630",
       "sourceSha256": "9814cfec049882b3036605f880787c2cfa65d48befdeac4b2b5b0d4b51634630"
     },
     {
       "id": "docs/changelog/20260922-release-token-stats-intervals-and-fields.md",
       "title": "2026.09.22 - Token Stats WebSocket Updates",
-      "source": "https://docs.birdeye.so/changelog/20260922-release-token-stats-intervals-and-fields",
+      "source": "https://data.birdeye.so/docs/changelog/20260922-release-token-stats-intervals-and-fields",
       "sha256": "940fb6dce4c582befec2bdef8cb27fbf8ade0084fe64f84a2b4adb3adca0df4d",
       "sourceSha256": "940fb6dce4c582befec2bdef8cb27fbf8ade0084fe64f84a2b4adb3adca0df4d"
     },
     {
       "id": "docs/changelog/20260924-release-gainers-losers-filters-and-trader-score.md",
       "title": "2026.09.24 - Gainers/Losers Trader Score",
-      "source": "https://docs.birdeye.so/changelog/20260924-release-gainers-losers-filters-and-trader-score",
+      "source": "https://data.birdeye.so/docs/changelog/20260924-release-gainers-losers-filters-and-trader-score",
       "sha256": "7429a0ef89d3ce56b530cc310b9fdd5de93417e2531b2dc59e05b538750f2466",
       "sourceSha256": "7429a0ef89d3ce56b530cc310b9fdd5de93417e2531b2dc59e05b538750f2466"
     },
     {
       "id": "docs/changelog/20260924-release-perps-wallet-trade-fills-and-transfers.md",
       "title": "2026.09.24 - Perps Trade Fills & Transfers",
-      "source": "https://docs.birdeye.so/changelog/20260924-release-perps-wallet-trade-fills-and-transfers",
+      "source": "https://data.birdeye.so/docs/changelog/20260924-release-perps-wallet-trade-fills-and-transfers",
       "sha256": "b773d859f69b9157f07678ed55e732f179fbd66b127a9e5d02b80418093724aa",
       "sourceSha256": "b773d859f69b9157f07678ed55e732f179fbd66b127a9e5d02b80418093724aa"
     },
     {
       "id": "docs/changelog/20260924-release-token-list-v3-platform-filter.md",
       "title": "2026.09.24 - Token List V3 Platform Filter",
-      "source": "https://docs.birdeye.so/changelog/20260924-release-token-list-v3-platform-filter",
+      "source": "https://data.birdeye.so/docs/changelog/20260924-release-token-list-v3-platform-filter",
       "sha256": "e093bdfb84e2842562f73fa1ea541ad60245826c2ddbeb13694496a1e39abb2e",
       "sourceSha256": "e093bdfb84e2842562f73fa1ea541ad60245826c2ddbeb13694496a1e39abb2e"
     },
     {
       "id": "docs/changelog/20260924-release-token-security-support-for-arc.md",
       "title": "2026.09.24 - Token Security Support for Arc",
-      "source": "https://docs.birdeye.so/changelog/20260924-release-token-security-support-for-arc",
+      "source": "https://data.birdeye.so/docs/changelog/20260924-release-token-security-support-for-arc",
       "sha256": "a2aee6dddf2709cf171076b60d7621c66939f2e4023c2570ea327fac85ddd39f",
       "sourceSha256": "a2aee6dddf2709cf171076b60d7621c66939f2e4023c2570ea327fac85ddd39f"
     },
     {
       "id": "docs/changelog/20260925-release-token-stats-holder-data.md",
       "title": "2026.09.25 - Token Stats Holder Data",
-      "source": "https://docs.birdeye.so/changelog/20260925-release-token-stats-holder-data",
+      "source": "https://data.birdeye.so/docs/changelog/20260925-release-token-stats-holder-data",
       "sha256": "e124c0953989809bd7ff12adcd4661becf112ec8815f4e6913877dd852a32055",
       "sourceSha256": "e124c0953989809bd7ff12adcd4661becf112ec8815f4e6913877dd852a32055"
     },
     {
       "id": "docs/changelog/20260929-release-liquidity-history-pair-and-token-money-flow.md",
       "title": "2026.09.29 - Liquidity History & Money Flow",
-      "source": "https://docs.birdeye.so/changelog/20260929-release-liquidity-history-pair-and-token-money-flow",
+      "source": "https://data.birdeye.so/docs/changelog/20260929-release-liquidity-history-pair-and-token-money-flow",
       "sha256": "2e917d39d6d13bd98c206603332dc2a4c7c1991e552650c5d9d4166f1fc3abfa",
       "sourceSha256": "2e917d39d6d13bd98c206603332dc2a4c7c1991e552650c5d9d4166f1fc3abfa"
     },
     {
       "id": "docs/changelog/20261001-release-wallet-transaction-websocket-tags.md",
       "title": "2026.10.01 - Wallet Tx WebSocket Tags",
-      "source": "https://docs.birdeye.so/changelog/20261001-release-wallet-transaction-websocket-tags",
+      "source": "https://data.birdeye.so/docs/changelog/20261001-release-wallet-transaction-websocket-tags",
       "sha256": "5060328a4a94c1a61b78aee8b479150d8d26efa4b78366cd83d9d147e52a0d14",
       "sourceSha256": "5060328a4a94c1a61b78aee8b479150d8d26efa4b78366cd83d9d147e52a0d14"
     },
     {
       "id": "docs/changelog/20261002-release-token-and-meme-stats-websocket-intervals.md",
       "title": "2026.10.02 - Token & Meme Stats Intervals",
-      "source": "https://docs.birdeye.so/changelog/20261002-release-token-and-meme-stats-websocket-intervals",
+      "source": "https://data.birdeye.so/docs/changelog/20261002-release-token-and-meme-stats-websocket-intervals",
       "sha256": "f1588cc2dcd8c746d2c49ee4b3165142a8f8be5593f8156fbef26d6b7bfae393",
       "sourceSha256": "f1588cc2dcd8c746d2c49ee4b3165142a8f8be5593f8156fbef26d6b7bfae393"
     },
     {
       "id": "docs/changelog/20261006-release-robinhood-wallet-and-holder-api-support.md",
       "title": "2026.10.06 - Robinhood Wallet & Holder APIs",
-      "source": "https://docs.birdeye.so/changelog/20261006-release-robinhood-wallet-and-holder-api-support",
+      "source": "https://data.birdeye.so/docs/changelog/20261006-release-robinhood-wallet-and-holder-api-support",
       "sha256": "8a82d6607ec36359a0ce884c7a691c0cb0cd54277ad2331bf3d9e6382f43d7b4",
       "sourceSha256": "8a82d6607ec36359a0ce884c7a691c0cb0cd54277ad2331bf3d9e6382f43d7b4"
     },
     {
       "id": "docs/changelog/20261007-release-token-overview-money-flow.md",
       "title": "2026.10.07 - Overview Money Flow Include",
-      "source": "https://docs.birdeye.so/changelog/20261007-release-token-overview-money-flow",
+      "source": "https://data.birdeye.so/docs/changelog/20261007-release-token-overview-money-flow",
       "sha256": "313309266a07e8713bdd9acc6744126c24ed6f33a55a469a75fcd9fd4a728524",
       "sourceSha256": "313309266a07e8713bdd9acc6744126c24ed6f33a55a469a75fcd9fd4a728524"
     },
     {
       "id": "docs/changelog/20261007-release-token-stats-meme-stats-unique-trader-metrics.md",
       "title": "2026.10.07 - Unique Buyer & Seller Metrics",
-      "source": "https://docs.birdeye.so/changelog/20261007-release-token-stats-meme-stats-unique-trader-metrics",
+      "source": "https://data.birdeye.so/docs/changelog/20261007-release-token-stats-meme-stats-unique-trader-metrics",
       "sha256": "cf48343cb9e535a60fe72caa2fe2b40586ed5b638029c96ac1c6266a84f2c872",
       "sourceSha256": "cf48343cb9e535a60fe72caa2fe2b40586ed5b638029c96ac1c6266a84f2c872"
     },
     {
       "id": "docs/changelog/20261008-release-token-trade-data-money-flow-include.md",
       "title": "2026.10.08 - Trader Metrics & Money Flow",
-      "source": "https://docs.birdeye.so/changelog/20261008-release-token-trade-data-money-flow-include",
+      "source": "https://data.birdeye.so/docs/changelog/20261008-release-token-trade-data-money-flow-include",
       "sha256": "5744bec0514c4ad8a992d29257f6fb299bc87355c826975cc545e5a7ab9056f8",
       "sourceSha256": "5744bec0514c4ad8a992d29257f6fb299bc87355c826975cc545e5a7ab9056f8"
     },
     {
       "id": "docs/changelog/20261022-release-token-trending-robinhood-balance-and-money-flow.md",
       "title": "2026.10.22 - Trending Modes & Money Flow WS",
-      "source": "https://docs.birdeye.so/changelog/20261022-release-token-trending-robinhood-balance-and-money-flow",
+      "source": "https://data.birdeye.so/docs/changelog/20261022-release-token-trending-robinhood-balance-and-money-flow",
       "sha256": "44ef1045ee39dfeffcb3ae3a70da0531ccaa280ad4432998ad23b5c476345ab9",
       "sourceSha256": "44ef1045ee39dfeffcb3ae3a70da0531ccaa280ad4432998ad23b5c476345ab9"
     },
     {
       "id": "docs/changelog/20261027-release-wallet-v1-evm-balance-token-source-and-x402-liquidity-history.md",
       "title": "2026.10.27 - Wallet V1 EVM & x402 Liquidity",
-      "source": "https://docs.birdeye.so/changelog/20261027-release-wallet-v1-evm-balance-token-source-and-x402-liquidity-history",
+      "source": "https://data.birdeye.so/docs/changelog/20261027-release-wallet-v1-evm-balance-token-source-and-x402-liquidity-history",
       "sha256": "3b4faa3bee7e64661b4e6c0d18bd2824d564d649f18b53d895f642b8b68b38b8",
       "sourceSha256": "3b4faa3bee7e64661b4e6c0d18bd2824d564d649f18b53d895f642b8b68b38b8"
     },
     {
       "id": "docs/changelog/20261102-release-token-security-includes.md",
       "title": "2026.11.02 - Token Security Components",
-      "source": "https://docs.birdeye.so/changelog/20261102-release-token-security-includes",
+      "source": "https://data.birdeye.so/docs/changelog/20261102-release-token-security-includes",
       "sha256": "672a59cf029c017c566e76d2b00d636b1a8c8a4e52e1fd0acd718efa26d53a18",
       "sourceSha256": "672a59cf029c017c566e76d2b00d636b1a8c8a4e52e1fd0acd718efa26d53a18"
     },
     {
       "id": "docs/changelog/20261125-release-transaction-index.md",
       "title": "2026.11.25 - Transaction Index in Responses",
-      "source": "https://docs.birdeye.so/changelog/20261125-release-transaction-index",
+      "source": "https://data.birdeye.so/docs/changelog/20261125-release-transaction-index",
       "sha256": "78b2bcaf2812a6044f92f4f6ee6e8598cb8c58150988844f187e92c960cd3352",
       "sourceSha256": "78b2bcaf2812a6044f92f4f6ee6e8598cb8c58150988844f187e92c960cd3352"
     },
     {
       "id": "docs/changelog/20261202-release-wallet-net-worth-chart-intervals.md",
       "title": "2026.12.02 - Wallet Net Worth Chart Intervals",
-      "source": "https://docs.birdeye.so/changelog/20261202-release-wallet-net-worth-chart-intervals",
+      "source": "https://data.birdeye.so/docs/changelog/20261202-release-wallet-net-worth-chart-intervals",
       "sha256": "8c69c4f31ca9d3e3ef105eb7ac271be786dddd514f207c5d7eec5157bf942698",
       "sourceSha256": "8c69c4f31ca9d3e3ef105eb7ac271be786dddd514f207c5d7eec5157bf942698"
     },
     {
       "id": "docs/changelog/block-number-trade-filtering.md",
       "title": "Block Number Trade Filtering",
-      "source": "https://docs.birdeye.so/changelog/block-number-trade-filtering",
+      "source": "https://data.birdeye.so/docs/changelog/block-number-trade-filtering",
       "sha256": "fb17e3ebc56ad3c9e38d80763cc3362909e4a3f8d0e7fa280cb5b37a450e578e",
       "sourceSha256": "fb17e3ebc56ad3c9e38d80763cc3362909e4a3f8d0e7fa280cb5b37a450e578e"
     },
     {
       "id": "docs/changelog/cu-batching-support.md",
       "title": "CU Batching Support",
-      "source": "https://docs.birdeye.so/changelog/cu-batching-support",
+      "source": "https://data.birdeye.so/docs/changelog/cu-batching-support",
       "sha256": "8aa20b4d8ccc78b88d98648cd1295bfaf5700e664e5dc5de997acafdb98c7706",
       "sourceSha256": "8aa20b4d8ccc78b88d98648cd1295bfaf5700e664e5dc5de997acafdb98c7706"
     },
     {
       "id": "docs/changelog/deprecations-field-removals.md",
       "title": "Deprecations & Field Removals",
-      "source": "https://docs.birdeye.so/changelog/deprecations-field-removals",
+      "source": "https://data.birdeye.so/docs/changelog/deprecations-field-removals",
       "sha256": "13f96d0db267de6acdd1141bda197070b8189dc1d5b3be0e0e496327a56b262a",
       "sourceSha256": "13f96d0db267de6acdd1141bda197070b8189dc1d5b3be0e0e496327a56b262a"
     },
     {
       "id": "docs/changelog/expand-evm-chain-support-for-smart-money-token-list-api.md",
       "title": "2026.07.15 - EVM Smart Money Token List",
-      "source": "https://docs.birdeye.so/changelog/expand-evm-chain-support-for-smart-money-token-list-api",
+      "source": "https://data.birdeye.so/docs/changelog/expand-evm-chain-support-for-smart-money-token-list-api",
       "sha256": "f9dc24e115201cae7cf449f987cdbb4127c38a9febba09b711543c5c55bbee1a",
       "sourceSha256": "f9dc24e115201cae7cf449f987cdbb4127c38a9febba09b711543c5c55bbee1a"
     },
     {
       "id": "docs/changelog/expanded-ohlcv-v3-coverage-and-usd-volume-metrics.md",
       "title": "OHLCV V3 Coverage and USD Volume",
-      "source": "https://docs.birdeye.so/changelog/expanded-ohlcv-v3-coverage-and-usd-volume-metrics",
+      "source": "https://data.birdeye.so/docs/changelog/expanded-ohlcv-v3-coverage-and-usd-volume-metrics",
       "sha256": "1dea703362387cc668907f0b36937a21aff20140cba38e67b4c9d85503654933",
       "sourceSha256": "1dea703362387cc668907f0b36937a21aff20140cba38e67b4c9d85503654933"
     },
     {
       "id": "docs/changelog/fixes-evm-wallet-api-removal.md",
       "title": "Fixes & EVM Wallet API Removal",
-      "source": "https://docs.birdeye.so/changelog/fixes-evm-wallet-api-removal",
+      "source": "https://data.birdeye.so/docs/changelog/fixes-evm-wallet-api-removal",
       "sha256": "24494af947271d6ee8eeefac7c7c1c963cce38dd6568b9249abb280c70bdf6c5",
       "sourceSha256": "24494af947271d6ee8eeefac7c7c1c963cce38dd6568b9249abb280c70bdf6c5"
     },
     {
       "id": "docs/changelog/fixes-filtering.md",
       "title": "Fixes & Filtering",
-      "source": "https://docs.birdeye.so/changelog/fixes-filtering",
+      "source": "https://data.birdeye.so/docs/changelog/fixes-filtering",
       "sha256": "b8a5123cea07ff3d0d295c72913282583532d75293752f2ff97072ce0835840b",
       "sourceSha256": "b8a5123cea07ff3d0d295c72913282583532d75293752f2ff97072ce0835840b"
     },
     {
       "id": "docs/changelog/lst-pricing-and-supply-fields.md",
       "title": "LST Pricing and Supply Fields",
-      "source": "https://docs.birdeye.so/changelog/lst-pricing-and-supply-fields",
+      "source": "https://data.birdeye.so/docs/changelog/lst-pricing-and-supply-fields",
       "sha256": "663e5b60568dad70c1866007add285b81b388712a436b1f6ec2817e15e61f974",
       "sourceSha256": "663e5b60568dad70c1866007add285b81b388712a436b1f6ec2817e15e61f974"
     },
     {
       "id": "docs/changelog/new-endpoints-for-token-exit-liquidity-and-recent-trade.md",
       "title": "2025.06.20 - Exit Liquidity & Recent Trades",
-      "source": "https://docs.birdeye.so/changelog/new-endpoints-for-token-exit-liquidity-and-recent-trade",
+      "source": "https://data.birdeye.so/docs/changelog/new-endpoints-for-token-exit-liquidity-and-recent-trade",
       "sha256": "fbf5cc4526cb857be2eb008cd62f6ef64786f6e749eb0b0de6a2541afa6d071a",
       "sourceSha256": "fbf5cc4526cb857be2eb008cd62f6ef64786f6e749eb0b0de6a2541afa6d071a"
     },
     {
       "id": "docs/changelog/new-ohlcv-endpoints-on-solana.md",
       "title": "New OHLCV Endpoints on Solana",
-      "source": "https://docs.birdeye.so/changelog/new-ohlcv-endpoints-on-solana",
+      "source": "https://data.birdeye.so/docs/changelog/new-ohlcv-endpoints-on-solana",
       "sha256": "782a60257f14fe30b05e2bbd83577b6621cdb17af97ee766d338f41e4730be80",
       "sourceSha256": "782a60257f14fe30b05e2bbd83577b6621cdb17af97ee766d338f41e4730be80"
     },
     {
       "id": "docs/changelog/new-search-mode.md",
       "title": "New Search Mode",
-      "source": "https://docs.birdeye.so/changelog/new-search-mode",
+      "source": "https://data.birdeye.so/docs/changelog/new-search-mode",
       "sha256": "463d977e51a2252d5c043c9a49e634fbc4549629291c3d18aaa0cdad87ecd1c1",
       "sourceSha256": "463d977e51a2252d5c043c9a49e634fbc4549629291c3d18aaa0cdad87ecd1c1"
     },
     {
       "id": "docs/changelog/new-timeframes-supported.md",
       "title": "New Timeframes Supported",
-      "source": "https://docs.birdeye.so/changelog/new-timeframes-supported",
+      "source": "https://data.birdeye.so/docs/changelog/new-timeframes-supported",
       "sha256": "fe26b942c67c79cc8dcc2e9feb1ba65ae970ea78cca5ba2cf1ca2ab31deee2f1",
       "sourceSha256": "fe26b942c67c79cc8dcc2e9feb1ba65ae970ea78cca5ba2cf1ca2ab31deee2f1"
     },
     {
       "id": "docs/changelog/scroll-support-and-wallet-balance-update.md",
       "title": "Scroll Support And Wallet Balance Update",
-      "source": "https://docs.birdeye.so/changelog/scroll-support-and-wallet-balance-update",
+      "source": "https://data.birdeye.so/docs/changelog/scroll-support-and-wallet-balance-update",
       "sha256": "895e7aaf154a643659bd3dc531eadaa92f9199362f7a07dddacb45ded2d19d19",
       "sourceSha256": "895e7aaf154a643659bd3dc531eadaa92f9199362f7a07dddacb45ded2d19d19"
     },
     {
       "id": "docs/changelog/sol-pricing-and-ws-min-volume.md",
       "title": "SOL Pricing And WS Min Volume",
-      "source": "https://docs.birdeye.so/changelog/sol-pricing-and-ws-min-volume",
+      "source": "https://data.birdeye.so/docs/changelog/sol-pricing-and-ws-min-volume",
       "sha256": "79f18f5aa622d44f9dcc710f8e672a184f951563fb101afccec6d1c836769e14",
       "sourceSha256": "79f18f5aa622d44f9dcc710f8e672a184f951563fb101afccec6d1c836769e14"
     },
     {
       "id": "docs/changelog/stats-openapi.md",
       "title": "Stats & OpenAPI",
-      "source": "https://docs.birdeye.so/changelog/stats-openapi",
+      "source": "https://data.birdeye.so/docs/changelog/stats-openapi",
       "sha256": "4d03a29ed869b274335dcee47b2d7429157c72456dd810097e33b42cd90b43b3",
       "sourceSha256": "4d03a29ed869b274335dcee47b2d7429157c72456dd810097e33b42cd90b43b3"
     },
     {
       "id": "docs/changelog/time-field-and-trade-type.md",
       "title": "Time Field And Trade Type",
-      "source": "https://docs.birdeye.so/changelog/time-field-and-trade-type",
+      "source": "https://data.birdeye.so/docs/changelog/time-field-and-trade-type",
       "sha256": "db5403471d97c01acc48901bc13af5de5cfe1c15528f4f2b8a93ce65575cedd7",
       "sourceSha256": "db5403471d97c01acc48901bc13af5de5cfe1c15528f4f2b8a93ce65575cedd7"
     },
     {
       "id": "docs/changelog/token-list-v3-scroll-improvements.md",
       "title": "Token List V3 Scroll Improvements",
-      "source": "https://docs.birdeye.so/changelog/token-list-v3-scroll-improvements",
+      "source": "https://data.birdeye.so/docs/changelog/token-list-v3-scroll-improvements",
       "sha256": "38ab399ac09aff4ab5640cb33afaf12867f98aafb773ad06b6a4a024e462ec9f",
       "sourceSha256": "38ab399ac09aff4ab5640cb33afaf12867f98aafb773ad06b6a4a024e462ec9f"
     },
     {
       "id": "docs/changelog/token-listing-and-supply-fields.md",
       "title": "Token Listing And Supply Fields",
-      "source": "https://docs.birdeye.so/changelog/token-listing-and-supply-fields",
+      "source": "https://data.birdeye.so/docs/changelog/token-listing-and-supply-fields",
       "sha256": "1793ab70f61a8d86590f522896d4f6bebadc5693b830e65763e70eb2890afc19",
       "sourceSha256": "1793ab70f61a8d86590f522896d4f6bebadc5693b830e65763e70eb2890afc19"
     },
     {
       "id": "docs/changelog/token-trades-v3-and-searchws-enhancements.md",
       "title": "Token Trades V3 And Search/Ws Enhancements",
-      "source": "https://docs.birdeye.so/changelog/token-trades-v3-and-searchws-enhancements",
+      "source": "https://data.birdeye.so/docs/changelog/token-trades-v3-and-searchws-enhancements",
       "sha256": "7025064b2c6ab4ddf0849f2d9209c09b89a3b3ae63c521b672b255897716250c",
       "sourceSha256": "7025064b2c6ab4ddf0849f2d9209c09b89a3b3ae63c521b672b255897716250c"
     },
     {
       "id": "docs/changelog/trade-data-api-updates.md",
       "title": "Trade Data API Updates",
-      "source": "https://docs.birdeye.so/changelog/trade-data-api-updates",
+      "source": "https://data.birdeye.so/docs/changelog/trade-data-api-updates",
       "sha256": "bac5c3cb5e885d869a39cf4ec0c13e646f52e5ccb0acf835e9df0019f16b9e4c",
       "sourceSha256": "bac5c3cb5e885d869a39cf4ec0c13e646f52e5ccb0acf835e9df0019f16b9e4c"
     },
     {
       "id": "docs/dashboard/dashboard-audit-log.md",
       "title": "Audit Log",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-audit-log",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-audit-log",
       "sha256": "bd4fac8c8665dbb25690c55b3b7f21c69797f07ad386aacedf07247ea62fb55d",
       "sourceSha256": "bd4fac8c8665dbb25690c55b3b7f21c69797f07ad386aacedf07247ea62fb55d"
     },
     {
       "id": "docs/dashboard/dashboard-billing-history.md",
       "title": "Billing History",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-billing-history",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-billing-history",
       "sha256": "a4e37d1bae162b3e7c13ec1aa6d57fc2787eed774ad646e7077e1375839ce4c9",
       "sourceSha256": "a4e37d1bae162b3e7c13ec1aa6d57fc2787eed774ad646e7077e1375839ce4c9"
     },
     {
       "id": "docs/dashboard/dashboard-metrics.md",
       "title": "Metrics",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-metrics",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-metrics",
       "sha256": "df4ee21a19a4526329a6659299ba34f87f3e9e8a926738d8030dcd498db833ff",
       "sourceSha256": "df4ee21a19a4526329a6659299ba34f87f3e9e8a926738d8030dcd498db833ff"
     },
     {
       "id": "docs/dashboard/dashboard-overview.md",
       "title": "Cost and Usage Overview",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-overview",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-overview",
       "sha256": "e5a8ce56b3e82ad6b0723f5f141fa685eff60bd8653cf2b04b362d2657a2927c",
       "sourceSha256": "e5a8ce56b3e82ad6b0723f5f141fa685eff60bd8653cf2b04b362d2657a2927c"
     },
     {
       "id": "docs/dashboard/dashboard-packages.md",
       "title": "Packages",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-packages",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-packages",
       "sha256": "c7c50ac5798c81e029f371360212cb05e8467ee8bbc27dbe7b4be794c985e6c3",
       "sourceSha256": "c7c50ac5798c81e029f371360212cb05e8467ee8bbc27dbe7b4be794c985e6c3"
     },
     {
       "id": "docs/dashboard/dashboard-payment-methods.md",
       "title": "Payment Methods",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-payment-methods",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-payment-methods",
       "sha256": "3112c199eadada4812a7d1d3366f4b5c855dc6536fdec949d6f26c13f96cb64f",
       "sourceSha256": "3112c199eadada4812a7d1d3366f4b5c855dc6536fdec949d6f26c13f96cb64f"
     },
     {
       "id": "docs/dashboard/dashboard-security.md",
       "title": "Dashboard Security",
-      "source": "https://docs.birdeye.so/dashboard/dashboard-security",
+      "source": "https://data.birdeye.so/docs/dashboard/dashboard-security",
       "sha256": "6d9214887b00c2e162b36240564fb15e1ec1ab254231678c8ead377600648d32",
       "sourceSha256": "6d9214887b00c2e162b36240564fb15e1ec1ab254231678c8ead377600648d32"
     },
     {
       "id": "docs/dashboard/manage-your-dashboard.md",
       "title": "Manage Your Dashboard",
-      "source": "https://docs.birdeye.so/dashboard/manage-your-dashboard",
+      "source": "https://data.birdeye.so/docs/dashboard/manage-your-dashboard",
       "sha256": "291304a84d0554ce82a9c774959ef45e85a4ab18fbcc2c10919f06ba7e793967",
       "sourceSha256": "291304a84d0554ce82a9c774959ef45e85a4ab18fbcc2c10919f06ba7e793967"
     },
     {
       "id": "docs/data-api/alltime-history/get-defi-v3-all-time-trades-single.md",
       "title": "All Time Trades (Single)",
-      "source": "https://docs.birdeye.so/data-api/alltime-history/get-defi-v3-all-time-trades-single",
+      "source": "https://data.birdeye.so/docs/data-api/alltime-history/get-defi-v3-all-time-trades-single",
       "sha256": "d34a6ffea467426791fb309e06686185c18211d5c5972bc2bdda3e8e8cf80f1e",
       "sourceSha256": "c10b498177f8ded6d9b1879106367a8d231883184a28a693f51d703be3f94039"
     },
     {
       "id": "docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple.md",
       "title": "All Time Trades (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/alltime-history/post-defi-v3-all-time-trades-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/alltime-history/post-defi-v3-all-time-trades-multiple",
       "sha256": "beaddd14e677d43e4a316218835acac402bf4ab2563406dfe4b2349d78b349e5",
       "sourceSha256": "c2914a69e37e4d3adfcc1b75a67ad6397f1027fcf41ba480d51e5bb4a94df6e1"
     },
     {
       "id": "docs/data-api/balance-transfer/get-v1-wallet-token-balance.md",
       "title": "Wallet - Token Balance (Beta)",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/get-v1-wallet-token-balance",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/get-v1-wallet-token-balance",
       "sha256": "48a47d75f687d5182eee1bed49efec545da806a4503f9c1d1d0b9668fc5e3a36",
       "sourceSha256": "2573765725f27d99b4054e606ab554291834641f9ca10505a7a7bf5c5c3bbcaa"
     },
     {
       "id": "docs/data-api/balance-transfer/get-wallet-v2-balance-change.md",
       "title": "Wallet - Balance Change",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/get-wallet-v2-balance-change",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/get-wallet-v2-balance-change",
       "sha256": "3526a3fc1b374e20638efb3314a86fb84b772a5fe31c5d5685843806b1719796",
       "sourceSha256": "52104a9453b60c7f742d5fa67e1b73c8a8f4b19a03a93259b5c7792288555d6c"
     },
     {
       "id": "docs/data-api/balance-transfer/post-token-v1-transfer-total.md",
       "title": "Token - Transfer Total",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/post-token-v1-transfer-total",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/post-token-v1-transfer-total",
       "sha256": "9ab96f4ca64a2dc841788f95dacc6b847c4e422af33213b411f52b7aaa4b83c2",
       "sourceSha256": "4fd0e4ec5e23d6ae5ce85da8d768a890f3b473e4f30c1f3f198c15b13f2cc53a"
     },
     {
       "id": "docs/data-api/balance-transfer/post-token-v1-transfer.md",
       "title": "Token - Transfer List",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/post-token-v1-transfer",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/post-token-v1-transfer",
       "sha256": "48b56f34e4c0210d6a8a0a3bdbf42556a479ab2456893e7266b1016f8d42e2b9",
       "sourceSha256": "88a621ca45766d57c31ca8c4ca84176e0203bffa9e1ecf47f057d491bbb7bfcf"
     },
     {
       "id": "docs/data-api/balance-transfer/post-wallet-v2-token-balance.md",
       "title": "Wallet - Tokens Balance",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/post-wallet-v2-token-balance",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-token-balance",
       "sha256": "44b487500ad80835312b7e298225c83996a5b5084e05d5cd22d4a17805b3fb44",
       "sourceSha256": "e71ec88f291cfb2e4d31c851d8a9012b0fff7fffcd36eead600230479d51a3da"
     },
     {
       "id": "docs/data-api/balance-transfer/post-wallet-v2-transfer-total.md",
       "title": "Wallet - Transfer total",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/post-wallet-v2-transfer-total",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-transfer-total",
       "sha256": "5623af72a3c2313b72f541193378c1724121a0205d1b6c48541ebd121eb76f25",
       "sourceSha256": "512a8adc97c3954eb1304c87cef4792ae7afe43f7754f2f9a5b3b066535a4a00"
     },
     {
       "id": "docs/data-api/balance-transfer/post-wallet-v2-transfer.md",
       "title": "Wallet - Transfer",
-      "source": "https://docs.birdeye.so/data-api/balance-transfer/post-wallet-v2-transfer",
+      "source": "https://data.birdeye.so/docs/data-api/balance-transfer/post-wallet-v2-transfer",
       "sha256": "2ffafb06f0015a3122ddd29175478529e9257d53731d4b54907c0fef45442d7c",
       "sourceSha256": "68a08c8002b83129d2fde20d66a41d9daab8fcbafbd7bbfea9e0dfce156615d8"
     },
     {
       "id": "docs/data-api/blockchain/get-defi-networks.md",
       "title": "Supported Networks (API)",
-      "source": "https://docs.birdeye.so/data-api/blockchain/get-defi-networks",
+      "source": "https://data.birdeye.so/docs/data-api/blockchain/get-defi-networks",
       "sha256": "9788273f8969a648d1f2ea405a20683db966ac8ab537307c54266d33354317c9",
       "sourceSha256": "ea8f4d74a3932a895c8f3ee6096a5ac037fdcbd96a3399de02daec7236b1cc65"
     },
     {
       "id": "docs/data-api/blockchain/get-defi-v3-txs-latest-block.md",
       "title": "Trades - Latest Block Number",
-      "source": "https://docs.birdeye.so/data-api/blockchain/get-defi-v3-txs-latest-block",
+      "source": "https://data.birdeye.so/docs/data-api/blockchain/get-defi-v3-txs-latest-block",
       "sha256": "dc909ec29d29fe65d36db0c53b1a4019ce528d1e6747527d1d30e3366ebb50c6",
       "sourceSha256": "ed8ecf0d312a8779951d28b4d5a2f21a60457b3c0012903edbde2291079443c1"
     },
     {
       "id": "docs/data-api/creation-trending/get-defi-token-creation-info.md",
       "title": "Token - Creation Token Info",
-      "source": "https://docs.birdeye.so/data-api/creation-trending/get-defi-token-creation-info",
+      "source": "https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-creation-info",
       "sha256": "88e6dad391f5db6d43bb22d469d0fded17d18507166378d362ec128cf00d8fb9",
       "sourceSha256": "a73a84ba2e533ff2018f31d75481c67bd6378fe4d245cfec45cb4291d0e06164"
     },
     {
       "id": "docs/data-api/creation-trending/get-defi-token-trending.md",
       "title": "Token - Trending List",
-      "source": "https://docs.birdeye.so/data-api/creation-trending/get-defi-token-trending",
+      "source": "https://data.birdeye.so/docs/data-api/creation-trending/get-defi-token-trending",
       "sha256": "f69478ae75f95b4ad5a0570b6259626feb6985b660512e65c69fd5ebcd49c6d7",
       "sourceSha256": "16fbb9360104dcdd70887b1723fa097154c835f34c909371c33e5167928f83f4"
     },
     {
       "id": "docs/data-api/dex-protocol/get-market-v1-blockchain-metrics.md",
       "title": "Blockchain Market Metrics",
-      "source": "https://docs.birdeye.so/data-api/dex-protocol/get-market-v1-blockchain-metrics",
+      "source": "https://data.birdeye.so/docs/data-api/dex-protocol/get-market-v1-blockchain-metrics",
       "sha256": "c3812d10ca658534be2fd2dc2c5f9e2aa1f09e1b52c9aa074d4d3a822a82767a",
       "sourceSha256": "8391dfb97728c7a30ca834fc77c39ddd46fde8cdcd07440a19fdadd5b3b0206e"
     },
     {
       "id": "docs/data-api/global-fees-paid/get-defi-v3-token-fee-multiple.md",
       "title": "Token - Fee (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/global-fees-paid/get-defi-v3-token-fee-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-multiple",
       "sha256": "dc34fdf940c3db3d4713d9f145998662e068acda399bce3a28ec1d7ce025130d",
       "sourceSha256": "33330632d2f4e5bb5a8b94d8c6cb083d90a42ec5ad1931525419a3ee6f7e5c8e"
     },
     {
       "id": "docs/data-api/global-fees-paid/get-defi-v3-token-fee-single.md",
       "title": "Token - Fee (Single)",
-      "source": "https://docs.birdeye.so/data-api/global-fees-paid/get-defi-v3-token-fee-single",
+      "source": "https://data.birdeye.so/docs/data-api/global-fees-paid/get-defi-v3-token-fee-single",
       "sha256": "96297c1744da25cf50ba25fb227d7e28d6a945726c169dbaa13c09ad23527fc8",
       "sourceSha256": "d19efe151832fc75e822ac58426af671bf6a7ad769ca2b61631d2834665f3d97"
     },
     {
       "id": "docs/data-api/holder/get-defi-v3-token-holder.md",
       "title": "Token - Holder",
-      "source": "https://docs.birdeye.so/data-api/holder/get-defi-v3-token-holder",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-defi-v3-token-holder",
       "sha256": "6712fa0c36c5288c86ebbaa5b04ce72ee1100d4ce46ca3fd5b42960ad1f906bb",
       "sourceSha256": "b308a45ad6f79e43ba8ba85f0e8fa62020979f6d539d47b53f66ee6e5fabd885"
     },
     {
       "id": "docs/data-api/holder/get-holder-v1-distribution.md",
       "title": "Token - Holder Distribution",
-      "source": "https://docs.birdeye.so/data-api/holder/get-holder-v1-distribution",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-holder-v1-distribution",
       "sha256": "68b1c4c3b6b2465c38fa20c519410a241e99d7b7b0dd93c1d1cc3babd3669fd3",
       "sourceSha256": "2696fd62e465833b3b2cbc53e056b02d9a208b566e067b75e1eadb4351a4dd32"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-chart-tag-holdings.md",
       "title": "Token - Tag Holdings Chart",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-chart-tag-holdings",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-chart-tag-holdings",
       "sha256": "4c771e29cd7cf6ec4ec363ac37a9fc34d7de90a78eaa6dd0550b1d99212880b4",
       "sourceSha256": "df3a8398fdf139abc14b03138ccc849656a3b1f154907a905abdeded0318dc16"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-first-buyers.md",
       "title": "Token - First Buyers",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-first-buyers",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-first-buyers",
       "sha256": "169ba1e23827aa211ee96391d28c72c43959449d47f69b35cc9237ac09b32866",
       "sourceSha256": "55b03a0d1f25c57dc8b33edf60fafee05cd638695670cc1115efd2abdcd0650b"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-holder-chart.md",
       "title": "Token - Holder Chart",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-holder-chart",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-chart",
       "sha256": "f969590e6d427b437cfa09490805a213a2967a2b58a4a2e765f06b8e98a72274",
       "sourceSha256": "68302b5701e9262525fdc5f4e9719ae0a811dfa86fe10e833b17cc5f2c709c1e"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-holder-positions.md",
       "title": "Token - Holder Positions",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-holder-positions",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-positions",
       "sha256": "b86f33b19bddf8dc474132e5ef714cb70617177c8d276397c1309af912c88ac0",
       "sourceSha256": "f5de071e54e8acf84ca1db87717117badb4d2be80a45d791f5e1b7037e6033ee"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-holder-profile.md",
       "title": "Token - Holder Profile",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-holder-profile",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-holder-profile",
       "sha256": "1896222e8f0e7ed49e80cbbcf1a49243585b64aadfb9e58fc92637925c6aafe3",
       "sourceSha256": "9fc9678a157f6dd8aaadb9ac6ccf5db38dc3da84989614faa61b92fb8d161491"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-wallet-tags-tracker-details.md",
       "title": "Token - Wallet Tags Tracker Details",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-wallet-tags-tracker-details",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-wallet-tags-tracker-details",
       "sha256": "204333fa0006be652d311e078c4a03de46fddfe9e7eb25a1541d01a70366d4d9",
       "sourceSha256": "7ff7228ac11a55c545c64c51c7978b549a7e3f84dd1cce497bf50c8ed8dbbaf1"
     },
     {
       "id": "docs/data-api/holder/get-token-v1-wallet-tags-tracker.md",
       "title": "Token - Wallet Tags Tracker",
-      "source": "https://docs.birdeye.so/data-api/holder/get-token-v1-wallet-tags-tracker",
+      "source": "https://data.birdeye.so/docs/data-api/holder/get-token-v1-wallet-tags-tracker",
       "sha256": "d8e8fde03c74b8d13e72f96603aec9bf50b5abb3b4c97a39cdc297c18c5c5cdc",
       "sourceSha256": "2c9b069d6da4f296611fd8af84eca163a598541887ebd4b22657ec807055b4a9"
     },
     {
       "id": "docs/data-api/holder/post-token-v1-holder-batch.md",
       "title": "Token - Holder (Batch)",
-      "source": "https://docs.birdeye.so/data-api/holder/post-token-v1-holder-batch",
+      "source": "https://data.birdeye.so/docs/data-api/holder/post-token-v1-holder-batch",
       "sha256": "a9afb3264fd680f861aca37032901f12735dd41c4ccb2a23211c737d97ed4abb",
       "sourceSha256": "d2ac2a1796471879937730e9902a50138be8bd863cbf71bafc5ab693f1eccbff"
     },
     {
       "id": "docs/data-api/meme/get-defi-v3-token-meme-detail-single.md",
       "title": "Meme Token Detail - Single",
-      "source": "https://docs.birdeye.so/data-api/meme/get-defi-v3-token-meme-detail-single",
+      "source": "https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-detail-single",
       "sha256": "46406d88ab618fb8c3ff60e2e3c64f6a955b71fa6d1beee9918526507ba4dad2",
       "sourceSha256": "ca974e365411a822a58594719b5bf55e45e87422c4641cd7e5937d0f6d35131d"
     },
     {
       "id": "docs/data-api/meme/get-defi-v3-token-meme-list.md",
       "title": "Meme Token - List",
-      "source": "https://docs.birdeye.so/data-api/meme/get-defi-v3-token-meme-list",
+      "source": "https://data.birdeye.so/docs/data-api/meme/get-defi-v3-token-meme-list",
       "sha256": "0b853d6991e37c4be338cd6b3264e88f446a5fa02463a9ae7b16ab93414a486e",
       "sourceSha256": "72087eb2c0a6d8c8c4b864a4c4204ed2f7be76a5186e04a8708c083fe0501653"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-historical-price-unix.md",
       "title": "Price - Historical by unix time",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-historical-price-unix",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-historical-price-unix",
       "sha256": "8323f82f1d6f89247d99d6abd20f2980410bc4c1e6077261e4d551cfc0d54474",
       "sourceSha256": "d9231b2c0ac6e9a9a4f3480a1057184f91ddc31e1559e1b0bec40066a4f8aaa9"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-history-price.md",
       "title": "Price - Historical",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-history-price",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-history-price",
       "sha256": "7fa81ed5e806b413ef81a9af47b5360535898a8133bb722447dc37d6008ed3a6",
       "sourceSha256": "9407f800e9566009d2a7ec11b664765c82b4e86a47c1cb10f99c210b27f8c432"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-multi-price.md",
       "title": "Price - Multiple (GET)",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-multi-price",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-multi-price",
       "sha256": "da130f1fa567ae4bc02f40719a7ecdc3609ca00cedb0e6605c69f38881931ad8",
       "sourceSha256": "48deb8e05119521d656aaf7311257e5996f9b01d2ef57957148f8f4acd53e76a"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-ohlcv-base-quote.md",
       "title": "OHLCV - Base/Quote",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-ohlcv-base-quote",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-base-quote",
       "sha256": "d587367e26a86ca367d9268bc7b58821cb2748338c5b7344e474ad9592d166b5",
       "sourceSha256": "04c1f5707bc8e3f233bc299bab3ab90cc1b613710d17a489d28d87381e1768e6"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-ohlcv-pair.md",
       "title": "OHLCV - Pair",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-ohlcv-pair",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv-pair",
       "sha256": "e89e2d27b22ffe50e54b9cd125c00dd9c1c429138548a759487904bd6acc79b4",
       "sourceSha256": "5d19ada765977f0bc9a303ec2b267cf154bdcaa6795118ed0c6149e014483800"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-ohlcv.md",
       "title": "OHLCV",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-ohlcv",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-ohlcv",
       "sha256": "e014de6b21ab03594b8126417626ee3a7d3d1fd990a783132b3d20dcf6b8fc4f",
       "sourceSha256": "51640a36d64e7ef876a0108a28f2d74a4714b9e127bd47d86a1630476b15a0fb"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-price-volume-single.md",
       "title": "Price Volume - Single",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-price-volume-single",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price-volume-single",
       "sha256": "3fb4997ccd6f1192bb789b4385692e73dece5a6f17764480b6329488c53f0dea",
       "sourceSha256": "6da245aa21def2ff1db982953b2a0e2255237ecf82a1e00c9f5828b73fcb9ae9"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-price.md",
       "title": "Price",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-price",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-price",
       "sha256": "a20b59efa47f7dab02bc8ea1a459887d2569a9d48126cb91303cac3ecbb46008",
       "sourceSha256": "d1361d20ded4e4dda63f295618a41581f0590916d4f280c9231503bde56517c4"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair.md",
       "title": "Liquidity History - Pair",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-pair",
       "sha256": "287d0a6d5825aa3f9e444a76b52e32c6334403e7491cd8a673c331113c60bc8f",
       "sourceSha256": "6dcb239b2d374dcfc4bfc5d4c4ffd97237292b669280349d8436c77c09cca4fa"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-token.md",
       "title": "Liquidity History - Token",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-liquidity-history-token",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-history-token",
       "sha256": "3727df30b55ef34dd20bd5f3e44cbf1921555de4b0b72f48956729f8f7b9ec7f",
       "sourceSha256": "7e5d4dd26a16ddf544eef9d517932dbbd8ed0db1df2b8689fd8a46dc13e55b86"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-pair.md",
       "title": "Liquidity OHLC - Pair",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-pair",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-pair",
       "sha256": "9ae83f2778a3195dc9e7728f5969086f883153f99e9cf3f7c01c8a6c290a9c36",
       "sourceSha256": "938f07604c5d36d81c0e64a61fcdb29458c945dc09f278fde64439c377af6c13"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token.md",
       "title": "Liquidity OHLC - Token",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-liquidity-ohlc-token",
       "sha256": "3962f5601fce9916f71d9612e63c668e6d3be81cf40117166d4fbebb4327713a",
       "sourceSha256": "3f9159a73121e5fa45c59ab4832520808438011cc6a8f5a966d469abdb2c8e78"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-ohlcv-pair.md",
       "title": "OHLCV V3 - Pair",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-ohlcv-pair",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv-pair",
       "sha256": "e6368bd115b9284dbea0e7ce54f44926788dfff079861783faea80e51fd69b11",
       "sourceSha256": "f417669e423aa5bb800ae0892101c155155015a0500d55a9a795e6db677c4447"
     },
     {
       "id": "docs/data-api/price-ohlcv/get-defi-v3-ohlcv.md",
       "title": "OHLCV V3",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/get-defi-v3-ohlcv",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/get-defi-v3-ohlcv",
       "sha256": "c3f4b364eda3cdc40e33c06561523fccbfcfb2bb0ababa9511e17a2f6d7c06c2",
       "sourceSha256": "d0cf1c01b9eeb5000127d4ae0effdae4a74eea479b84ca6928b779a9d076fbea"
     },
     {
       "id": "docs/data-api/price-ohlcv/post-defi-multi-price.md",
       "title": "Price - Multiple (POST)",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/post-defi-multi-price",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-multi-price",
       "sha256": "8b884338390ed85ef180eadc1f579a6007faed462e9886b93fbfdb494bd51549",
       "sourceSha256": "9f7b88aa73829b3c6890d72a0f7f80f1f8b7c7b77fdf2f1fd4c4de84e53fd755"
     },
     {
       "id": "docs/data-api/price-ohlcv/post-defi-price-volume-multi.md",
       "title": "Price Volume - Multi",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/post-defi-price-volume-multi",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-price-volume-multi",
       "sha256": "87a595ac3f0dee060079946d2a153a2dd1e3b6d55e95c0583303de1b93ddbbed",
       "sourceSha256": "9bf6268542f05d9c4e5580e546c973c1dc5858951985c569d7f31223ac8f633e"
     },
     {
       "id": "docs/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token.md",
       "title": "Liquidity Latest - Token",
-      "source": "https://docs.birdeye.so/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token",
+      "source": "https://data.birdeye.so/docs/data-api/price-ohlcv/post-defi-v3-liquidity-latest-token",
       "sha256": "fe824d95db57b13c5fdd3f0d3b9db0edd13ca793d63b2c06314e5f89c744fb4b",
       "sourceSha256": "77d73efd2c06f324694aee4b220bb7e74ea165e4a00a8bc64cfbebc29235c251"
     },
     {
       "id": "docs/data-api/search-utils/get-defi-v3-search.md",
       "title": "Search - Token, market Data",
-      "source": "https://docs.birdeye.so/data-api/search-utils/get-defi-v3-search",
+      "source": "https://data.birdeye.so/docs/data-api/search-utils/get-defi-v3-search",
       "sha256": "9b1165376730a27bfcf0aea7029fbec67d392c4592e8b6175c8f83472ebcba7c",
       "sourceSha256": "2e9a9333dbf436143eef2e7660c319fe92688d9b35521335500833e47529a2e3"
     },
     {
       "id": "docs/data-api/search-utils/get-utils-v1-credits.md",
       "title": "Utils - Credits Usage of Current Account",
-      "source": "https://docs.birdeye.so/data-api/search-utils/get-utils-v1-credits",
+      "source": "https://data.birdeye.so/docs/data-api/search-utils/get-utils-v1-credits",
       "sha256": "15c5cdcd21239c03d9e472300822db5fe05d993560057cdad4ee84ad98819ccf",
       "sourceSha256": "e1b959aa2f1a66dfdb65116b845b86604eef6947592cbfc2a88b0b0417680719"
     },
     {
       "id": "docs/data-api/security/get-defi-token-security.md",
       "title": "Token - Security",
-      "source": "https://docs.birdeye.so/data-api/security/get-defi-token-security",
+      "source": "https://data.birdeye.so/docs/data-api/security/get-defi-token-security",
       "sha256": "f1a655fb0165f4cbc33e7f87f9c1b30a7a9af6562b1721775b64f0ef33894315",
       "sourceSha256": "566ec74d1676a98b09fd93a4ba9647a070e136edfb84c6fadfa4f2d8a9cdf908"
     },
     {
       "id": "docs/data-api/smart-money/get-smart-money-v1-token-list.md",
       "title": "Smart Money - Token List",
-      "source": "https://docs.birdeye.so/data-api/smart-money/get-smart-money-v1-token-list",
+      "source": "https://data.birdeye.so/docs/data-api/smart-money/get-smart-money-v1-token-list",
       "sha256": "fafe12d72ed8e7d5d518aaa2a475ff494334853fc99a43a29aee00756756c8f5",
       "sourceSha256": "b0f38f6df6b74b597cc8f1d83e35ff5b91be8ae9b8273440f3790efd087d244c"
     },
     {
       "id": "docs/data-api/smart-money/post-defi-v3-token-money-flow.md",
       "title": "Token Money Flow",
-      "source": "https://docs.birdeye.so/data-api/smart-money/post-defi-v3-token-money-flow",
+      "source": "https://data.birdeye.so/docs/data-api/smart-money/post-defi-v3-token-money-flow",
       "sha256": "2a660b8b6687e000575a5375c56d9ee0bd273660b679d53df16a3fdb6ee2f186",
       "sourceSha256": "276f84ca35c2dcd381f6bd5fd769dd20461c40907d4567165fbdf1412651b86f"
     },
     {
       "id": "docs/data-api/stats/get-defi-token-overview.md",
       "title": "Token - Overview",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-token-overview",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-token-overview",
       "sha256": "0bb7f8aeca713a0900da102a4bb26f3c8aeb4be59f11658737dbc5680a5ab721",
       "sourceSha256": "de95cf44dc5f5f92f87085f955dc033ac3405cf025a7809c2f4308d955d94278"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-pair-overview-multiple.md",
       "title": "Pair - Pair Overview (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-pair-overview-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-multiple",
       "sha256": "d6ae2976b821d6810e9235f528009a0eb6b49dbcf1634643773b4d6da67619b4",
       "sourceSha256": "f5d0e56da8759afc410738aa5d14a5a8b3af1507758a6d1cabed708e1a3d2065"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-pair-overview-single.md",
       "title": "Pair - Pair Overview (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-pair-overview-single",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-pair-overview-single",
       "sha256": "993190c2b9f8c10be84b0b37faae77cc1c75709abab2fc3b1da481b0058adb31",
       "sourceSha256": "87004d114d801f1feac81adba1b40684a9064f6c600198ba831c9ac6221ac786"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-price-stats-single.md",
       "title": "Price stats (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-price-stats-single",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-price-stats-single",
       "sha256": "9a207d56627e4f411c4e00a023123ea4703cbe858438b7e5f9a75aaf0af47e05",
       "sourceSha256": "2a75d5cc0289f94a8e7366232fcd8525fedf021924cfad6200d412e0b552a671"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-exit-liquidity-multiple.md",
       "title": "Token - Liquidity (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-exit-liquidity-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity-multiple",
       "sha256": "2f6374a875e9de8df006bddcd960f14931e7de3c5e58f9863c2eacb783df7ea0",
       "sourceSha256": "9cc72f4baf0b82c87bab1e4a1ee4b11a135f0baf92ed3066618ada19752eb55f"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-exit-liquidity.md",
       "title": "Token - Liquidity (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-exit-liquidity",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-exit-liquidity",
       "sha256": "4e88c153b0c4f0ea14e48093bc5bcea01cdb493dd6c0d3420976f3e28379c805",
       "sourceSha256": "0af927012d8a58b825f5d726207f82e9759e0f08da8be87f1a2fea5236d0554e"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-market-data-multiple.md",
       "title": "Token - Market Data (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-market-data-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple",
       "sha256": "4065d3929bdb574da584a41dfd85787063e01058c0d34bcb6b7e71acb569aec0",
       "sourceSha256": "36101395a2e200bee330443c4667cf22a9de878610c48e29f2c9e9131ee64691"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-market-data.md",
       "title": "Token - Market Data (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-market-data",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data",
       "sha256": "e7da8f546860eb90f7afc402d9547bca97220f1385103c006ce45140907079cf",
       "sourceSha256": "d8abb8ddda8ea7916aadcc3550521cb45236761805aa4810d185c79e3b0632e8"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-meta-data-multiple.md",
       "title": "Token - Metadata (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-meta-data-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-multiple",
       "sha256": "8d89d2f3dd7cbb885e7e361d294a3948b473268a409b16e45acfc76e19473261",
       "sourceSha256": "bd8c7bc1b3274e6123ee35327e30e609f28acd93e5fec118cc8ee6c586ef2649"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-meta-data-single.md",
       "title": "Token - Metadata (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-meta-data-single",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-single",
       "sha256": "5a4a18f76b1b890502a20d24f05aa6e424e113c3a301f8b1c0f157281e16f82d",
       "sourceSha256": "b22ed14a643f850bebdc1e35217fc60cb9f7b5d2a44fc7f48ceed883d11f924c"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-trade-data-multiple.md",
       "title": "Token - Trade Data (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-trade-data-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-multiple",
       "sha256": "83f43b7a34ba5bfb4ad55cd7fcca896978d855a6b114bbf69af7944a0fd659fe",
       "sourceSha256": "c0bfb8f41d0db539738b37a85cfe266c4f19a5073bc88e8680bed9f639a91f2b"
     },
     {
       "id": "docs/data-api/stats/get-defi-v3-token-trade-data-single.md",
       "title": "Token - Trade Data (Single)",
-      "source": "https://docs.birdeye.so/data-api/stats/get-defi-v3-token-trade-data-single",
+      "source": "https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-trade-data-single",
       "sha256": "be6826247b8db36d594654800b522c5864c1a3830bbcca7aaadcaaab0906c08c",
       "sourceSha256": "473f812eac34adeac1f2a2559c4eb1c10f6eac8e10a7bd62928872002e10cb5f"
     },
     {
       "id": "docs/data-api/stats/post-defi-v3-price-stats-multiple.md",
       "title": "Price stats (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/stats/post-defi-v3-price-stats-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/stats/post-defi-v3-price-stats-multiple",
       "sha256": "3a1e1b7f59e751b82b417ebaf19ac16062143c259a7687fe732e8077cf67b964",
       "sourceSha256": "3cfb274d5a0ad30b0e3ab04a96ba546277f2df4961f4a359db105acffd2f1704"
     },
     {
       "id": "docs/data-api/tokenmarket-list/get-defi-tokenlist.md",
       "title": "Token - List (V1)",
-      "source": "https://docs.birdeye.so/data-api/tokenmarket-list/get-defi-tokenlist",
+      "source": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-tokenlist",
       "sha256": "9a6d3502cdf7d258e191e155619ffdceb2a4bfb7a76e747a3bcffdd1700c3c23",
       "sourceSha256": "0a10f44a1ae058fb2b4fde216555fd504a8a84f3c5101e951383e1312fd91557"
     },
     {
       "id": "docs/data-api/tokenmarket-list/get-defi-v2-markets.md",
       "title": "Token - All Market List",
-      "source": "https://docs.birdeye.so/data-api/tokenmarket-list/get-defi-v2-markets",
+      "source": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-markets",
       "sha256": "f3a2aebf9fd2277ce487196bf0c856c687024f4052b0d421ab7ab41e006be747",
       "sourceSha256": "f1df833897b391161667467905bf3a62472f3ee9c9a28b3e4b847c49c8b0ebf2"
     },
     {
       "id": "docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing.md",
       "title": "Token - New listing",
-      "source": "https://docs.birdeye.so/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing",
+      "source": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v2-tokens-new-listing",
       "sha256": "2e1c18feb838c9b4ab31e5aa794b3e8b8ac341733925dbea906a5bb6c38cb960",
       "sourceSha256": "7eee2ec7b07d8748adbc8e55bf9dfeec0c82180ded1e2436782b165edd4d466a"
     },
     {
       "id": "docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll.md",
       "title": "Token - List (V3) Scroll",
-      "source": "https://docs.birdeye.so/data-api/tokenmarket-list/get-defi-v3-token-list-scroll",
+      "source": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list-scroll",
       "sha256": "4ae43e087b7422bd637ad31f3e370d9f7fc64e45be2ba8357a237cb5d1e52e93",
       "sourceSha256": "d6af66a3935299018254ee082e0dc3981ef015eb604fd901157cdd3e8cc25dd4"
     },
     {
       "id": "docs/data-api/tokenmarket-list/get-defi-v3-token-list.md",
       "title": "Token - List (V3)",
-      "source": "https://docs.birdeye.so/data-api/tokenmarket-list/get-defi-v3-token-list",
+      "source": "https://data.birdeye.so/docs/data-api/tokenmarket-list/get-defi-v3-token-list",
       "sha256": "696f92bb3d58f2262eba7661e09c6b6fc6855d90dfa24580c10e97fa0786003e",
       "sourceSha256": "67a2cf8efc2e297cb20ed935cb8f206d23787ecd9451eca5b7910f8195bee6f6"
     },
     {
       "id": "docs/data-api/transactions/get-defi-txs-pair-seek-by-time.md",
       "title": "Trades - Pair Seek By Time",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-txs-pair-seek-by-time",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-pair-seek-by-time",
       "sha256": "8062600302568f79fd1bce758d87996f10a0359f35599f3e6f2abfa41b4cc1f6",
       "sourceSha256": "314923bfbfa03bc2fe53e1dda369294f6e4d7ff25a51113e1ec433b05123d11d"
     },
     {
       "id": "docs/data-api/transactions/get-defi-txs-pair.md",
       "title": "Trades - Pair",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-txs-pair",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-pair",
       "sha256": "f2fda2216b56b8c0493ce757357748ec17ea2a07801991923401a50982e2156d",
       "sourceSha256": "296d1c647b301b09798cadef64fec9dbce426a15bf4288f6069709993bbbb8db"
     },
     {
       "id": "docs/data-api/transactions/get-defi-txs-token-seek-by-time.md",
       "title": "Trades - Token Seek By Time",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-txs-token-seek-by-time",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token-seek-by-time",
       "sha256": "a345418a515e8949b4319897865d1e95e884a756fc99f8444a4504ba667c2061",
       "sourceSha256": "b2e3b20efe247fa551b19f6611cde0090b69d9be965e220339586a067bdd6743"
     },
     {
       "id": "docs/data-api/transactions/get-defi-txs-token.md",
       "title": "Trades - Token",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-txs-token",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-txs-token",
       "sha256": "40398643f6643611fc4aeecfc02de53a2df8034e8d8a8821ec2d256c104aee3f",
       "sourceSha256": "61378cabd1df7b4c5731e9b0c613cbf446c593009f2a552d5f49028271a003eb"
     },
     {
       "id": "docs/data-api/transactions/get-defi-v3-token-mint-burn-txs.md",
       "title": "Token - Mint/Burn",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-v3-token-mint-burn-txs",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-mint-burn-txs",
       "sha256": "5fa97485481f3329db86e993555dbf5471e334a2549eb8b7cdc4b0496e59e4db",
       "sourceSha256": "bce1586b45c736b4421baf5899eac0d844383a933cb683df2f27113576d79964"
     },
     {
       "id": "docs/data-api/transactions/get-defi-v3-token-txs-by-volume.md",
       "title": "Trades - Token Filtered By Volume (V3)",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-v3-token-txs-by-volume",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-txs-by-volume",
       "sha256": "41b4047c9735c37b20b179c5b907971c8460eef13a3f9ba26d360ef3808f1bb3",
       "sourceSha256": "8de456a1078271ac30959cd70bbc93167413f13e104c3de42190bb51fe17915b"
     },
     {
       "id": "docs/data-api/transactions/get-defi-v3-token-txs.md",
       "title": "Trades - Token (V3)",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-v3-token-txs",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-token-txs",
       "sha256": "c6e409bf177164d3b296c90b78c970a7c5fe10d9c42bcb2ce907c6bb5b052922",
       "sourceSha256": "ca0f656f9d9f680e658bea2db42c848a9175f88b3c98e0d6edc2e2b85dac0d71"
     },
     {
       "id": "docs/data-api/transactions/get-defi-v3-txs-recent.md",
       "title": "Trades - Recent (V3)",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-v3-txs-recent",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-txs-recent",
       "sha256": "2ee38d02d7db8b7d9883bd4768698a6e591df26f07b9f976ace9feca22d0a11a",
       "sourceSha256": "4868bb703e548bd84f7d2bf7774c963703809275ca59b7a05bd68211214fe5ed"
     },
     {
       "id": "docs/data-api/transactions/get-defi-v3-txs.md",
       "title": "Trades - All (V3)",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-defi-v3-txs",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-defi-v3-txs",
       "sha256": "afed9899fbc5ba6badc8f164c7b9e980c4478b080bdfc313c4b8d79b6453ff98",
       "sourceSha256": "9d66f0c3be11fc09d2ab5a544062bb8b04ea3bacbbf551dc4d17806b5bbc25f8"
     },
     {
       "id": "docs/data-api/transactions/get-trader-txs-seek-by-time.md",
       "title": "Trader - Trades Seek By Time",
-      "source": "https://docs.birdeye.so/data-api/transactions/get-trader-txs-seek-by-time",
+      "source": "https://data.birdeye.so/docs/data-api/transactions/get-trader-txs-seek-by-time",
       "sha256": "cbc824af947e2ef11ffc3b4fb1fd9a365492ce41cd8a871ff109a8f437505129",
       "sourceSha256": "f08c295d95822afff990c2ce61cf31392fddf329e886cd434ffd9d5e1efa8190"
     },
     {
       "id": "docs/data-api/wallet-identity/get-identity-v1-domains.md",
       "title": "Wallet Identity - Domains",
-      "source": "https://docs.birdeye.so/data-api/wallet-identity/get-identity-v1-domains",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-identity/get-identity-v1-domains",
       "sha256": "a83c42994f36c33fdaca981ae5df2d91a0db02ab36e945b179d6efca8b43fb52",
       "sourceSha256": "11f323a6016734da45fdfeb9eb00b06029f18af4127ef2ec5d07d60486fcdf7d"
     },
     {
       "id": "docs/data-api/wallet-identity/get-identity-v1-single.md",
       "title": "Wallet Identity - Single",
-      "source": "https://docs.birdeye.so/data-api/wallet-identity/get-identity-v1-single",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-identity/get-identity-v1-single",
       "sha256": "292db058bcf6a1941c7460f7ecb1209fb7bad4cdea65eaaaa8ef3705362469e9",
       "sourceSha256": "57626c8ca49b7eaca034c99c020c80a4f77fab4de0cc9747e2c2ecd80187dfcf"
     },
     {
       "id": "docs/data-api/wallet-identity/post-identity-v1-multiple.md",
       "title": "Wallet Identity - Multiple",
-      "source": "https://docs.birdeye.so/data-api/wallet-identity/post-identity-v1-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-identity/post-identity-v1-multiple",
       "sha256": "bceb196f5bcbc7dc58ff21e9c00e2724514beab7b01f03b222e2e959f59b05af",
       "sourceSha256": "4d0f402fd58acdff437bf846139e3b816ae5fb4901511236e761e3cfc57c85af"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders.md",
       "title": "Token - Top traders",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-defi-v2-tokens-top-traders",
       "sha256": "2df987f45779a9ae94b544700e5295049be8b0776032fc95923ef0ef586a2e6f",
       "sourceSha256": "5e5d77b82e5992b75914682358053995a9f9ddd22490cc1f03c36ba62eee86a1"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-trader-gainers-losers.md",
       "title": "Trader - Gainers/Losers",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-trader-gainers-losers",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-trader-gainers-losers",
       "sha256": "96b691a142c9faa03e3e9877877b7f1e1d217f088460336c55953b9cb7cb307f",
       "sourceSha256": "e8866717caf8421edf076f6873f668adc7807b9ad6eef3dd36761c7ddc53a690"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-v1-wallet-list-supported-chain.md",
       "title": "Wallet Supported Networks",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-v1-wallet-list-supported-chain",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-v1-wallet-list-supported-chain",
       "sha256": "664d799f9a18efa528dffa3a3d2d222130de65c82811de792c55b2ea245d559a",
       "sourceSha256": "e89cf8563fb298f990aead922eae2c769e02c7a53c3cdfcac708a2565fd4d6d4"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-v1-wallet-token-list.md",
       "title": "Wallet Portfolio (Beta)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-v1-wallet-token-list",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-v1-wallet-token-list",
       "sha256": "94257357d4aa56b3ff8b44703c7b2f6e9d7e1c0d1b0b5316a19805d550c284e3",
       "sourceSha256": "3311cf1343e5562492d3d2d900b38e6aef0615c24d060881a4517ccb943b7815"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-v1-wallet-tx-list.md",
       "title": "Wallet - Transaction History (Beta)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-v1-wallet-tx-list",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-v1-wallet-tx-list",
       "sha256": "cb06b34d3485aca86cf504417a069ae27c3caef666236b556a7bfce865caa312",
       "sourceSha256": "40359774857b301fa0b0dfcc9d1fdbfa0c2493488f30d93023c944e328998f9c"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth.md",
       "title": "Wallet - Portfolio (V2)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth",
       "sha256": "f1b9303dcc57729d38f928b22f431f920817f4bc6b11c7a8f2e9a4bc31157223",
       "sourceSha256": "2b7013abe8d1739116403d2a01f8573e6258f772a7fd0deebc7c7cb5485091b2"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-funded-by.md",
       "title": "Wallet - Funded by",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-funded-by",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-funded-by",
       "sha256": "43414d151956b1572d1f7f9b90db7b43a495c94c1948ba35da0b7523fd8b315a",
       "sourceSha256": "63d5c8275b92160891453708a1267c39efb6c2f3d05c7542f447ba61d7797847"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-leaderboard.md",
       "title": "Wallet - Leaderboard",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-leaderboard",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-leaderboard",
       "sha256": "0630836d6f5f0559adc92f920d778cdfc795e0f1de8d48c6e0c3cee2d6073f93",
       "sourceSha256": "c35dbccb30914e092709dade7a74a603cf5d0477226250d95e26ba066f53edad"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth-details.md",
       "title": "Wallet - Net Worth Details",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-net-worth-details",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth-details",
       "sha256": "4e24327a5e65716509c19f1a60b08756d7b257216602a1d0becb94d2ca74803b",
       "sourceSha256": "0a2673ecf1d0b1ee82b5f8bd88b4384c170ccbebdde7c3ef4122c47df66ec17e"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth.md",
       "title": "Wallet - Net Worth Chart",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-net-worth",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-net-worth",
       "sha256": "8e3fdd938c7ed87a5d38b67134a7156d1b1591d968fbbe7515b194ad37e22b8e",
       "sourceSha256": "5cb56516e26e5c67d27f4483eacc77b7a4bb69a905b2876dcbb2315257b0d4de"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-chart.md",
       "title": "Wallet - PnL Chart",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-pnl-chart",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-chart",
       "sha256": "207d5088a1d87e59047dea5d5a1c4fd9792fff9b743a3c4c12e730a62d1967c8",
       "sourceSha256": "b2d71b747503612b36c36cafe406a645b77c142d48a166ae76346f0ff33742a3"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple.md",
       "title": "Wallet - PnL (Per Wallet)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-multiple",
       "sha256": "84c801a8d01f510a728bb9a67a6659d4a79d91672161664c395c58fdfd16d7b1",
       "sourceSha256": "7bbb4022a7dd85286bcb8ba7438229ff9c15a10593511f3205fe2b84b40ce619"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary.md",
       "title": "Wallet - PnL",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl-summary",
       "sha256": "fe98ae74f8c46b0b4a831a1e7c743c630359032d06eefc3f69a20d65fd0a16d0",
       "sourceSha256": "94b897a9b6b5603b1a28934ffe834f60edf456c9980651d125c0603275216f50"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl.md",
       "title": "Wallet - PnL (Per Token)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/get-wallet-v2-pnl",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-pnl",
       "sha256": "298d80c0223578cc25cc54969a5b34f3e5ad00512a01a9087f73ee3dad316789",
       "sourceSha256": "32fd03b9e205896847eb3e7a677c56da01fb2aef7996010aa683cfd5a17c1624"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple.md",
       "title": "Wallet - Current Net Worth Summary (Multiple)",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-net-worth-summary-multiple",
       "sha256": "312976cea8fb946bd7f2b856dfb6ab0fa02d3dc892d9121839e51ceb444f7c6b",
       "sourceSha256": "cdb177600ffa216fe3dafc8bb23abf7bce87a07da67d72187dcc04e36e0973e1"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/post-wallet-v2-pnl-details.md",
       "title": "Wallet - PnL Details",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/post-wallet-v2-pnl-details",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-pnl-details",
       "sha256": "2c3935e649e93352603f6bd4b09f1075013cc41f1e9f52d0f54ab593f452acf7",
       "sourceSha256": "91e5e08dba6a55b8e59825620244081f347a75c15669b7a6eef2740168f5c588"
     },
     {
       "id": "docs/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded.md",
       "title": "Wallet - First Tx Funded",
-      "source": "https://docs.birdeye.so/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded",
+      "source": "https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-tx-first-funded",
       "sha256": "91ae0989b35246a27a0b28925f701004bde0742722d4c210f88b5fcd10125635",
       "sourceSha256": "f9d2e4a7820e7bf52d56dfba2c048f887a6701347f7574d9bb70946911d2c516"
     },
     {
       "id": "docs/enterprise-contact.md",
       "title": "Contact",
-      "source": "https://docs.birdeye.so/enterprise-contact",
+      "source": "https://data.birdeye.so/docs/enterprise-contact",
       "sha256": "b2e771c2f75c16ed0f25b11cf4cf216953a702c698c06fddbfa9f0cd178c70ba",
       "sourceSha256": "b2e771c2f75c16ed0f25b11cf4cf216953a702c698c06fddbfa9f0cd178c70ba"
     },
     {
       "id": "docs/getting-started.md",
       "title": "Overview",
-      "source": "https://docs.birdeye.so/getting-started",
+      "source": "https://data.birdeye.so/docs/getting-started",
       "sha256": "d2142754f1463b365aa9d5f555f3a4a091090003cf29730811abee6265e147f9",
       "sourceSha256": "d2142754f1463b365aa9d5f555f3a4a091090003cf29730811abee6265e147f9"
     },
     {
       "id": "docs/guides/api-access/rate-limiting/index.md",
       "title": "Rate Limiting",
-      "source": "https://docs.birdeye.so/guides/api-access/rate-limiting/index",
+      "source": "https://data.birdeye.so/docs/guides/api-access/rate-limiting/index",
       "sha256": "14305b18c8900133d20e98e1e2f891fa82e15368e77fbd62b92cd39e0e19eb26",
       "sourceSha256": "14305b18c8900133d20e98e1e2f891fa82e15368e77fbd62b92cd39e0e19eb26"
     },
     {
       "id": "docs/guides/api-performance.md",
       "title": "API Performance",
-      "source": "https://docs.birdeye.so/guides/api-performance",
+      "source": "https://data.birdeye.so/docs/guides/api-performance",
       "sha256": "d96c2ac8269aa77522dac7d0f77b2516d376e037100fa8997dc41ffcc6963289",
       "sourceSha256": "d96c2ac8269aa77522dac7d0f77b2516d376e037100fa8997dc41ffcc6963289"
     },
     {
       "id": "docs/guides/compute-unit-cost/batch-token-cu-cost.md",
       "title": "Batch Token Compute Unit Cost",
-      "source": "https://docs.birdeye.so/guides/compute-unit-cost/batch-token-cu-cost",
+      "source": "https://data.birdeye.so/docs/guides/compute-unit-cost/batch-token-cu-cost",
       "sha256": "b04d3bca7da8c6375ab77e15797d5380217a8f3ada4197e153c813d24a32bf6b",
       "sourceSha256": "b04d3bca7da8c6375ab77e15797d5380217a8f3ada4197e153c813d24a32bf6b"
     },
     {
       "id": "docs/guides/compute-unit-cost/dynamic-compute-unit-cost.md",
       "title": "Dynamic Compute Unit Cost",
-      "source": "https://docs.birdeye.so/guides/compute-unit-cost/dynamic-compute-unit-cost",
+      "source": "https://data.birdeye.so/docs/guides/compute-unit-cost/dynamic-compute-unit-cost",
       "sha256": "48be619693489ad628f69445ad2403b5942749028068b80f64be154343eecdda",
       "sourceSha256": "48be619693489ad628f69445ad2403b5942749028068b80f64be154343eecdda"
     },
     {
       "id": "docs/guides/compute-unit-cost/multi-factor-cu-cost-2.md",
       "title": "Multi Factor Compute Unit Cost",
-      "source": "https://docs.birdeye.so/guides/compute-unit-cost/multi-factor-cu-cost-2",
+      "source": "https://data.birdeye.so/docs/guides/compute-unit-cost/multi-factor-cu-cost-2",
       "sha256": "ec0f579d41fffb4e5d45758f3f4f900deb4015a23d6c8feea3e40244abf30fb8",
       "sourceSha256": "ec0f579d41fffb4e5d45758f3f4f900deb4015a23d6c8feea3e40244abf30fb8"
     },
     {
       "id": "docs/guides/data-accessibility-by-packages.md",
       "title": "Data Accessibility by Packages",
-      "source": "https://docs.birdeye.so/guides/data-accessibility-by-packages",
+      "source": "https://data.birdeye.so/docs/guides/data-accessibility-by-packages",
       "sha256": "51f5c32d1d5003296f5862dded04e8d4bc3d86e92d04a4b46f7555eaa20a6dbd",
       "sourceSha256": "51f5c32d1d5003296f5862dded04e8d4bc3d86e92d04a4b46f7555eaa20a6dbd"
     },
     {
       "id": "docs/guides/error-handling.md",
       "title": "API Error Codes and Troubleshooting",
-      "source": "https://docs.birdeye.so/guides/error-handling",
+      "source": "https://data.birdeye.so/docs/guides/error-handling",
       "sha256": "4ebbbbdd35dea4791e635e7c239d395d61c333d144b9b82ca2ed4d440a1d750e",
       "sourceSha256": "4ebbbbdd35dea4791e635e7c239d395d61c333d144b9b82ca2ed4d440a1d750e"
     },
     {
       "id": "docs/guides/payment/check-out-policy.md",
       "title": "Check-Out Policy",
-      "source": "https://docs.birdeye.so/guides/payment/check-out-policy",
+      "source": "https://data.birdeye.so/docs/guides/payment/check-out-policy",
       "sha256": "e60af08e081a538251fb009bc87824b0f00235d923ea5f71e71f2a4fe99ce0e9",
       "sourceSha256": "e60af08e081a538251fb009bc87824b0f00235d923ea5f71e71f2a4fe99ce0e9"
     },
     {
       "id": "docs/guides/payment/cu-carry-over-policy.md",
       "title": "Compute Unit Carry-Over Policy",
-      "source": "https://docs.birdeye.so/guides/payment/cu-carry-over-policy",
+      "source": "https://data.birdeye.so/docs/guides/payment/cu-carry-over-policy",
       "sha256": "88678167d53b5269d7a375511ce97e2e7dbc73d2acef91a3817f7d6ef6896492",
       "sourceSha256": "88678167d53b5269d7a375511ce97e2e7dbc73d2acef91a3817f7d6ef6896492"
     },
     {
       "id": "docs/guides/payment/index.md",
       "title": "Payment and Billing Policies",
-      "source": "https://docs.birdeye.so/guides/payment/index",
+      "source": "https://data.birdeye.so/docs/guides/payment/index",
       "sha256": "1a0f3a6b654cd5ad771b3772d0148dae48b39f8089e895acfea62c131f1a8474",
       "sourceSha256": "1a0f3a6b654cd5ad771b3772d0148dae48b39f8089e895acfea62c131f1a8474"
     },
     {
       "id": "docs/guides/payment/overage-charge-rule.md",
       "title": "Overage Charge rule",
-      "source": "https://docs.birdeye.so/guides/payment/overage-charge-rule",
+      "source": "https://data.birdeye.so/docs/guides/payment/overage-charge-rule",
       "sha256": "f0650c447805566bfbc8a8de66405fba37ebdac5284143ee5f4bfdeb3c5875e4",
       "sourceSha256": "f0650c447805566bfbc8a8de66405fba37ebdac5284143ee5f4bfdeb3c5875e4"
     },
     {
       "id": "docs/guides/payment/pricing.md",
       "title": "Pricing",
-      "source": "https://docs.birdeye.so/guides/payment/pricing",
+      "source": "https://data.birdeye.so/docs/guides/payment/pricing",
       "sha256": "a6aa020e45cdd75417d947fdf995ce6513aacdc151022ecd6acb36a9acdfb879",
       "sourceSha256": "a6aa020e45cdd75417d947fdf995ce6513aacdc151022ecd6acb36a9acdfb879"
     },
     {
       "id": "docs/guides/payment/service-cancellation-rules.md",
       "title": "Service Cancellation Rules",
-      "source": "https://docs.birdeye.so/guides/payment/service-cancellation-rules",
+      "source": "https://data.birdeye.so/docs/guides/payment/service-cancellation-rules",
       "sha256": "6c858181ae1ce2222c95b54afd17315e913324802a28131d2805b23724e9c912",
       "sourceSha256": "6c858181ae1ce2222c95b54afd17315e913324802a28131d2805b23724e9c912"
     },
     {
       "id": "docs/guides/payment/subscription-changes.md",
       "title": "Upgrade or Downgrade Your Subscription",
-      "source": "https://docs.birdeye.so/guides/payment/subscription-changes",
+      "source": "https://data.birdeye.so/docs/guides/payment/subscription-changes",
       "sha256": "34707a1f7817764038b9f097727e860661ac2800e8b44bee48eee52ed80baef8",
       "sourceSha256": "34707a1f7817764038b9f097727e860661ac2800e8b44bee48eee52ed80baef8"
     },
     {
       "id": "docs/guides/what-is-compute-unit-cost.md",
       "title": "What is Compute Unit Cost?",
-      "source": "https://docs.birdeye.so/guides/what-is-compute-unit-cost",
+      "source": "https://data.birdeye.so/docs/guides/what-is-compute-unit-cost",
       "sha256": "ab9558eecd59eccef3bcd6b4b7a867292563027ce590b75fd2f00461421ea650",
       "sourceSha256": "ab9558eecd59eccef3bcd6b4b7a867292563027ce590b75fd2f00461421ea650"
     },
     {
       "id": "docs/perps-api/perps-token/get-perps-v1-token-liquidation-map.md",
       "title": "Perps Token Liquidation Map",
-      "source": "https://docs.birdeye.so/perps-api/perps-token/get-perps-v1-token-liquidation-map",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-token/get-perps-v1-token-liquidation-map",
       "sha256": "18ca8f9beb55ae00360b68203495db6517dcea863815f27536cf801c1ccfa68b",
       "sourceSha256": "7e36a36e7b1876a0faacebb5dcc809ec5ad908772e9cffe4a2045d30b1ae11c3"
     },
     {
       "id": "docs/perps-api/perps-token/get-perps-v1-token-list.md",
       "title": "Perps Token List",
-      "source": "https://docs.birdeye.so/perps-api/perps-token/get-perps-v1-token-list",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-token/get-perps-v1-token-list",
       "sha256": "ba54e3504fbd565670220486f697c013b71d861276f6b22fb04ed226c83bf486",
       "sourceSha256": "9ef14e777aa75a0905616f44e1471371b5c297ed4ecea5bbc003148a427f418d"
     },
     {
       "id": "docs/perps-api/perps-token/get-perps-v1-token-open-positions.md",
       "title": "Perps Token Open Positions",
-      "source": "https://docs.birdeye.so/perps-api/perps-token/get-perps-v1-token-open-positions",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-token/get-perps-v1-token-open-positions",
       "sha256": "e16664a3e6cf09e8b0e835c474f68f49ff2f53f6006190b1e1eb66008c1c91d8",
       "sourceSha256": "127eaf6c310097c07e6b1cbce3543113b011acd1c40fc9f018d49209b3592ca1"
     },
     {
       "id": "docs/perps-api/perps-token/get-perps-v1-token-overview.md",
       "title": "Perps Token Overview",
-      "source": "https://docs.birdeye.so/perps-api/perps-token/get-perps-v1-token-overview",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-token/get-perps-v1-token-overview",
       "sha256": "82b457f028884912909659ddbe93f5389a65906e514b09955f430bf91f8e1c6b",
       "sourceSha256": "4ac5207945b00158247043b60cd53477f6bac197b4cb84c2440c3cc48adc1034"
     },
     {
       "id": "docs/perps-api/perps-wallet/get-perps-v1-wallet-list.md",
       "title": "Perps Wallet List",
-      "source": "https://docs.birdeye.so/perps-api/perps-wallet/get-perps-v1-wallet-list",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-wallet/get-perps-v1-wallet-list",
       "sha256": "958527640b2497d9100157108d3312a70b4f92fd36cd0cf073d5686d60f41ae3",
       "sourceSha256": "9f2eabadc0087352780cd51772bd2bd01533d6afc93150aec3cff4cad1fd5a54"
     },
     {
       "id": "docs/perps-api/perps-wallet/get-perps-v1-wallet-open-positions.md",
       "title": "Perps Wallet Open Positions",
-      "source": "https://docs.birdeye.so/perps-api/perps-wallet/get-perps-v1-wallet-open-positions",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-wallet/get-perps-v1-wallet-open-positions",
       "sha256": "8026fbfe47ce236f3f451f1438729c07fefc305b05e8246599fc19342edca152",
       "sourceSha256": "90788cd39533c940a498e546f1cf7e431625d7522c66b4d923dbbc238b7ba9f0"
     },
     {
       "id": "docs/perps-api/perps-wallet/get-perps-v1-wallet-overview.md",
       "title": "Perps Wallet Overview",
-      "source": "https://docs.birdeye.so/perps-api/perps-wallet/get-perps-v1-wallet-overview",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-wallet/get-perps-v1-wallet-overview",
       "sha256": "3e1569252c98e4a81a633421ab1d9c6281dcc1faa77f0ebf461cf74086e4e743",
       "sourceSha256": "1e2daebf4f9adc476bd16d08c793fe26a6d730db3ab28b77c1607b751299260c"
     },
     {
       "id": "docs/perps-api/perps-wallet/post-perps-v1-wallet-trade-fills.md",
       "title": "Perps Wallet Trade Fills",
-      "source": "https://docs.birdeye.so/perps-api/perps-wallet/post-perps-v1-wallet-trade-fills",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-wallet/post-perps-v1-wallet-trade-fills",
       "sha256": "f561e11ede4e2cb139b79977eaa07ff2fea51381762da951ee75d6f60e5a0497",
       "sourceSha256": "ee2ef08915247e5e6f3e6355f75e7a519f5b948ac8b16cedc193fc2f24c142da"
     },
     {
       "id": "docs/perps-api/perps-wallet/post-perps-v1-wallet-transfers.md",
       "title": "Perps Wallet Transfers",
-      "source": "https://docs.birdeye.so/perps-api/perps-wallet/post-perps-v1-wallet-transfers",
+      "source": "https://data.birdeye.so/docs/perps-api/perps-wallet/post-perps-v1-wallet-transfers",
       "sha256": "59d51e3ccf3185127fc199f8d2bcaad639be9e11dd63d4ae678e12a0c83f1d5e",
       "sourceSha256": "32845cb0a09d7938cca97e5ea54666b9fdae14e3f5fa15dcb2f451b79cb79a9f"
     },
     {
       "id": "docs/quickstart.md",
       "title": "Quickstart",
-      "source": "https://docs.birdeye.so/quickstart",
+      "source": "https://data.birdeye.so/docs/quickstart",
       "sha256": "fd9dd3d3bae2a938bc2f1a5adc4399535552853b1f99dffd9e0b8edff62feeb6",
       "sourceSha256": "fd9dd3d3bae2a938bc2f1a5adc4399535552853b1f99dffd9e0b8edff62feeb6"
     },
     {
       "id": "docs/resources/brand-assets.md",
       "title": "Brand Assets",
-      "source": "https://docs.birdeye.so/resources/brand-assets",
+      "source": "https://data.birdeye.so/docs/resources/brand-assets",
       "sha256": "a3164eeb3280054a20d5b0efc227a91ed5b53c2df376240b34b2a5c32cdec687",
       "sourceSha256": "a3164eeb3280054a20d5b0efc227a91ed5b53c2df376240b34b2a5c32cdec687"
     },
     {
       "id": "docs/resources/bug-bounty-program.md",
       "title": "Bug Bounty Program",
-      "source": "https://docs.birdeye.so/resources/bug-bounty-program",
+      "source": "https://data.birdeye.so/docs/resources/bug-bounty-program",
       "sha256": "5a303e8fa8c4e47ceb46fe59f158c9b4a3c8eb0b752e33452ae8911f0c98c6a0",
       "sourceSha256": "5a303e8fa8c4e47ceb46fe59f158c9b4a3c8eb0b752e33452ae8911f0c98c6a0"
     },
     {
       "id": "docs/resources/data-coverage/dex-coverage.md",
       "title": "DEX & AMM Coverage",
-      "source": "https://docs.birdeye.so/resources/data-coverage/dex-coverage",
+      "source": "https://data.birdeye.so/docs/resources/data-coverage/dex-coverage",
       "sha256": "b93e5b185453e91860f90522b3376dd2b9a127ac33193421bbc00470c2bc1c5e",
       "sourceSha256": "b93e5b185453e91860f90522b3376dd2b9a127ac33193421bbc00470c2bc1c5e"
     },
     {
       "id": "docs/resources/data-coverage/overview.md",
       "title": "Data Coverage Overview",
-      "source": "https://docs.birdeye.so/resources/data-coverage/overview",
+      "source": "https://data.birdeye.so/docs/resources/data-coverage/overview",
       "sha256": "7af226d6c06fed81117ac5bf6633f68df634742925b2ef04bea107e9200050ac",
       "sourceSha256": "7af226d6c06fed81117ac5bf6633f68df634742925b2ef04bea107e9200050ac"
     },
     {
       "id": "docs/resources/data-coverage/supported-networks.md",
       "title": "Supported Networks and Chain Parameters",
-      "source": "https://docs.birdeye.so/resources/data-coverage/supported-networks",
+      "source": "https://data.birdeye.so/docs/resources/data-coverage/supported-networks",
       "sha256": "efbf7ad68a23ab81c68b3d113ebb5c17ea27bee9262eb7895efa72b9925e3923",
       "sourceSha256": "efbf7ad68a23ab81c68b3d113ebb5c17ea27bee9262eb7895efa72b9925e3923"
     },
     {
       "id": "docs/resources/data-coverage1.md",
       "title": "Data & AMM Coverage",
-      "source": "https://docs.birdeye.so/resources/data-coverage1",
+      "source": "https://data.birdeye.so/docs/resources/data-coverage1",
       "sha256": "abbc73dc5a93a49eae43b68ec992f76b0b4641a70b2993a32619fcd96427a1aa",
       "sourceSha256": "abbc73dc5a93a49eae43b68ec992f76b0b4641a70b2993a32619fcd96427a1aa"
     },
     {
       "id": "docs/resources/faqs.md",
       "title": "FAQs: Plans, Billing, and API Usage",
-      "source": "https://docs.birdeye.so/resources/faqs",
+      "source": "https://data.birdeye.so/docs/resources/faqs",
       "sha256": "53cb78d4bd255d1ce4da89dea8b7b70f86fd1151d31189fab01dd287b2caef89",
       "sourceSha256": "53cb78d4bd255d1ce4da89dea8b7b70f86fd1151d31189fab01dd287b2caef89"
     },
     {
       "id": "docs/resources/referral/getting-started.md",
       "title": "Get Started with the Referral Program",
-      "source": "https://docs.birdeye.so/resources/referral/getting-started",
+      "source": "https://data.birdeye.so/docs/resources/referral/getting-started",
       "sha256": "88967358413b41341cd74b27445b383a3ffeb8e104c75b7a3e1f42391c370c0a",
       "sourceSha256": "88967358413b41341cd74b27445b383a3ffeb8e104c75b7a3e1f42391c370c0a"
     },
     {
       "id": "docs/resources/referral/how-you-earn.md",
       "title": "How You Earn Referral Rewards",
-      "source": "https://docs.birdeye.so/resources/referral/how-you-earn",
+      "source": "https://data.birdeye.so/docs/resources/referral/how-you-earn",
       "sha256": "3e3ee446da59c79e66ed53e2b1de54f26f2cae4a70ad8089d509fa264d763b23",
       "sourceSha256": "3e3ee446da59c79e66ed53e2b1de54f26f2cae4a70ad8089d509fa264d763b23"
     },
     {
       "id": "docs/resources/referral/introduction.md",
       "title": "Referral Program Introduction",
-      "source": "https://docs.birdeye.so/resources/referral/introduction",
+      "source": "https://data.birdeye.so/docs/resources/referral/introduction",
       "sha256": "817de53e5523a46fe36b21e711b173073aeed360aa1bc13e5b92725ec7bed0c2",
       "sourceSha256": "817de53e5523a46fe36b21e711b173073aeed360aa1bc13e5b92725ec7bed0c2"
     },
     {
       "id": "docs/resources/referral/referral-tc.md",
       "title": "Referral Program Terms and Conditions",
-      "source": "https://docs.birdeye.so/resources/referral/referral-tc",
+      "source": "https://data.birdeye.so/docs/resources/referral/referral-tc",
       "sha256": "fe62ce899d07e94ac9ba64c7308ab3336f15df56a5eada29130026522557fa59",
       "sourceSha256": "fe62ce899d07e94ac9ba64c7308ab3336f15df56a5eada29130026522557fa59"
     },
     {
       "id": "docs/resources/terms.md",
       "title": "Terms Of Services",
-      "source": "https://docs.birdeye.so/resources/terms",
+      "source": "https://data.birdeye.so/docs/resources/terms",
       "sha256": "7fe02ed1fe9e76f7a02c227e30fad98f54cc05e10453970c7f7e5d5e85960cbd",
       "sourceSha256": "7fe02ed1fe9e76f7a02c227e30fad98f54cc05e10453970c7f7e5d5e85960cbd"
     },
     {
       "id": "docs/use-cases/complete-build/solana-trading-bot-api.md",
       "title": "Build the Data Layer for a Solana Trading Bot",
-      "source": "https://docs.birdeye.so/use-cases/complete-build/solana-trading-bot-api",
+      "source": "https://data.birdeye.so/docs/use-cases/complete-build/solana-trading-bot-api",
       "sha256": "c75f50300d4cd56c1e52583b0a5af2e3dee21421cd5874911007cdaf2d368f95",
       "sourceSha256": "c75f50300d4cd56c1e52583b0a5af2e3dee21421cd5874911007cdaf2d368f95"
     },
     {
       "id": "docs/use-cases/discovery-and-screening/new-token-sniper.md",
       "title": "Solana New Token Sniper",
-      "source": "https://docs.birdeye.so/use-cases/discovery-and-screening/new-token-sniper",
+      "source": "https://data.birdeye.so/docs/use-cases/discovery-and-screening/new-token-sniper",
       "sha256": "de64387baf4bbb72f572b53cf2883bb110a9dcecb25b9d172f4762a5f83df1f0",
       "sourceSha256": "de64387baf4bbb72f572b53cf2883bb110a9dcecb25b9d172f4762a5f83df1f0"
     },
     {
       "id": "docs/use-cases/discovery-and-screening/token-screener.md",
       "title": "Token Screener",
-      "source": "https://docs.birdeye.so/use-cases/discovery-and-screening/token-screener",
+      "source": "https://data.birdeye.so/docs/use-cases/discovery-and-screening/token-screener",
       "sha256": "ea8b30a10d662825ade84483aaaccc7d7557f868ccb0901abcc0f69d62df0e88",
       "sourceSha256": "ea8b30a10d662825ade84483aaaccc7d7557f868ccb0901abcc0f69d62df0e88"
     },
     {
       "id": "docs/use-cases/market-and-pricing/cross-dex-price-scanner.md",
       "title": "Cross-DEX Price Scanner",
-      "source": "https://docs.birdeye.so/use-cases/market-and-pricing/cross-dex-price-scanner",
+      "source": "https://data.birdeye.so/docs/use-cases/market-and-pricing/cross-dex-price-scanner",
       "sha256": "08046c6da7ebdbbd451b5884b3b355155f210e9f9f2f56571572e27edf8d12df",
       "sourceSha256": "08046c6da7ebdbbd451b5884b3b355155f210e9f9f2f56571572e27edf8d12df"
     },
     {
       "id": "docs/use-cases/market-and-pricing/liquidity-monitoring.md",
       "title": "Solana Liquidity Monitoring",
-      "source": "https://docs.birdeye.so/use-cases/market-and-pricing/liquidity-monitoring",
+      "source": "https://data.birdeye.so/docs/use-cases/market-and-pricing/liquidity-monitoring",
       "sha256": "114ce030bf470da496e8d083735ee1c13b42bc970f3de4f973bba6cde2a37b7e",
       "sourceSha256": "114ce030bf470da496e8d083735ee1c13b42bc970f3de4f973bba6cde2a37b7e"
     },
     {
       "id": "docs/use-cases/market-and-pricing/tradingview-chart.md",
       "title": "Solana TradingView Chart",
-      "source": "https://docs.birdeye.so/use-cases/market-and-pricing/tradingview-chart",
+      "source": "https://data.birdeye.so/docs/use-cases/market-and-pricing/tradingview-chart",
       "sha256": "256c0f19ec39da846a36741db6dfdd97583b6649145ae29f5ecb283d156e47e8",
       "sourceSha256": "256c0f19ec39da846a36741db6dfdd97583b6649145ae29f5ecb283d156e47e8"
     },
     {
       "id": "docs/use-cases/overview.md",
       "title": "Explore Use Cases",
-      "source": "https://docs.birdeye.so/use-cases/overview",
+      "source": "https://data.birdeye.so/docs/use-cases/overview",
       "sha256": "2a5591b49cd85121eba9946d98080b9cafe7d17a81e3ebc803ff3034e2153d8b",
       "sourceSha256": "2a5591b49cd85121eba9946d98080b9cafe7d17a81e3ebc803ff3034e2153d8b"
     },
     {
       "id": "docs/use-cases/portfolio-and-wallets/solana-portfolio-tracker.md",
       "title": "Solana Portfolio Tracker",
-      "source": "https://docs.birdeye.so/use-cases/portfolio-and-wallets/solana-portfolio-tracker",
+      "source": "https://data.birdeye.so/docs/use-cases/portfolio-and-wallets/solana-portfolio-tracker",
       "sha256": "c3c448169d1022d5e0b221738611586a161fe5e6dc85cd14a219a611980a47af",
       "sourceSha256": "c3c448169d1022d5e0b221738611586a161fe5e6dc85cd14a219a611980a47af"
     },
     {
       "id": "docs/use-cases/portfolio-and-wallets/wallet-pnl-tracker.md",
       "title": "Wallet PnL Tracker",
-      "source": "https://docs.birdeye.so/use-cases/portfolio-and-wallets/wallet-pnl-tracker",
+      "source": "https://data.birdeye.so/docs/use-cases/portfolio-and-wallets/wallet-pnl-tracker",
       "sha256": "d76c1e4ddde7606f95fecab0ed5fd876e1212260e3220c770284757287797424",
       "sourceSha256": "d76c1e4ddde7606f95fecab0ed5fd876e1212260e3220c770284757287797424"
     },
     {
       "id": "docs/use-cases/risk-and-integrity/rug-checker.md",
       "title": "Rug Checker",
-      "source": "https://docs.birdeye.so/use-cases/risk-and-integrity/rug-checker",
+      "source": "https://data.birdeye.so/docs/use-cases/risk-and-integrity/rug-checker",
       "sha256": "f8a29301e7b88d88b03fd0de7676cd3b95746cae3a36f608ac42f8231b9ca895",
       "sourceSha256": "f8a29301e7b88d88b03fd0de7676cd3b95746cae3a36f608ac42f8231b9ca895"
     },
     {
       "id": "docs/use-cases/risk-and-integrity/token-investigation-dashboard.md",
       "title": "Token Investigation Dashboard",
-      "source": "https://docs.birdeye.so/use-cases/risk-and-integrity/token-investigation-dashboard",
+      "source": "https://data.birdeye.so/docs/use-cases/risk-and-integrity/token-investigation-dashboard",
       "sha256": "75282ccb67c94d50aa16991c0f9412c5e45aa2687119b5d0bfd924da6638bd1e",
       "sourceSha256": "75282ccb67c94d50aa16991c0f9412c5e45aa2687119b5d0bfd924da6638bd1e"
     },
     {
       "id": "docs/use-cases/risk-and-integrity/wash-trading-detector.md",
       "title": "Wash Trading Detector",
-      "source": "https://docs.birdeye.so/use-cases/risk-and-integrity/wash-trading-detector",
+      "source": "https://data.birdeye.so/docs/use-cases/risk-and-integrity/wash-trading-detector",
       "sha256": "40be5ed255f8047d2a92920377359f48091dc74026c1859b8d29757278d0b86a",
       "sourceSha256": "40be5ed255f8047d2a92920377359f48091dc74026c1859b8d29757278d0b86a"
     },
     {
       "id": "docs/use-cases/trading-signals-and-alerts/smart-money-copy-trading.md",
       "title": "Smart Money Copy Trading",
-      "source": "https://docs.birdeye.so/use-cases/trading-signals-and-alerts/smart-money-copy-trading",
+      "source": "https://data.birdeye.so/docs/use-cases/trading-signals-and-alerts/smart-money-copy-trading",
       "sha256": "335a123380f20fc80a60a8c4d4130ad417175dca8b99d581b4861aff240a143c",
       "sourceSha256": "335a123380f20fc80a60a8c4d4130ad417175dca8b99d581b4861aff240a143c"
     },
     {
       "id": "docs/use-cases/trading-signals-and-alerts/token-price-alert-monitor.md",
       "title": "Token Price Alert Monitor",
-      "source": "https://docs.birdeye.so/use-cases/trading-signals-and-alerts/token-price-alert-monitor",
+      "source": "https://data.birdeye.so/docs/use-cases/trading-signals-and-alerts/token-price-alert-monitor",
       "sha256": "a9e5ae1451b8fca64018c57ee270febc85690f872c5c522b73248eed135ef009",
       "sourceSha256": "a9e5ae1451b8fca64018c57ee270febc85690f872c5c522b73248eed135ef009"
     },
     {
       "id": "docs/use-cases/trading-signals-and-alerts/whale-tracker.md",
       "title": "Whale Transaction Tracker",
-      "source": "https://docs.birdeye.so/use-cases/trading-signals-and-alerts/whale-tracker",
+      "source": "https://data.birdeye.so/docs/use-cases/trading-signals-and-alerts/whale-tracker",
       "sha256": "43ebc2b7710ddcc6810583214bf77a02004154330ae9e618869c08c21eb7dbd4",
       "sourceSha256": "43ebc2b7710ddcc6810583214bf77a02004154330ae9e618869c08c21eb7dbd4"
     },
     {
       "id": "docs/websockets/base-quote-ohlcv.md",
       "title": "Base-Quote OHLCV",
-      "source": "https://docs.birdeye.so/websockets/base-quote-ohlcv",
+      "source": "https://data.birdeye.so/docs/websockets/base-quote-ohlcv",
       "sha256": "6bf301bcc5db986141c7aeb4ebdb3dcc5f2636ee5b5ea6d037ecdcfd214bf48f",
       "sourceSha256": "6bf301bcc5db986141c7aeb4ebdb3dcc5f2636ee5b5ea6d037ecdcfd214bf48f"
     },
     {
       "id": "docs/websockets/meme-stats.md",
       "title": "Meme Stats",
-      "source": "https://docs.birdeye.so/websockets/meme-stats",
+      "source": "https://data.birdeye.so/docs/websockets/meme-stats",
       "sha256": "8dbbdcff6d464d384ca46f4b025ec67a89de3c9ac72023ec439370768b76ed72",
       "sourceSha256": "8dbbdcff6d464d384ca46f4b025ec67a89de3c9ac72023ec439370768b76ed72"
     },
     {
       "id": "docs/websockets/money-flow.md",
       "title": "Money Flow",
-      "source": "https://docs.birdeye.so/websockets/money-flow",
+      "source": "https://data.birdeye.so/docs/websockets/money-flow",
       "sha256": "5f9dca56fe939fd88d5c611736f96f660c4fc33b238467c8c2f13c638bf049de",
       "sourceSha256": "5f9dca56fe939fd88d5c611736f96f660c4fc33b238467c8c2f13c638bf049de"
     },
     {
       "id": "docs/websockets/new-pair.md",
       "title": "New Pair",
-      "source": "https://docs.birdeye.so/websockets/new-pair",
+      "source": "https://data.birdeye.so/docs/websockets/new-pair",
       "sha256": "ef850b6fd30d60d115f4fd6027b193fc743d3e30ee5b85c7cbc39bb77a5c5fe0",
       "sourceSha256": "ef850b6fd30d60d115f4fd6027b193fc743d3e30ee5b85c7cbc39bb77a5c5fe0"
     },
     {
       "id": "docs/websockets/new-token-listing.md",
       "title": "New Token Listing",
-      "source": "https://docs.birdeye.so/websockets/new-token-listing",
+      "source": "https://data.birdeye.so/docs/websockets/new-token-listing",
       "sha256": "d274ae40a7802ec76ef64b05af4458c5bb17d49a30828022ef503d8b33edc6ca",
       "sourceSha256": "d274ae40a7802ec76ef64b05af4458c5bb17d49a30828022ef503d8b33edc6ca"
     },
     {
       "id": "docs/websockets/subscribe-price-ohlcv.md",
       "title": "Token/Pair OHLCV",
-      "source": "https://docs.birdeye.so/websockets/subscribe-price-ohlcv",
+      "source": "https://data.birdeye.so/docs/websockets/subscribe-price-ohlcv",
       "sha256": "a11c46d93e8bb3db42a0d180b64604cd0e864bfa010bdb1f2e787eed63984e8f",
       "sourceSha256": "a11c46d93e8bb3db42a0d180b64604cd0e864bfa010bdb1f2e787eed63984e8f"
     },
     {
       "id": "docs/websockets/token-stats.md",
       "title": "Token Stats",
-      "source": "https://docs.birdeye.so/websockets/token-stats",
+      "source": "https://data.birdeye.so/docs/websockets/token-stats",
       "sha256": "168749ceb3b16bf37538104faa17fb31cbc31d47d26a42dc79823279051a2a71",
       "sourceSha256": "168749ceb3b16bf37538104faa17fb31cbc31d47d26a42dc79823279051a2a71"
     },
     {
       "id": "docs/websockets/tokenpair-transactions.md",
       "title": "Token/Pair Transactions",
-      "source": "https://docs.birdeye.so/websockets/tokenpair-transactions",
+      "source": "https://data.birdeye.so/docs/websockets/tokenpair-transactions",
       "sha256": "ca093232cf7fd470c0b270eb31528ddf188c24f2228da4ba7a06c98d14dd0927",
       "sourceSha256": "ca093232cf7fd470c0b270eb31528ddf188c24f2228da4ba7a06c98d14dd0927"
     },
     {
       "id": "docs/websockets/track-large-transactions.md",
       "title": "Track Large Transactions",
-      "source": "https://docs.birdeye.so/websockets/track-large-transactions",
+      "source": "https://data.birdeye.so/docs/websockets/track-large-transactions",
       "sha256": "8284e2a35f536a8ed3f41ad0e868d9e911caa87a6e4b49feb74b3a89ebe53b72",
       "sourceSha256": "8284e2a35f536a8ed3f41ad0e868d9e911caa87a6e4b49feb74b3a89ebe53b72"
     },
     {
       "id": "docs/websockets/transfer.md",
       "title": "Transfer",
-      "source": "https://docs.birdeye.so/websockets/transfer",
+      "source": "https://data.birdeye.so/docs/websockets/transfer",
       "sha256": "b0099f5111d1d22baa70345f2b3f558805eb1989aca55862679f6b7e1725114d",
       "sourceSha256": "b0099f5111d1d22baa70345f2b3f558805eb1989aca55862679f6b7e1725114d"
     },
     {
       "id": "docs/websockets/wallet-transactions.md",
       "title": "Wallet Transactions",
-      "source": "https://docs.birdeye.so/websockets/wallet-transactions",
+      "source": "https://data.birdeye.so/docs/websockets/wallet-transactions",
       "sha256": "a2b6c719e6776dd7f5e8b7d476f7b2d3a1d36d9af0ea75d449c77912000d53e3",
       "sourceSha256": "a2b6c719e6776dd7f5e8b7d476f7b2d3a1d36d9af0ea75d449c77912000d53e3"
     }

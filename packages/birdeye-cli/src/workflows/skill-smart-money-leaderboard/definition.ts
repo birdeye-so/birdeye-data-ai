@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Compare an explicit list of wallets using consistent PnL windows and accounting.",
   produces:
     "7d/30d performance and per-token evidence per wallet, ranked with higher PnL scoring higher. Missing metrics remain unranked.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-smart-money-leaderboard/references/details.md",
   limitations: [
     "Accepts 1–10 explicitly supplied Solana wallets, deduplicated before calls. This is a relative comparison of that list, not discovery of all top wallets.",
     "Ranking requires matching 7d/30d duration-only summaries and complete comparison metrics; missing inputs remain unranked. Per-token evidence is one page of up to 100 rows per wallet by default.",

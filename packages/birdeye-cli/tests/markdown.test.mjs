@@ -20,7 +20,7 @@ const address = "So11111111111111111111111111111111111111112";
 
 test("AI Markdown renders headings, nested lists, tables, code, quotes and references", () => {
   const html = render(
-    "# Findings\n\n**Strong** and *emphasis*, ~~old~~, `inline`.\nNext line.\n\n3. Third\n   - Nested\n4. Fourth\n\n> Provider evidence\n\n| Token | Price |\n| --- | ---: |\n| SOL | $42 |\n\n```js\na < b && c\n```\n\n[Source][docs]\n\n[docs]: https://docs.birdeye.so/agents/birdeye-mcp",
+    "# Findings\n\n**Strong** and *emphasis*, ~~old~~, `inline`.\nNext line.\n\n3. Third\n   - Nested\n4. Fourth\n\n> Provider evidence\n\n| Token | Price |\n| --- | ---: |\n| SOL | $42 |\n\n```js\na < b && c\n```\n\n[Source][docs]\n\n[docs]: https://data.birdeye.so/docs/agents/birdeye-mcp",
   );
   for (const snippet of [
     "<h3>Findings</h3>",
@@ -36,14 +36,14 @@ test("AI Markdown renders headings, nested lists, tables, code, quotes and refer
     'scope="col"',
     "text-align:right",
     "<code>a &lt; b &amp;&amp; c</code>",
-    'href="https://docs.birdeye.so/agents/birdeye-mcp"',
+    'href="https://data.birdeye.so/docs/agents/birdeye-mcp"',
   ])
     assert.ok(html.includes(snippet), snippet);
 });
 
 test("AI Markdown cannot inject HTML, scripts, unsafe URLs or automatic image requests", () => {
   const html = render(
-    "<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[bad](javascript:alert%281%29) [encoded](jav&#x61;script:alert%281%29) [data](data:text/html,evil) [file](file:///etc/passwd)\n\n![External image](https://example.com/tracker.png)\n\n[Good](https://docs.birdeye.so/)",
+    "<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[bad](javascript:alert%281%29) [encoded](jav&#x61;script:alert%281%29) [data](data:text/html,evil) [file](file:///etc/passwd)\n\n![External image](https://example.com/tracker.png)\n\n[Good](https://data.birdeye.so/docs/)",
   );
   assert.doesNotMatch(html, /<script|<img|href="(?:javascript|data|file):/i);
   assert.match(html, /&lt;script&gt;/);

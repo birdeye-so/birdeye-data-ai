@@ -24,7 +24,7 @@ node scripts/run.mjs
 > Illustrative example supplied for documentation; not a live API response or a verified market snapshot.
 
 ```text
-Smart-money tokens → top traders: 28 wallets seen, 3 shortlisted
+Smart-money tokens -> top traders: 28 wallets seen, 3 shortlisted
 A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk · top trader of DJT, MSFTx
 4aWgCnEDx7YnriGShBxSRRNjy6RN8wZrMQGHgzA8sH4M · top trader of DJT
 bpfe9tJukfJWf4M8SPVR1kzby6NCfH45zA87vbYgtG5 · top trader of DJT

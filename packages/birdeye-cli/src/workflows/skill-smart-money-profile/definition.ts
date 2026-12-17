@@ -17,7 +17,7 @@ export default defineWorkflow({
     "Combine short and monthly performance with position, trade and net-worth history for one wallet.",
   produces:
     "7d/30d PnL, position details, holdings, swaps and net-worth snapshots. Balance changes include cash flows and are not trading ROI.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-smart-money-profile/references/details.md",
   limitations: [
     "Profiles one supplied wallet using overlapping 7d/30d summaries. Position duration and the trade time cursor are separate inputs; do not merge incompatible scopes.",
     "Default positions, holdings and trades each cover at most 100 rows, and net-worth history requests 30 daily snapshots. Trades are swaps, not complete transfer history.",

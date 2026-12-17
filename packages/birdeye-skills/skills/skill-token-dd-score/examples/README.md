@@ -24,7 +24,7 @@ node scripts/run.mjs --address So11111111111111111111111111111111111111112
 > Illustrative example supplied for documentation; not a live API response or a verified market snapshot.
 
 ```text
-PUMP (pumpCm…Dfn) · Token Due-Diligence Score (advanced)
+PUMP (pumpCm...Dfn) · Token Due-Diligence Score (advanced)
 Score 79.0 / 100 · Rating B · FAIR
 security   holders   activity   liquidity   smart money
    100        86        60         87            40

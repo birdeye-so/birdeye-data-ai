@@ -1,12 +1,12 @@
-<!-- Generated from docs/workflows/internal-api.md; edit the source and run npm run skills:sync. -->
+<!-- Generated from docs/internal-api.md; edit the source and run npm run skills:sync. -->
 
 # Standalone research API
 
-`birdeye-api` serves `POST /price-surge` and `POST /token-dd` in a separate process from the `birdeye-cli` web interface. Each request uses the caller's Birdeye API key to collect data, apply the existing research logic, and return evidence, computed results, missing checks and CU accounting. An AI provider is not required.
+`birdeye-api` serves `POST /price-surge` and `POST /token-dd` in a separate process from the `birdeye-cli` web interface. Each request uses the caller's Birdeye API key to collect upstream data, run the deterministic research logic, and return raw evidence, computed metrics, missing checks, and CU accounting. An AI provider is not required.
 
 ## Install and run
 
-Requires Node.js >=22.16. From a source checkout:
+Requires Node.js >=22.16. From `packages/birdeye-cli/` in a source checkout:
 
 ```bash
 npm ci
@@ -14,11 +14,11 @@ npm run build
 npm run api:start -- --port 8788 --max-cu 320
 ```
 
-For live data, the **client sends its own Birdeye key in `X-API-KEY` on every request**. The wrapper forwards that key to all upstream calls and retries within that request. Birdeye validates the key and charges the caller's account. No server Birdeye key or separate internal API token is required. The wrapper never falls back to `BIRDEYE_API_KEY` in its environment or credentials saved in CLI config. Offline estimates work without a key.
+For live data, the client sends its own Birdeye key in `X-API-KEY` on every request. The service forwards that key to all upstream calls and retries within that request. Birdeye validates the key and charges the caller's account. No server Birdeye key or separate internal API token is required, and the service never falls back to `BIRDEYE_API_KEY` in its own environment or credentials saved in CLI configuration. Offline estimates work without a key.
 
-Keep the key in the client's local environment or secret configuration, outside agent conversations. Keys travel only in request headers, not JSON bodies or query parameters. Each live request creates a fresh runner for its key; the key is not printed or stored in run inputs, reports or configuration. CU accounting stores a credential fingerprint rather than the key.
+Keep the key in the client's local environment or secret store, outside agent conversations. Send keys only in request headers, never in JSON bodies or query parameters. Each live request creates a fresh runner for its key; the key is never printed or stored in run inputs, reports, or configuration. CU accounting records a credential fingerprint rather than the raw key.
 
-The built entrypoint is `node dist/internal-api/index.js`. For source development, `npm run api:dev -- --port 8788` builds then starts it. To install the binaries globally:
+The built entrypoint is `node dist/internal-api/index.js`. During development, `npm run api:dev -- --port 8788` builds and starts it. To install the binaries globally:
 
 ```bash
 npm pack
@@ -27,18 +27,18 @@ birdeye-api --help
 birdeye-api --port 8788 --max-cu 320
 ```
 
-Use the tarball filename printed by `npm pack`; registry distribution is not configured. The package installs `birdeye-cli`, `birdeye-api` and `token-dd-score`.
+Use the tarball filename printed by `npm pack`; npm registry distribution is not configured yet. The package installs `birdeye-cli`, `birdeye-api`, and `token-dd-score`.
 
-The listener defaults to `127.0.0.1:8788`. `--host` and `--port` change the listener; `--port 0` selects a free port. `GET /health` is an unauthenticated liveness check, not a check of upstream credentials or subscription access. Use a TLS reverse proxy for remote access so the caller's key is encrypted in transit. Browser origins/CORS are disabled; this API is for server-to-server clients using `X-API-KEY`.
+The listener defaults to `127.0.0.1:8788`. `--host` and `--port` change the bind address (`--port 0` picks a free port). `GET /health` is an unauthenticated liveness check and does not test upstream credentials or subscription entitlements. Place a TLS reverse proxy in front of remote deployments so the caller's key stays encrypted in transit. Browser `Origin` headers and CORS are rejected; this API serves server-to-server clients sending `X-API-KEY`.
 
-`--config-dir <path>` selects the SQLite CU/history directory, otherwise `BIRDEYE_CONFIG_DIR` or `~/.config/birdeye` applies. The default shares history with the CLI. Use a different directory for independent storage. The API does not read credentials from that directory. Changing a caller's key takes effect on their next request without restarting the service. Ctrl+C or SIGTERM cancels active work, saves available evidence and closes the service.
+`--config-dir <path>` selects the SQLite CU and history directory (defaulting to `BIRDEYE_CONFIG_DIR` or `~/.config/birdeye`). The default shares run history with `birdeye-cli`; pass a separate directory for isolated storage. The API does not read saved credentials from that directory. Rotating a caller's key takes effect on their next request without restarting the server. `Ctrl+C` or `SIGTERM` aborts active requests, saves collected evidence, and closes the process.
 
 ## Call the endpoints
 
-Run these examples from the client terminal with the user's `BIRDEYE_API_KEY` configured locally. All research inputs go in a JSON body; credentials go in `X-API-KEY`. Unknown fields and unsupported chains are rejected before data requests. For a free estimate, both the key header and the client environment variable may be omitted.
+Run these examples from a client terminal with `BIRDEYE_API_KEY` exported locally. Put research inputs in the JSON body and credentials in `X-API-KEY`. Unknown fields and unsupported chains fail validation before any upstream request is sent. For a free estimate (`"estimate_cu": true`), you can omit `X-API-KEY`.
 
 ```bash
-# Free plan; remove estimate_cu to fetch data and consume CU.
+# Free estimate; remove "estimate_cu":true to fetch live data and spend CU.
 curl http://127.0.0.1:8788/price-surge \
   -H "X-API-KEY: $BIRDEYE_API_KEY" \
   -H 'Content-Type: application/json' \
@@ -50,56 +50,58 @@ curl http://127.0.0.1:8788/token-dd \
   --data '{"chain":"solana","address":"So11111111111111111111111111111111111111112","mode":"standard","estimate_cu":true,"max_cu":51}'
 ```
 
-Shared controls: `estimate_cu` is a boolean, default false. A true value returns a plan without upstream requests or a saved run. `max_cu` is a nonnegative integer or null. Omitted/null means no caller cap. A server `--max-cu` ceiling always applies; a request can only lower it. Without either cap the run has no CU limit, but page/enrichment bounds still apply. Retries reserve additional CU. Estimates are local accounting, not confirmed provider charges.
+Shared controls:
+- `estimate_cu` (boolean, default `false`): returns the execution plan and CU reservation without upstream calls or a saved run.
+- `max_cu` (nonnegative integer or `null`): caps local CU reservations for the request. A server `--max-cu` ceiling always applies; callers can lower it, never raise or clear it. Retries reserve additional CU. Estimates reflect local catalog reservations, not confirmed provider billing.
 
-### Price Surge
+### Price Surge (`POST /price-surge`)
 
-`POST /price-surge` accepts the same snake_case filters as the Price Surge workflow, including `chain`, `interval`, `mode`, market-cap/liquidity bands, `top`, `with_security` and risk caps. Standard uses one token-list page, estimated 50 CU. Advanced hydrates at most `min(top, limit)` first-pass survivors. With security and holder health, Solana costs up to `50 + 90 × top` CU before retries, further bounded by `limit`.
+`POST /price-surge` accepts the snake_case inputs of `skill-price-surge`, including `chain`, `interval`, `mode`, market-cap and liquidity bands, `top`, `with_security`, and risk thresholds. Standard fetches one Token List V3 page (50 estimated CU). Advanced hydrates at most `min(top, limit)` first-pass survivors. On Solana with security and holder health enabled, estimated cost before retries is up to `50 + 90 * min(top, limit)` CU.
 
-Supported chains: **solana, bsc, base, ethereum, robinhood**. Arbitrum is rejected because the current source Token List v3 contract does not list it. Holder-health enrichment is **Solana-only**. Trader enrichment uses one page of ten wallets; 1m/5m screens use a 30m trader window. Missing tags/security fields remain unknown. The screen does not backfill candidates after exclusions or scan the entire market.
+Supported chains: `solana`, `bsc`, `base`, `ethereum`, `robinhood`. Arbitrum is rejected because Birdeye's Token List V3 contract does not list it. Holder-health enrichment runs on Solana only. Trader enrichment fetches one page of 10 wallets (`1m` and `5m` screens fall back to the `30m` trader window). Missing tags or security fields stay `null`, and excluded rows are not backfilled.
 
-### Token Due-Diligence Score
+### Token Due-Diligence Score (`POST /token-dd`)
 
 `POST /token-dd` accepts:
 
 | Field | Default | Allowed values |
 | --- | --- | --- |
-| `address` | required | Solana token address |
-| `chain` | `solana` | **Solana only** |
-| `mode` | `advanced` | `standard`, `advanced` |
-| `top_n` | 50 | Integer 10–50, advanced holder-distribution page |
+| `address` | required | Solana token mint address |
+| `chain` | `solana` | `solana` only |
+| `mode` | `advanced` | `standard` \| `advanced` |
+| `top_n` | `50` | Integer `10..50` (advanced holder-distribution page size) |
 | `liq_resolution` | `15m` | `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1D` |
-| `liq_candles` | 96 | Integer 1–100, advanced liquidity history |
+| `liq_candles` | `96` | Integer `1..100` (advanced liquidity OHLC sample count) |
 
-Standard fetches overview and security: two calls, 51 estimated CU. Advanced adds holder distribution, holder profile, one page of up to 100 holders, tagged money flow and liquidity OHLC: seven calls, **provisional 181 CU**. Liquidity OHLC uses a provisional 30-CU reservation, not a verified billing upper bound. Advanced parameters are validated but add no requests in standard mode.
+Standard fetches token overview (`includes=money_flow`) and token security (2 calls, 51 estimated CU). Advanced adds holder distribution, holder profile, up to 100 top holders, tagged money flow, and liquidity OHLC (7 calls, provisional 181 CU). Liquidity OHLC reserves a provisional 30 CU rather than a verified dynamic upper bound. Advanced-only flags are validated in standard mode without adding calls.
 
-Scores cover security, holders, activity, liquidity and smart money. Missing checks reduce coverage rather than count as passed checks. Samples are bounded, tags can overlap, and scores across modes/coverage are not comparable. Only the reconstructed default scoring preset is implemented. This endpoint does not accept arbitrary step overrides or re-score saved runs; use the existing CLI re-score command for saved evidence at zero CU.
+Missing checks reduce pillar coverage instead of counting as passed checks. Standard and advanced scores are not comparable. Only the default reconstructed scoring preset is implemented. To re-score saved evidence at 0 CU, use `birdeye-cli case skill-token-dd-score --rescore <run-id>` or `token-dd-score --rescore <run-id>`.
 
-## Responses and limits
+## Responses and HTTP status codes
 
-A live request waits for its final JSON result. Both endpoints return `{schemaVersion:1,data:{...},meta:{...}}`. Price Surge uses `data.kind="price-surge-v1"`, with rows, exclusions, source payloads and the complete token-list `raw_response`. Token Due-Diligence Score uses `data.kind="skill-token-dd-score"`; the scored report is in `data.skillAnalysis.findings`, with collected payloads in `data.sources`. Every report has `meta.runId`, `meta.cu`, coverage, timestamps and missing-evidence details.
+Live requests wait for completion and return `{schemaVersion: 1, data: {...}, meta: {...}}`.
+- Price Surge sets `data.kind = "price-surge-v1"` with kept `rows`, `dropped` exclusions, `sources`, and `raw_response`.
+- Token Due-Diligence Score sets `data.kind = "skill-token-dd-score"` with scored output in `data.skillAnalysis.findings[0]` and raw payloads in `data.sources`.
 
-HTTP 200 can carry `meta.coverage="partial"` after an upstream failure, exhausted budget or missing fields. Inspect it before interpreting the result. A fatal execution error returns `{error,run_id,result?}`, retaining the last checkpoint when available. Cancelling the client connection cancels further work; already sent requests can still consume CU. Runs/checkpoints are saved to `usage.sqlite` and can be inspected through `birdeye-cli history` using the same config directory.
+HTTP `200` can carry `meta.coverage = "partial"` after an upstream error, budget stop, or missing check. Always inspect `meta.coverage` and `data.missing` before interpreting results. Fatal execution errors return `{error, run_id, result?}` with the latest checkpoint if available. Disconnecting aborts remaining steps, though requests already in flight can still spend CU. Runs are saved to `usage.sqlite` and readable via `birdeye-cli history`.
 
 | Status | Meaning |
 | --- | --- |
-| 400 | Invalid JSON, inputs, chain or query parameters |
-| 401 | Live request has no `X-API-KEY`, or its header is malformed |
-| 403 | Browser Origin rejected |
-| 404 / 405 | Unknown route / wrong method |
-| 409 | Another live run is active in this API process |
-| 413 / 415 | Body exceeds 64 KiB / Content-Type is not application/json |
-| 500 / 502 | Storage/internal failure / fatal research execution failure |
-| 503 | Shutting down or cancelled run |
+| `400` | Invalid JSON, parameter values, chain, or query string |
+| `401` | Live request missing `X-API-KEY` or header is malformed |
+| `403` | Browser `Origin` header rejected |
+| `404` / `405` | Unknown route or unsupported HTTP method |
+| `409` | Another live run is already active in this API process |
+| `413` / `415` | Request body exceeds 64 KiB or `Content-Type` is not `application/json` |
+| `500` / `502` | Storage/internal failure or fatal upstream execution failure |
+| `503` | Service shutting down or request cancelled |
 
-The wrapper checks that a live request supplies one nonempty key without whitespace, at most 4096 characters; it does not make an extra authentication call. An upstream rejection is recorded in the report's missing evidence (`AUTH_INVALID` or `ACCESS_DENIED`), usually as a partial HTTP 200 result. There is no fallback key. Free estimates do not validate upstream credentials.
+One live run executes at a time per `birdeye-api` process; free estimates remain available while a live run is active. There is no request queue, cross-process budget, automatic pagination, or background polling.
 
-One live run is allowed per API process; free estimates remain available while busy. There is no request queue, cross-process budget, automatic pagination, background monitoring or automatic retry of an entire workflow. Repeating a live POST creates a new paid run. Size/time limits apply while receiving request bodies; an accepted research request may take longer because of sequential upstream calls and retries.
+## Code boundaries
 
-## Code boundaries and migration
+- `src/internal-api/index.ts`: CLI flags, storage path, startup, and graceful shutdown.
+- `src/internal-api/server.ts`: HTTP routing, `X-API-KEY` header extraction, and client disconnect propagation.
+- `src/internal-api/service.ts`: input validation, single-flight execution lock, CU ceiling enforcement, and SQLite persistence via a per-request `Runner`.
 
-`src/internal-api/index.ts` owns startup, storage location and shutdown. `server.ts` owns HTTP, the request's key header and disconnects. `service.ts` owns request validation, execution lifecycle, budgets and persistence. Its `run(endpoint, input, {apiKey, signal})` accepts credentials separately from saved workflow inputs. The service calls the shared workflow/Price Surge/scoring code through a fresh `Runner` for each request; it does not import the CLI entrypoint or web interface.
-
-The CLI and installed skills continue to call the same research logic in-process and need no HTTP server for terminal usage. For HTTP automation, use `birdeye-api` and the endpoints above. The web interface remains `birdeye-cli --format interface` on port 8787 with its own connection-code login; `/price-surge` has moved away from it and `/token-dd` is served only by the standalone API. Point clients to port 8788 and send the user's Birdeye key in `X-API-KEY`. Interface cookies and the former internal Bearer token do not supply an upstream key.
-
-`apps/skills-api` remains the separate public skill catalog/statistics application. It does not execute these research endpoints.
+Terminal users and installed agent skills invoke `birdeye-cli` in-process and do not need `birdeye-api` running. The local web console (`birdeye-cli --format interface` on port 8787) and the public catalog server (`apps/skills-api`) are separate processes and do not serve `/price-surge` or `/token-dd`.

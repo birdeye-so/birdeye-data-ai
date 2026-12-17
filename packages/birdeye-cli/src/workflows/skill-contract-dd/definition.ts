@@ -14,7 +14,7 @@ export default defineWorkflow({
     "Review contract controls, ownership concentration and price behavior together.",
   produces:
     "Security checklist, holder distribution and optional candlestick analysis. Unknown controls stay unknown; price action cannot establish contract safety.",
-  source: "docs/workflows/birdeye-data-skills.md",
+  source: "skills/skill-contract-dd/references/details.md",
   limitations: [
     "Uses Birdeye observations, a top-ten wallet distribution and optional candles; it does not audit source code, simulate selling, or independently verify LP locks.",
     "No Safe tier or composite safety score is produced. Missing controls remain unknown, and price action cannot establish contract safety.",

@@ -28,9 +28,9 @@ test("public content policy rejects internal source and generated copies", () =>
     assert.ok(isPrivatePath(path), path);
   }
   for (const path of [
-    "docs/workflows/README.md",
+    "docs/skill-support.md",
+    "docs/internal-api.md",
     "docs/installation.md",
-    "README.vi.md",
     "knowledge/birdeye/docs/data-api/token.md",
     "skills/skill-price-surge/SKILL.md",
   ]) {

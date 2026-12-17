@@ -132,7 +132,9 @@ export function ChatPanel({
                         {m.docSources.map((d: Data) => (
                           <li key={d.id}>
                             {typeof d.source === "string" &&
-                            d.source.startsWith("https://docs.birdeye.so/") ? (
+                            d.source.startsWith(
+                              "https://data.birdeye.so/docs/",
+                            ) ? (
                               <a
                                 href={d.source}
                                 target="_blank"

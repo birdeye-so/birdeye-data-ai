@@ -6,34 +6,34 @@ The public model has one resource: **skill**. Current skills are registered in t
 
 | Concern | Canonical source |
 | --- | --- |
-| Skill metadata, validation, planning and selection rules | `src/workflows/<id>/definition.ts` |
-| Registered IDs | `src/workflows/registry.ts` |
-| Common CLI inputs and validation | `src/workflows/input.ts`, `schema.ts` |
-| Step parameters, estimates and execution | `src/workflows/planner.ts`, `executor.ts` |
-| Shared request fragments | `src/workflows/fragments.ts` |
-| Provider contracts and request accounting | `src/catalog.ts`, `src/runner.ts` and their existing supporting modules |
-| Deterministic scoring | `src/token-dd-*.ts`, `src/skill-metrics.ts` |
-| Normalized token/cohort data reports | `src/token-data-metrics.ts` |
-| Generated installable instructions | `packages/birdeye-skills/skills/<id>/SKILL.md` (repository root) |
-| Editorial copy (descriptions, prompts, limitations) | `packages/birdeye-skills/content/skill-content.json` |
-| Public description/usage projection | `scripts/lib/skill-runtime.mjs` |
-| Shared categories and guides | `catalog/resources.json` |
+| Skill metadata, validation, planning and selection rules | `packages/birdeye-cli/src/workflows/<id>/definition.ts` |
+| Registered IDs | `packages/birdeye-cli/src/workflows/registry.ts` |
+| Common CLI inputs and validation | `packages/birdeye-cli/src/workflows/input.ts`, `schema.ts` |
+| Step parameters, estimates and execution | `packages/birdeye-cli/src/workflows/planner.ts`, `executor.ts` |
+| Shared request fragments | `packages/birdeye-cli/src/workflows/fragments.ts` |
+| Provider contracts and request accounting | `packages/birdeye-cli/src/catalog.ts`, `src/runner.ts` and their supporting modules |
+| Deterministic scoring | `packages/birdeye-cli/src/token-dd-*.ts`, `src/skill-metrics.ts` |
+| Normalized token/cohort data reports | `packages/birdeye-cli/src/token-data-metrics.ts` |
+| Generated installable instructions and local references | `packages/birdeye-skills/skills/<id>/SKILL.md`, `packages/birdeye-skills/skills/<id>/references/*.md` |
+| Authored per-skill editorial & deep reference specs | `packages/birdeye-skills/content/skill-content.json`, `packages/birdeye-cli/scripts/lib/skill-specs/*.mjs`, `packages/birdeye-skills/skills/_shared/*.md` |
+| Public description/usage projection | `packages/birdeye-cli/scripts/lib/skill-runtime.mjs` |
+| Shared categories and guides | `packages/birdeye-cli/catalog/resources.json` |
 
 The internal `workflows/` path, `workflowCatalog` export, `case` CLI command and historical `skill-*` IDs remain for compatibility. They do not create a second public resource type. Existing integrations continue using the same CLI commands and inputs.
 
 ## Add or change a skill
 
-1. Add `src/workflows/<id>/definition.ts` with `defineWorkflow`. Keep metadata and planning together. `purpose` describes when to use the skill; `produces` describes its result and limitations. Declare its subject, category and default observation window.
+1. Add `packages/birdeye-cli/src/workflows/<id>/definition.ts` with `defineWorkflow`, and add its editorial entry in `packages/birdeye-skills/content/skill-content.json` and specification in `packages/birdeye-cli/scripts/lib/skill-specs/`. Keep metadata and planning together. `purpose` describes when to use the skill; `produces` describes its result and limitations. Declare its subject, category and default observation window.
 2. Register the definition once in `workflowDefinitions`. The catalog and generated `packages/birdeye-skills/skills/<id>/` package derive from this registration. A unique skill ID is also its CLI case ID and counter key.
 3. Use `validate` for skill-specific input rules, `plan` to add ordered steps, and `finalize` only when normalized overrides must update report inputs. Add new input primitives and CLI flags only when needed.
 4. Each step has a unique ID. Selectors reference earlier steps and have a positive bounded count. Reuse fragments with identical request semantics; keep different scope/order/policies local to the definition. All steps share the runner, budget and cancellation signal.
 5. Keep scoring in code. Instructions guide the agent to the executable implementation and explain interpretation; they do not duplicate formulas in executable scripts.
-6. Run `npm run catalog:sync` in `packages/birdeye-cli/`, then `npm run sync` at the repository root. This generates the corresponding `SKILL.md`, public API/landing snapshots and the complex-skill review. Review the resulting diff and preserve the maintainer decisions outside the generated review block.
+6. Run `npm run catalog:sync` in `packages/birdeye-cli/`, then `npm run sync` at the repository root. This generates the corresponding `SKILL.md` and `references/`, public API/landing snapshots and the complex-skill review. Review the resulting diff and preserve the maintainer decisions outside the generated review block.
 7. Run type checks and relevant tests. Verify default and optional modes, missing evidence, partial results and budget stopping when execution changes.
 
 Generated instructions provide input guidance, offline preview, execution, expected result and evidence interpretation. Their CLI prerequisite is explicit. Detailed reference files are packaged locally when needed; standalone installation must resolve every local Markdown link.
 
-The four earlier broad instruction packages remain available for existing installations, marked `legacy` in `skill.json`. They are excluded from the public catalog. They are compatibility artifacts, not an additional public skill category. New capabilities receive their own definition and generated package.
+The legacy compatibility package `packages/birdeye-skills/skills/token-duediligence` remains available for existing installations, marked `legacy` in `skill.json`, and is excluded from the public catalog. New capabilities receive their own definition and generated package.
 
 ## Keep public descriptions small
 
@@ -45,7 +45,7 @@ Complexity lives in the maintainer review, generated offline from the actual pla
 
 ## Delivery and compatibility
 
-`npm run skills:sync` regenerates instructions and local references; `npm run skills:check` checks them without writing. `npm run skills:review` updates only the generated review block. `npm run catalog:sync` refreshes all three plus the API and landing snapshots.
+`npm run skills:sync` regenerates instructions and local references; `npm run skills:check` checks them without writing. `npm run skills:review` updates only the generated review block. `npm run catalog:sync` refreshes all three plus the API and landing snapshots, and `npm run sync` at the repository root adds per-skill `README.md`, `examples/`, `scripts/`, cost tables and root indexes.
 
 The API exposes only `/agent/api/skills` and its event routes. The landing page has one skill list and usage detail; historical `#workflow/<id>` links still open the same skill. The standalone API ships a generated snapshot and does not need the source checkout or landing app at runtime.
 

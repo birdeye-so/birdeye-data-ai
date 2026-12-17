@@ -4,7 +4,7 @@
 
 ## Prompts
 
-- "Find Solana tokens up most in the last hour, market cap $50K–$5M"
+- "Find Solana tokens up most in the last hour, market cap $50K-$5M"
 - "Screen BSC tokens surging over 24h and tell me why each excluded token was dropped"
 - "Run an advanced surge screen on Base with security checks, and estimate the CU first"
 
@@ -24,7 +24,7 @@ node scripts/run.mjs
 > Illustrative example supplied for documentation; not a live API response or a verified market snapshot.
 
 ```text
-Solana 1h surge, market cap $50K–$5M: 10 scanned, 10 kept, 0 excluded
+Solana 1h surge, market cap $50K-$5M: 10 scanned, 10 kept, 0 excluded
 #  token   1h change   market cap   1h volume   liquidity
 1  ZELDA    +4003.8%     $113.43K    $462.15K     $30.31K
 2  ABTC      +877.6%      $61.49K    $107.60K     $49.96K

@@ -305,7 +305,7 @@ test("interface estimates workflows for free and launches new wallet analysis wi
         body: JSON.stringify({ kind: "wallet-analysis", address }),
       })
     ).json();
-    assert.equal(estimate.estimatedCu, 50);
+    assert.equal(estimate.estimatedCu, 72);
     assert.equal(calls, 0);
     assert.equal(ledger.summary().attempts, 0);
     const bad = await fetch(app.url + "/api/estimate", {
@@ -321,7 +321,7 @@ test("interface estimates workflows for free and launches new wallet analysis wi
         body: JSON.stringify({
           mode: "case",
           case: { kind: "wallet-analysis", address },
-          maxCu: 50,
+          maxCu: 72,
         }),
       })
     ).json();
@@ -331,7 +331,7 @@ test("interface estimates workflows for free and launches new wallet analysis wi
     ).json();
     assert.equal(done.status, "completed");
     assert.equal(calls, 3);
-    assert.equal(done.cu.estimated, 50);
+    assert.equal(done.cu.estimated, 72);
   } finally {
     await app.close();
     ledger.close();

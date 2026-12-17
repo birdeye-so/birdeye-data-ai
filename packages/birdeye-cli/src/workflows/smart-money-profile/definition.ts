@@ -13,7 +13,7 @@ export default defineWorkflow({
     "Research a supplied wallet or discover traders by realized PnL, then compare performance across time windows.",
   produces:
     "Holdings, two PnL snapshots and recent trades per wallet. Provider performance is not a copy-trading return estimate.",
-  source: "docs/workflows/workflow-smart-money-profile.md",
+  source: "docs/skill-support.md",
   window: "duration",
   planNotes: [
     "By default, trades fetch one page before to; from is not a lower bound for this endpoint. The page may include older trades and is not complete window coverage.",

@@ -4,6 +4,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-launchpad-trending",
+  source: "skills/skill-launchpad-trending/references/details.md",
   title: "Token Launchpad Trending",
   category: "discover",
   subject: "none",

@@ -151,7 +151,7 @@ for (const path of files) {
   add(
     "docs/" + path.replace(/\.mdx?$/, ".md"),
     body,
-    "https://docs.birdeye.so/" + path.replace(/\.mdx?$/, ""),
+    "https://data.birdeye.so/docs/" + path.replace(/\.mdx?$/, ""),
     hash(original),
   );
 }

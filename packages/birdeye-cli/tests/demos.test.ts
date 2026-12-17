@@ -96,8 +96,8 @@ function fixture(
 }
 test("all customer demos preview without keys and freeze the window used by execution", () => {
   const costs: Record<string, number> = {
-    terminal: 169,
-    "dex-inspector": 148,
+    terminal: 174,
+    "dex-inspector": 151,
     "wallet-intelligence": 110,
     "security-signals": 78,
     "telegram-brief": 58,
@@ -286,7 +286,7 @@ test("demo CLI listing and preflight are offline and require no configured crede
       else
         assert.equal(
           value.estimatedCu,
-          args[1] === "wallet-intelligence" ? 80 : 121,
+          args[1] === "wallet-intelligence" ? 80 : 126,
         );
     }
   } finally {
@@ -433,10 +433,10 @@ test("wallet demo discovers bounded deduplicated candidates, then analyzes only 
       true,
     );
     assert.equal(calls.length, count, "Planning the selected wallet is free");
-    assert.equal(analysisPlan.estimatedCu, 90);
+    assert.equal(analysisPlan.estimatedCu, 120);
     const analysis = await runDemo(
       runner,
-      ledger.createRun(90),
+      ledger.createRun(120),
       analysisPlan.demoInput,
     );
     assert.equal(analysis.data.demo.walletStage, "analysis");

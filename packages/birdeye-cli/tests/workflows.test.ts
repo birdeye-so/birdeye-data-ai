@@ -219,8 +219,8 @@ test("dependent step edits apply to selected subjects and keep CU budget enforce
           body.frames.join() === "1h,24h" && body.wallet_tags.join() === "kol",
       ),
     );
-    const limited = await runCase(runner, ledger.createRun(25), input);
-    assert.equal(limited.meta.cu.estimated, 25);
+    const limited = await runCase(runner, ledger.createRun(30), input);
+    assert.equal(limited.meta.cu.estimated, 30);
     assert.equal(limited.data.status, "partial");
     assert.equal(bodies.length, 2);
   } finally {
@@ -505,12 +505,12 @@ test("invalid upstream response stays uncertain rather than generating metrics",
     const runner = new Runner(ledger, "key", {
       fetch: async () => ok({ summary: "not-an-object" }),
     });
-    const run = ledger.createRun(20);
+    const run = ledger.createRun(30);
     await assert.rejects(
       runner.execute("portfolio.pnl-summary", { wallet: token }, { run }),
       { code: "API_RESPONSE_INVALID" },
     );
-    assert.equal(ledger.summary(run).budgetUsed, 20);
+    assert.equal(ledger.summary(run).budgetUsed, 30);
     assert.equal(ledger.summary(run).uncertainAttempts, 1);
   } finally {
     ledger.close();
@@ -520,16 +520,16 @@ test("invalid upstream response stays uncertain rather than generating metrics",
 test("recipe plans have reviewed costs, bounded candidate counts and no network dependency", () => {
   const cases: [string, number, Record<string, unknown>?][] = [
     ["token-research", 78],
-    ["token-research", 148, { depth: "full" }],
+    ["token-research", 151, { depth: "full" }],
     ["token-due-diligence", 48],
-    ["token-due-diligence", 118, { depth: "full" }],
-    ["project-deep-report", 260],
-    ["wallet-analysis", 50],
-    ["wallet-analysis", 224, { depth: "full" }],
-    ["smart-money-profile", 70],
+    ["token-due-diligence", 121, { depth: "full" }],
+    ["project-deep-report", 263],
+    ["wallet-analysis", 72],
+    ["wallet-analysis", 246, { depth: "full" }],
+    ["smart-money-profile", 102],
     ["risk-warning", 78],
     ["risk-warning", 198, { depth: "full" }],
-    ["wallet-exposure", 20],
+    ["wallet-exposure", 30],
   ];
   for (const [kind, expected, extra] of cases)
     assert.equal(
@@ -537,21 +537,21 @@ test("recipe plans have reviewed costs, bounded candidate counts and no network 
       expected,
       kind,
     );
-  assert.equal(planCase({ kind: "smart-money-profile" }, at).estimatedCu, 235);
+  assert.equal(planCase({ kind: "smart-money-profile" }, at).estimatedCu, 336);
   assert.equal(
     planCase({ kind: "early-project-screening" }, at).estimatedCu,
     264,
   );
-  assert.equal(planCase({ kind: "daily-brief" }, at).estimatedCu, 146);
+  assert.equal(planCase({ kind: "daily-brief" }, at).estimatedCu, 156);
   assert.equal(
     planCase({ kind: "daily-brief", depth: "full" }, at).estimatedCu,
-    236,
+    246,
   );
   assert.equal(
     planCase({ kind: "market-opportunities", depth: "full" }, at).estimatedCu,
-    289,
+    294,
   );
-  assert.equal(planCase({ kind: "market-shortlist" }, at).estimatedCu, 265);
+  assert.equal(planCase({ kind: "market-shortlist" }, at).estimatedCu, 270);
 });
 
 test("all nine recipes and legacy cases execute fixture APIs under their planned CU bounds", async () => {
@@ -633,7 +633,7 @@ test("listing discovery keeps event semantics and filters unknown or out-of-wind
       to: at,
     });
     assert.deepEqual(r.data.selections[0].selected, [token]);
-    assert.equal(r.meta.cu.estimated, 98);
+    assert.equal(r.meta.cu.estimated, 103);
   } finally {
     ledger.close();
   }
@@ -713,7 +713,7 @@ test("market scan deduplicates candidates, selects by local volume and gates fur
     assert.deepEqual(r.data.selections[0].selected, [second, token]);
     assert.equal(seen.includes(`/defi/token_overview:${second}`), false);
     assert.equal(r.data.outcomes[0].status, "exclude-by-policy");
-    assert.equal(r.meta.cu.estimated, 103); // discovery 25 + two security 60 + one overview 18
+    assert.equal(r.meta.cu.estimated, 108); // discovery 30 + two security 60 + one overview 18
     assert.equal(r.data.missing.length, 1);
   } finally {
     ledger.close();

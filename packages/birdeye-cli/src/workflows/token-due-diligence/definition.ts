@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Check a token's identity and the security fields that could rule it out of your research shortlist.",
   produces:
     "An identity and security checklist with missing checks made explicit. This is not a safety verdict.",
-  source: "docs/workflows/workflow-token-due-diligence.md",
+  source: "docs/skill-support.md",
   window: "day",
   plan(context) {
     const { input: a } = context;

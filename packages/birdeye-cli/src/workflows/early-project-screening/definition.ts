@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Find tokens at a chosen launch stage and screen a bounded shortlist for liquidity, security and holder-group evidence.",
   produces:
     "Launch candidates, selection reasons and per-token checks. Newly listed and newly created describe different events.",
-  source: "docs/workflows/workflow-early-project-screening.md",
+  source: "docs/skill-support.md",
   window: "day",
   validate(a, issue) {
     if (a.stage === "near-graduation" && a.minProgress === undefined)

@@ -12,7 +12,7 @@ export default defineWorkflow({
     "Quickly inspect the first few tokens in the provider's trending order.",
   produces:
     "A small trending list enriched with security and market snapshots. This recipe keeps provider order.",
-  source: "docs/workflows/README.md",
+  source: "docs/skill-support.md",
   window: "day",
   defaultLimit: 5,
   plan(context) {

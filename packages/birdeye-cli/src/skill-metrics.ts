@@ -638,7 +638,7 @@ export function skillAnalysis(input: CaseInput, sources: Result[]) {
     });
   }
   return {
-    reference: "docs/workflows/birdeye-data-skills.md",
+    reference: "docs/skill-support.md",
     referenceCommit: "5dd7833a161e76ef2a3da74233af548a2eccb4d5",
     findings,
   };

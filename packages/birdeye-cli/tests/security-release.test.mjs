@@ -254,7 +254,9 @@ test("public stat requests deduplicate clients, ignore forged proxy headers and 
   const dir = await mkdtemp(join(tmpdir(), "birdeye-stat-policy-"));
   const previous = process.env.SKILL_STATS_DB_PATH;
   const previousCatalog = process.env.SKILL_CATALOG_PATH;
-  process.env.SKILL_CATALOG_PATH = resolve("../../apps/skills-api/catalog.json");
+  process.env.SKILL_CATALOG_PATH = resolve(
+    "../../apps/skills-api/catalog.json",
+  );
   process.env.SKILL_STATS_DB_PATH = join(dir, "stats.sqlite");
   let server;
   try {

@@ -169,7 +169,7 @@ test("pool shares use fetched liquidity and pair addresses; history stays token-
     depth: "full",
     limit: 1,
   });
-  assert.equal(plan.estimatedCu, 190); // markets 25 + pair 15 + 4h history 150
+  assert.equal(plan.estimatedCu, 193); // markets 25 + pair 18 + 4h history 150
   assert.equal(seen[1].searchParams.get("address"), pool);
   assert.equal(seen[2].searchParams.get("address"), token);
   assert.equal(report.summary.providerTotalPools, 4);

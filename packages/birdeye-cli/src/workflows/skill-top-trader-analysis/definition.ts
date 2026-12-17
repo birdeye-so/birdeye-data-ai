@@ -3,6 +3,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-top-trader-analysis",
+  source: "skills/skill-top-trader-analysis/references/details.md",
   title: "Top Trader Analysis",
   window: "rolling",
   purpose:

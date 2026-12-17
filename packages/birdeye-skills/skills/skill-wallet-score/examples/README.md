@@ -14,7 +14,7 @@
 # 1. Preview the plan and CU (free, no API calls)
 birdeye-cli case skill-wallet-score --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --estimate-cu --short
 # 2. Run within a budget
-birdeye-cli case skill-wallet-score --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --max-cu 150 --short
+birdeye-cli case skill-wallet-score --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT --max-cu 190 --short
 # Same through the bundled script (estimate only unless --max-cu is given)
 node scripts/run.mjs --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT
 ```
@@ -24,7 +24,7 @@ node scripts/run.mjs --address eJpBLoF3bgXpzjxqJRAvMchjEo4EqdAmiQh3ASmEtZT
 > Illustrative example supplied for documentation; not a live API response or a verified market snapshot.
 
 ```text
-wallet FtFt…kJPQ · Wallet Score
+wallet FtFt...kJPQ · Wallet Score
 Alpha score 52.8 / 100 from 100 positions
 profitability   consistency   quality   activity
      0             91            70         70

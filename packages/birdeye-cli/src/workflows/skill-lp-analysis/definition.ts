@@ -3,6 +3,7 @@ import { tokenDataPolicy } from "../token-data.js";
 export default defineWorkflow({
   ...tokenDataPolicy,
   id: "skill-lp-analysis",
+  source: "skills/skill-lp-analysis/references/details.md",
   title: "Liquidity Pool Analysis",
   purpose:
     "Analyze a Solana token's liquidity pools, DEX activity and liquidity history. Use to locate thin liquidity or concentration across observed pools.",
