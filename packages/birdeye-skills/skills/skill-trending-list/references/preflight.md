@@ -4,11 +4,7 @@ Run these checks before making any live Birdeye API call.
 
 ## 1. Verify CLI and local credentials (0 CU)
 
-Confirm `birdeye-cli` (Node.js >=22.16) is installed. If missing, install it from source:
-
-```bash
-git clone https://github.com/birdeye-so/birdeye-data-ai && cd birdeye-data-ai/packages/birdeye-cli && npm ci && npm i -g "./$(npm pack --silent | tail -1)"
-```
+Confirm `birdeye-cli` (Node.js >=22.16) is installed (`birdeye-cli --version`). If missing, ask the user to install it using the [CLI installation guide](https://github.com/birdeye-so/birdeye-data-ai/tree/main/packages/birdeye-cli#install) before continuing.
 
 Check whether a Birdeye API key is configured locally:
 

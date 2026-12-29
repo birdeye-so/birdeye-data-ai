@@ -77,7 +77,7 @@ All endpoint paths, parameters, and Compute Unit (CU) models below are verified 
 
 ### 1. Historical liquidity change equation
 
-Given valid sorted snapshots $(t_0, L_0), \dots, (t_{m-1}, L_{m-1})$ from `/defi/v3/liquidity/history/token` with $m \ge 2$ and $L_0 > 0$ (evaluated in exact `BigNumber` decimal arithmetic):
+Using the valid sorted `liquidity_usd` snapshots from Step 5, let $p_i = (t_i, L_i)$ for $i = 0, \dots, m - 1$ with $m \ge 2$ and $L_0 > 0$ (evaluated in exact `BigNumber` decimal arithmetic):
 
 $$\Delta L_{\%} = \left(\frac{L_{m-1}}{L_0} - 1\right) \times 100$$
 

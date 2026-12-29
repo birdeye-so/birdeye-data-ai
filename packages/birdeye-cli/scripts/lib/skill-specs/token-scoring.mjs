@@ -880,7 +880,7 @@ Despite the historical title *Contract Due-Diligence Score*, this skill intentio
     disambiguation:
       "If the user asks for a 'quick rug check' and wants minimal CU cost without historical liquidity snapshots, ask: 'Do you want the 30-CU single-call security checklist (`skill-token-security`) or the 258-CU audit including cohorts and 4h liquidity history (`skill-rugcheck-audit`)?'",
     notFor: [
-      "Querying third-party RugCheck.org scores orlocker registries (this skill uses Birdeye APIs only).",
+      "Querying third-party RugCheck.org scores or locker registries (this skill uses Birdeye APIs only).",
       "A fast 30-CU contract flag check without liquidity history: use `skill-token-security`.",
       "A 0-100 five-pillar composite score with 15m liquidity OHLC stability and 0-CU re-scoring: use `skill-token-dd-score`.",
       "Per-pool DEX breakdown and individual pair 24h volume: use `skill-lp-analysis`.",
@@ -974,7 +974,7 @@ Despite the historical title *Contract Due-Diligence Score*, this skill intentio
       "Decision rules: Authority, Cohort, and Measured Liquidity-Change Rules",
     conclusionSummary: `### 1. Historical liquidity change equation
 
-Given valid sorted snapshots $(t_0, L_0), \\dots, (t_{m-1}, L_{m-1})$ from \`/defi/v3/liquidity/history/token\` with $m \\ge 2$ and $L_0 > 0$ (evaluated in exact \`BigNumber\` decimal arithmetic):
+Using the valid sorted \`liquidity_usd\` snapshots from Step 5, let $p_i = (t_i, L_i)$ for $i = 0, \\dots, m - 1$ with $m \\ge 2$ and $L_0 > 0$ (evaluated in exact \`BigNumber\` decimal arithmetic):
 
 $$\\Delta L_{\\%} = \\left(\\frac{L_{m-1}}{L_0} - 1\\right) \\times 100$$
 
