@@ -1,5 +1,7 @@
 # birdeye-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-birdeye-so-birdeye-data-ai-0669f693/badge.svg)](https://www.tensorblock.co/mcp/servers/github-birdeye-so-birdeye-data-ai-0669f693)
+
 Let AI assistants call Birdeye Data as tools. [MCP (Model Context Protocol)](https://modelcontextprotocol.io) is the standard way assistants such as Claude, Cursor, Codex and VS Code Copilot use external tools. Birdeye hosts the server: you only add a few lines of client config.
 
 Part of [Birdeye Data AI](../../README.md) · [AGENTS.md](../../AGENTS.md)
